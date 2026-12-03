@@ -1,0 +1,165 @@
+=== cab1 ===
+/data/svillar3/ylu174/Anaconda3/envs/videoartgs/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/data/svillar3/ylu174/Anaconda3/envs/videoartgs/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+[17:00:51] INFO     Initializing PointTracker3D with      point_tracker_3d.py:85
+                    encoder: cotracker_cnn                                      
+           INFO     Loading CoTracker CNN Encoder            cotracker_cnn.py:20
+           INFO     Freezing mode: none                      cotracker_cnn.py:21
+Using cache found in /data/enalisn1/ylu174/.cache/torch/hub/facebookresearch_co-tracker_main
+[17:00:53] INFO     Image Feature Dim: 128               point_tracker_3d.py:106
+/scratch4/enalisn1/ylu174/VideoArtGS/third_party/TAPIP3D/third_party/pointnet_lib/pointnet2_utils.py:26: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:78.)
+  output = torch.cuda.IntTensor(B, npoint)
+inference_res (384, 512)
+[17:01:02] INFO     No queries provided, using a grid at the    inference.py:100
+                    first frame as queries                                      
+[17:03:22] INFO     Results saved to                            inference.py:229
+                    /scratch4/enalisn1/ylu174/VideoArtGS/data/v                 
+                    ideoartgs/realscan/cab1/cab1.n6.npz.                        
+                    To visualize them, run: `python                             
+                    visualize.py                                                
+                    /scratch4/enalisn1/ylu174/VideoArtGS/data/v                 
+                    ideoartgs/realscan/cab1/cab1.n6.npz`                        
+Processing cab1...
+Data shape: video: (143, 3, 392, 518), depths: (143, 392, 518), intrinsics: (143, 3, 3), extrinsics: (143, 4, 4)
+[['cab1', 0.0, 0.0, 0.0, 0.0]]
+=== cab_1r_1p ===
+/data/svillar3/ylu174/Anaconda3/envs/videoartgs/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/data/svillar3/ylu174/Anaconda3/envs/videoartgs/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+[17:03:46] INFO     Initializing PointTracker3D with      point_tracker_3d.py:85
+                    encoder: cotracker_cnn                                      
+           INFO     Loading CoTracker CNN Encoder            cotracker_cnn.py:20
+           INFO     Freezing mode: none                      cotracker_cnn.py:21
+Using cache found in /data/enalisn1/ylu174/.cache/torch/hub/facebookresearch_co-tracker_main
+[17:03:47] INFO     Image Feature Dim: 128               point_tracker_3d.py:106
+/scratch4/enalisn1/ylu174/VideoArtGS/third_party/TAPIP3D/third_party/pointnet_lib/pointnet2_utils.py:26: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:78.)
+  output = torch.cuda.IntTensor(B, npoint)
+inference_res (384, 512)
+[17:03:54] INFO     No queries provided, using a grid at the    inference.py:100
+                    first frame as queries                                      
+[17:06:06] INFO     Results saved to                            inference.py:229
+                    /scratch4/enalisn1/ylu174/VideoArtGS/data/v                 
+                    ideoartgs/realscan/cab_1r_1p/cab_1r_1p.n5.n                 
+                    pz.                                                         
+                    To visualize them, run: `python                             
+                    visualize.py                                                
+                    /scratch4/enalisn1/ylu174/VideoArtGS/data/v                 
+                    ideoartgs/realscan/cab_1r_1p/cab_1r_1p.n5.n                 
+                    pz`                                                         
+Processing cab_1r_1p...
+Data shape: video: (134, 3, 294, 518), depths: (134, 294, 518), intrinsics: (134, 3, 3), extrinsics: (134, 4, 4)
+[['cab_1r_1p', 0.0, 0.0, 0.0, 0.0]]
+=== chair_1r ===
+/data/svillar3/ylu174/Anaconda3/envs/videoartgs/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/data/svillar3/ylu174/Anaconda3/envs/videoartgs/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+[17:06:30] INFO     Initializing PointTracker3D with      point_tracker_3d.py:85
+                    encoder: cotracker_cnn                                      
+           INFO     Loading CoTracker CNN Encoder            cotracker_cnn.py:20
+           INFO     Freezing mode: none                      cotracker_cnn.py:21
+Using cache found in /data/enalisn1/ylu174/.cache/torch/hub/facebookresearch_co-tracker_main
+[17:06:32] INFO     Image Feature Dim: 128               point_tracker_3d.py:106
+/scratch4/enalisn1/ylu174/VideoArtGS/third_party/TAPIP3D/third_party/pointnet_lib/pointnet2_utils.py:26: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:78.)
+  output = torch.cuda.IntTensor(B, npoint)
+inference_res (384, 512)
+[17:06:35] INFO     No queries provided, using a grid at the    inference.py:100
+                    first frame as queries                                      
+[17:07:26] INFO     Results saved to                            inference.py:229
+                    /scratch4/enalisn1/ylu174/VideoArtGS/data/v                 
+                    ideoartgs/realscan/chair_1r/chair_1r.n4.npz                 
+                    .                                                           
+                    To visualize them, run: `python                             
+                    visualize.py                                                
+                    /scratch4/enalisn1/ylu174/VideoArtGS/data/v                 
+                    ideoartgs/realscan/chair_1r/chair_1r.n4.npz                 
+                    `                                                           
+Processing chair_1r...
+Data shape: video: (58, 3, 294, 518), depths: (58, 294, 518), intrinsics: (58, 3, 3), extrinsics: (58, 4, 4)
+[['chair_1r', 0.0, 0.0, 0.0, 0.0]]
+=== coffeemachine_2r ===
+/data/svillar3/ylu174/Anaconda3/envs/videoartgs/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/data/svillar3/ylu174/Anaconda3/envs/videoartgs/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+[17:07:43] INFO     Initializing PointTracker3D with      point_tracker_3d.py:85
+                    encoder: cotracker_cnn                                      
+           INFO     Loading CoTracker CNN Encoder            cotracker_cnn.py:20
+           INFO     Freezing mode: none                      cotracker_cnn.py:21
+Using cache found in /data/enalisn1/ylu174/.cache/torch/hub/facebookresearch_co-tracker_main
+[17:07:45] INFO     Image Feature Dim: 128               point_tracker_3d.py:106
+/scratch4/enalisn1/ylu174/VideoArtGS/third_party/TAPIP3D/third_party/pointnet_lib/pointnet2_utils.py:26: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:78.)
+  output = torch.cuda.IntTensor(B, npoint)
+inference_res (384, 512)
+[17:07:51] INFO     No queries provided, using a grid at the    inference.py:100
+                    first frame as queries                                      
+[17:09:58] INFO     Results saved to                            inference.py:229
+                    /scratch4/enalisn1/ylu174/VideoArtGS/data/v                 
+                    ideoartgs/realscan/coffeemachine_2r/coffeem                 
+                    achine_2r.n5.npz.                                           
+                    To visualize them, run: `python                             
+                    visualize.py                                                
+                    /scratch4/enalisn1/ylu174/VideoArtGS/data/v                 
+                    ideoartgs/realscan/coffeemachine_2r/coffeem                 
+                    achine_2r.n5.npz`                                           
+Processing coffeemachine_2r...
+Data shape: video: (132, 3, 294, 518), depths: (132, 294, 518), intrinsics: (132, 3, 3), extrinsics: (132, 4, 4)
+[['coffeemachine_2r', 0.0, 0.0, 0.0, 0.0]]
+=== mac_1r ===
+/data/svillar3/ylu174/Anaconda3/envs/videoartgs/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/data/svillar3/ylu174/Anaconda3/envs/videoartgs/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+[17:10:17] INFO     Initializing PointTracker3D with      point_tracker_3d.py:85
+                    encoder: cotracker_cnn                                      
+           INFO     Loading CoTracker CNN Encoder            cotracker_cnn.py:20
+           INFO     Freezing mode: none                      cotracker_cnn.py:21
+Using cache found in /data/enalisn1/ylu174/.cache/torch/hub/facebookresearch_co-tracker_main
+[17:10:18] INFO     Image Feature Dim: 128               point_tracker_3d.py:106
+/scratch4/enalisn1/ylu174/VideoArtGS/third_party/TAPIP3D/third_party/pointnet_lib/pointnet2_utils.py:26: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:78.)
+  output = torch.cuda.IntTensor(B, npoint)
+inference_res (384, 512)
+[17:10:21] INFO     No queries provided, using a grid at the    inference.py:100
+                    first frame as queries                                      
+[17:11:08] INFO     Results saved to                            inference.py:229
+                    /scratch4/enalisn1/ylu174/VideoArtGS/data/v                 
+                    ideoartgs/realscan/mac_1r/mac_1r.n4.npz.                    
+                    To visualize them, run: `python                             
+                    visualize.py                                                
+                    /scratch4/enalisn1/ylu174/VideoArtGS/data/v                 
+                    ideoartgs/realscan/mac_1r/mac_1r.n4.npz`                    
+Processing mac_1r...
+Data shape: video: (53, 3, 294, 518), depths: (53, 294, 518), intrinsics: (53, 3, 3), extrinsics: (53, 4, 4)
+[['mac_1r', 0.0, 0.0, 0.0, 0.0]]
+[skip] microwave_1r already done
+=== microwave_ego ===
+/data/svillar3/ylu174/Anaconda3/envs/videoartgs/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/data/svillar3/ylu174/Anaconda3/envs/videoartgs/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+[17:11:28] INFO     Initializing PointTracker3D with      point_tracker_3d.py:85
+                    encoder: cotracker_cnn                                      
+           INFO     Loading CoTracker CNN Encoder            cotracker_cnn.py:20
+           INFO     Freezing mode: none                      cotracker_cnn.py:21
+Using cache found in /data/enalisn1/ylu174/.cache/torch/hub/facebookresearch_co-tracker_main
+[17:11:30] INFO     Image Feature Dim: 128               point_tracker_3d.py:106
+/scratch4/enalisn1/ylu174/VideoArtGS/third_party/TAPIP3D/third_party/pointnet_lib/pointnet2_utils.py:26: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:78.)
+  output = torch.cuda.IntTensor(B, npoint)
+inference_res (384, 512)
+[17:11:36] INFO     No queries provided, using a grid at the    inference.py:100
+                    first frame as queries                                      
+[17:13:45] INFO     Results saved to                            inference.py:229
+                    /scratch4/enalisn1/ylu174/VideoArtGS/data/v                 
+                    ideoartgs/realscan/microwave_ego/microwave_                 
+                    ego.n4.npz.                                                 
+                    To visualize them, run: `python                             
+                    visualize.py                                                
+                    /scratch4/enalisn1/ylu174/VideoArtGS/data/v                 
+                    ideoartgs/realscan/microwave_ego/microwave_                 
+                    ego.n4.npz`                                                 
+Processing microwave_ego...
+Data shape: video: (133, 3, 294, 518), depths: (133, 294, 518), intrinsics: (133, 3, 3), extrinsics: (133, 4, 4)
+[['microwave_ego', 0.0, 0.0, 0.0, 0.0]]

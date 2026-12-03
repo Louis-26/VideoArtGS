@@ -7,7 +7,8 @@ data/*
 debug.sh
 debug.py
 *.slurm
-*.out
+# *.out
+*.err
 # *.png
 *.pth
 meeting_*.mp4

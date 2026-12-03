@@ -3,7 +3,7 @@ import json
 import numpy as np
 from scipy.spatial.transform import Rotation as R
 from tqdm import tqdm
-
+import argparse
 
 def export_urdf(input_dir, output_dir, scene):
     meta_info = json.load(open(os.path.join(input_dir, 'joint_info.json')))
@@ -122,43 +122,41 @@ def export_urdf_glb(input_dir, output_dir, scene):
         f.write(urdf)
 
 
-# dataset = 'artgs'
-dataset = 'videoartgs'
-output_dir = f'outputs/demo'
+if __name__=="__main__":
+    # initialize the parser
+    parser = argparse.ArgumentParser("URDF conversion parser")
+    
+    # add arguments
+    parser.add_argument("--dataset", type=str, default="videoartgs", help="Dataset name")
+    parser.add_argument("--input_dir", type=str, default="outputs", help="Input directory for reconstructed scenes")
+    parser.add_argument("--output_dir", type=str, default="outputs/urdf", help="Output directory for URDF files")
+    parser.add_argument("--subset", type=str, default="sapien", help="Subset of the dataset")
+    parser.add_argument("--model_name", type=str, default="final", help="Model name to use for URDF conversion")
+    parser.add_argument("--scenes", type=str, default="all", help="List of scenes to process (optional)")
+    args = parser.parse_args()
 
-# subset = 'realscan'
-subset = 'sapien'
-# model_name = 'demo'
-model_name = 'final'
-scenes = ['cab1', 'chair_1r', 'coffeemachine_2r', 'microwave_1r', 'cab_1r_1p', 'mac_1r']
-# scenes = ['microwave1']
-scenes = ['100481']
+    # initialize the parameters
+    dataset = args.dataset
+    input_root_dir = args.input_dir
+    output_dir = args.output_dir
+    subset = args.subset
+    model_name = args.model_name
+    scenes = args.scenes
 
-for s in tqdm(scenes):
-    output_scene = os.path.join(output_dir, 'urdf', s)
-    os.makedirs(output_scene, exist_ok=True)
-    input_dir = f'outputs/{dataset}/{subset}/{s}/{model_name}/train/ours_20000'
-    os.system(f'cp -r {input_dir}/meshes {output_scene}/')
-    os.system(f'cp {input_dir}/joint_info.json {output_scene}/')
-    os.system(f'cp {input_dir}/joint_value.npy {output_scene}/')
-    export_urdf(output_scene, output_scene, s)
-    export_urdf_glb(output_scene, output_scene, s)
+    if scenes == "all":
+        scenes = [s for s in os.listdir(f'{input_root_dir}/{dataset}/{subset}') if os.path.isdir(os.path.join(f'{input_root_dir}/{dataset}/{subset}', s))]
+    else:
+        scenes = scenes.strip().split(',')
 
-# subset = 'sapien'
-# model_name = 'base_mi_nt'
-# scenes = [
-#         '100481_new', '101284_new', '101287_new', '101808_new', '101908_new',
-#         '103015_new', '103811_new', '10489_new', '10655_new', '1280_new',
-#         '168_new', '25493_new', '30666_new', '31249_new', '45194_new',
-#         '45503_new', '45612_new', '47648_new', '8961_new', '9016_new'
-#     ]
 
-# for s in tqdm(scenes):
-#     output_scene = os.path.join(output_dir, 'urdf', s)
-#     os.makedirs(output_scene, exist_ok=True)
-#     input_dir = f'outputs/{dataset}/{subset}/{s}/{model_name}/train/ours_20000'
-#     # os.system(f'cp -r {input_dir}/meshes {output_scene}/')
-#     # os.system(f'cp {input_dir}/joint_info.json {output_scene}/')
-#     # os.system(f'cp {input_dir}/joint_value.npy {output_scene}/')
-#     export_urdf(output_scene, output_scene, s)
-#     export_urdf_glb(output_scene, output_scene, s)
+    for s in tqdm(scenes):
+        output_scene = os.path.join(output_dir, subset, s)
+        os.makedirs(output_scene, exist_ok=True)
+        input_dir = f'outputs/{dataset}/{subset}/{s}/{model_name}/train/ours_20000'
+        os.system(f'cp -r {input_dir}/meshes {output_scene}/')
+        os.system(f'cp {input_dir}/joint_info.json {output_scene}/')
+        os.system(f'cp {input_dir}/joint_value.npy {output_scene}/')
+        export_urdf(output_scene, output_scene, s)
+        export_urdf_glb(output_scene, output_scene, s)
+
+   

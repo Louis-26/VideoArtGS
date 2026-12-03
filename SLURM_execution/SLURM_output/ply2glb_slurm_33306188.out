@@ -1,0 +1,633 @@
+🧹 [Cleanup] Deleted previous logs.
+Processing 100481, 3 meshes
+03:49:59 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:50:01 | INFO: Starting glTF 2.0 export
+03:50:01 | INFO: Extracting primitive: part_0.001
+03:50:02 | INFO: Primitives created: 1
+03:50:02 | INFO: Finished glTF 2.0 export in 0.8836314678192139 s
+
+03:50:03 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:50:03 | INFO: Starting glTF 2.0 export
+03:50:03 | INFO: Extracting primitive: part_1.001
+03:50:03 | INFO: Primitives created: 1
+03:50:03 | INFO: Finished glTF 2.0 export in 0.035367488861083984 s
+
+03:50:04 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:50:04 | INFO: Starting glTF 2.0 export
+03:50:04 | INFO: Extracting primitive: part_2.001
+03:50:04 | INFO: Primitives created: 1
+03:50:04 | INFO: Finished glTF 2.0 export in 0.034613609313964844 s
+
+Processing 101284, 3 meshes
+03:50:07 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:50:07 | INFO: Starting glTF 2.0 export
+03:50:07 | INFO: Extracting primitive: part_0.003
+03:50:07 | INFO: Primitives created: 1
+03:50:07 | INFO: Finished glTF 2.0 export in 0.06707406044006348 s
+
+03:50:07 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:50:07 | INFO: Starting glTF 2.0 export
+03:50:07 | INFO: Extracting primitive: part_1.003
+03:50:07 | INFO: Primitives created: 1
+03:50:07 | INFO: Finished glTF 2.0 export in 0.012005805969238281 s
+
+03:50:07 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:50:07 | INFO: Starting glTF 2.0 export
+03:50:07 | INFO: Extracting primitive: part_2.003
+03:50:07 | INFO: Primitives created: 1
+03:50:07 | INFO: Finished glTF 2.0 export in 0.012284517288208008 s
+
+Processing 101287, 3 meshes
+03:50:10 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:50:10 | INFO: Starting glTF 2.0 export
+03:50:10 | INFO: Extracting primitive: part_0.005
+03:50:10 | INFO: Primitives created: 1
+03:50:10 | INFO: Finished glTF 2.0 export in 0.057547807693481445 s
+
+03:50:10 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:50:10 | INFO: Starting glTF 2.0 export
+03:50:10 | INFO: Extracting primitive: part_1.005
+03:50:10 | INFO: Primitives created: 1
+03:50:10 | INFO: Finished glTF 2.0 export in 0.022698402404785156 s
+
+03:50:11 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:50:11 | INFO: Starting glTF 2.0 export
+03:50:11 | INFO: Extracting primitive: part_2.005
+03:50:11 | INFO: Primitives created: 1
+03:50:11 | INFO: Finished glTF 2.0 export in 0.022515058517456055 s
+
+Processing 101808, 3 meshes
+03:51:14 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:51:14 | INFO: Starting glTF 2.0 export
+03:51:14 | INFO: Extracting primitive: part_0.007
+03:51:15 | INFO: Primitives created: 1
+03:51:15 | INFO: Finished glTF 2.0 export in 1.1007161140441895 s
+
+03:51:20 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:51:20 | INFO: Starting glTF 2.0 export
+03:51:20 | INFO: Extracting primitive: part_1.007
+03:51:20 | INFO: Primitives created: 1
+03:51:20 | INFO: Finished glTF 2.0 export in 0.09216833114624023 s
+
+03:51:22 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:51:22 | INFO: Starting glTF 2.0 export
+03:51:22 | INFO: Extracting primitive: part_2.007
+03:51:22 | INFO: Primitives created: 1
+03:51:22 | INFO: Finished glTF 2.0 export in 0.05538630485534668 s
+
+Processing 101908, 4 meshes
+03:52:21 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:52:21 | INFO: Starting glTF 2.0 export
+03:52:21 | INFO: Extracting primitive: part_0.009
+03:52:22 | INFO: Primitives created: 1
+03:52:22 | INFO: Finished glTF 2.0 export in 0.9620001316070557 s
+
+03:52:24 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:52:24 | INFO: Starting glTF 2.0 export
+03:52:24 | INFO: Extracting primitive: part_1.009
+03:52:24 | INFO: Primitives created: 1
+03:52:24 | INFO: Finished glTF 2.0 export in 0.05165410041809082 s
+
+03:52:26 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:52:26 | INFO: Starting glTF 2.0 export
+03:52:26 | INFO: Extracting primitive: part_2.009
+03:52:26 | INFO: Primitives created: 1
+03:52:26 | INFO: Finished glTF 2.0 export in 0.04795408248901367 s
+
+03:52:29 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:52:29 | INFO: Starting glTF 2.0 export
+03:52:29 | INFO: Extracting primitive: part_3.001
+03:52:29 | INFO: Primitives created: 1
+03:52:29 | INFO: Finished glTF 2.0 export in 0.05530691146850586 s
+
+Processing 103015, 4 meshes
+03:52:45 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:52:45 | INFO: Starting glTF 2.0 export
+03:52:46 | INFO: Extracting primitive: part_0.011
+03:52:46 | INFO: Primitives created: 1
+03:52:46 | INFO: Finished glTF 2.0 export in 0.3291628360748291 s
+
+03:52:47 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:52:47 | INFO: Starting glTF 2.0 export
+03:52:47 | INFO: Extracting primitive: part_1.011
+03:52:47 | INFO: Primitives created: 1
+03:52:47 | INFO: Finished glTF 2.0 export in 0.02649402618408203 s
+
+03:52:47 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:52:47 | INFO: Starting glTF 2.0 export
+03:52:47 | INFO: Extracting primitive: part_2.011
+03:52:47 | INFO: Primitives created: 1
+03:52:47 | INFO: Finished glTF 2.0 export in 0.025062084197998047 s
+
+03:52:48 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:52:48 | INFO: Starting glTF 2.0 export
+03:52:48 | INFO: Extracting primitive: part_3.003
+03:52:48 | INFO: Primitives created: 1
+03:52:48 | INFO: Finished glTF 2.0 export in 0.024064302444458008 s
+
+Processing 103811, 7 meshes
+03:54:23 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:54:23 | INFO: Starting glTF 2.0 export
+03:54:24 | INFO: Extracting primitive: part_0.013
+03:54:25 | INFO: Primitives created: 1
+03:54:25 | INFO: Finished glTF 2.0 export in 1.540067434310913 s
+
+03:54:38 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:54:38 | INFO: Starting glTF 2.0 export
+03:54:38 | INFO: Extracting primitive: part_1.013
+03:54:38 | INFO: Primitives created: 1
+03:54:38 | INFO: Finished glTF 2.0 export in 0.2615013122558594 s
+
+03:54:43 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:54:43 | INFO: Starting glTF 2.0 export
+03:54:43 | INFO: Extracting primitive: part_2.013
+03:54:43 | INFO: Primitives created: 1
+03:54:43 | INFO: Finished glTF 2.0 export in 0.10598015785217285 s
+
+03:54:47 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:54:47 | INFO: Starting glTF 2.0 export
+03:54:47 | INFO: Extracting primitive: part_3.005
+03:54:47 | INFO: Primitives created: 1
+03:54:47 | INFO: Finished glTF 2.0 export in 0.0770561695098877 s
+
+03:54:52 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:54:52 | INFO: Starting glTF 2.0 export
+03:54:52 | INFO: Extracting primitive: part_4.001
+03:54:52 | INFO: Primitives created: 1
+03:54:52 | INFO: Finished glTF 2.0 export in 0.09477877616882324 s
+
+03:55:07 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:55:07 | INFO: Starting glTF 2.0 export
+03:55:07 | INFO: Extracting primitive: part_5.001
+03:55:07 | INFO: Primitives created: 1
+03:55:07 | INFO: Finished glTF 2.0 export in 0.26018619537353516 s
+
+03:55:11 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:55:11 | INFO: Starting glTF 2.0 export
+03:55:11 | INFO: Extracting primitive: part_6.001
+03:55:11 | INFO: Primitives created: 1
+03:55:11 | INFO: Finished glTF 2.0 export in 0.07828378677368164 s
+
+Processing 10489, 3 meshes
+03:55:50 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:55:50 | INFO: Starting glTF 2.0 export
+03:55:50 | INFO: Extracting primitive: part_0.015
+03:55:50 | INFO: Primitives created: 1
+03:55:50 | INFO: Finished glTF 2.0 export in 0.634845495223999 s
+
+03:55:53 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:55:53 | INFO: Starting glTF 2.0 export
+03:55:53 | INFO: Extracting primitive: part_1.015
+03:55:53 | INFO: Primitives created: 1
+03:55:53 | INFO: Finished glTF 2.0 export in 0.05869579315185547 s
+
+03:56:00 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:56:00 | INFO: Starting glTF 2.0 export
+03:56:00 | INFO: Extracting primitive: part_2.015
+03:56:00 | INFO: Primitives created: 1
+03:56:00 | INFO: Finished glTF 2.0 export in 0.1354525089263916 s
+
+Processing 10655, 3 meshes
+03:56:37 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:56:37 | INFO: Starting glTF 2.0 export
+03:56:37 | INFO: Extracting primitive: part_0.017
+03:56:37 | INFO: Primitives created: 1
+03:56:37 | INFO: Finished glTF 2.0 export in 0.6214537620544434 s
+
+03:56:43 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:56:43 | INFO: Starting glTF 2.0 export
+03:56:43 | INFO: Extracting primitive: part_1.017
+03:56:43 | INFO: Primitives created: 1
+03:56:43 | INFO: Finished glTF 2.0 export in 0.10891914367675781 s
+
+03:56:51 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:56:51 | INFO: Starting glTF 2.0 export
+03:56:51 | INFO: Extracting primitive: part_2.017
+03:56:52 | INFO: Primitives created: 1
+03:56:52 | INFO: Finished glTF 2.0 export in 0.20232033729553223 s
+
+Processing 1280, 3 meshes
+03:56:57 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:56:57 | INFO: Starting glTF 2.0 export
+03:56:57 | INFO: Extracting primitive: part_0.019
+03:56:57 | INFO: Primitives created: 1
+03:56:57 | INFO: Finished glTF 2.0 export in 0.09926700592041016 s
+
+03:56:57 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:56:57 | INFO: Starting glTF 2.0 export
+03:56:57 | INFO: Extracting primitive: part_1.019
+03:56:57 | INFO: Primitives created: 1
+03:56:57 | INFO: Finished glTF 2.0 export in 0.013313770294189453 s
+
+03:56:57 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:56:57 | INFO: Starting glTF 2.0 export
+03:56:57 | INFO: Extracting primitive: part_2.019
+03:56:57 | INFO: Primitives created: 1
+03:56:57 | INFO: Finished glTF 2.0 export in 0.01245427131652832 s
+
+Processing 168, 3 meshes
+03:57:02 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:57:02 | INFO: Starting glTF 2.0 export
+03:57:02 | INFO: Extracting primitive: part_0.021
+03:57:02 | INFO: Primitives created: 1
+03:57:02 | INFO: Finished glTF 2.0 export in 0.09224796295166016 s
+
+03:57:05 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:57:05 | INFO: Starting glTF 2.0 export
+03:57:05 | INFO: Extracting primitive: part_1.021
+03:57:05 | INFO: Primitives created: 1
+03:57:05 | INFO: Finished glTF 2.0 export in 0.06046462059020996 s
+
+03:57:05 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:57:05 | INFO: Starting glTF 2.0 export
+03:57:05 | INFO: Extracting primitive: part_2.021
+03:57:05 | INFO: Primitives created: 1
+03:57:05 | INFO: Finished glTF 2.0 export in 0.00603485107421875 s
+
+Processing 25493, 4 meshes
+03:57:30 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:57:30 | INFO: Starting glTF 2.0 export
+03:57:30 | INFO: Extracting primitive: part_0.023
+03:57:30 | INFO: Primitives created: 1
+03:57:30 | INFO: Finished glTF 2.0 export in 0.4319188594818115 s
+
+03:57:33 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:57:33 | INFO: Starting glTF 2.0 export
+03:57:33 | INFO: Extracting primitive: part_1.023
+03:57:33 | INFO: Primitives created: 1
+03:57:33 | INFO: Finished glTF 2.0 export in 0.05530500411987305 s
+
+03:57:34 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:57:34 | INFO: Starting glTF 2.0 export
+03:57:34 | INFO: Extracting primitive: part_2.023
+03:57:34 | INFO: Primitives created: 1
+03:57:34 | INFO: Finished glTF 2.0 export in 0.03702878952026367 s
+
+03:57:36 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:57:36 | INFO: Starting glTF 2.0 export
+03:57:36 | INFO: Extracting primitive: part_3.007
+03:57:36 | INFO: Primitives created: 1
+03:57:36 | INFO: Finished glTF 2.0 export in 0.0331573486328125 s
+
+Processing 30666, 10 meshes
+03:58:47 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:58:47 | INFO: Starting glTF 2.0 export
+03:58:48 | INFO: Extracting primitive: part_0.025
+03:58:48 | INFO: Primitives created: 1
+03:58:49 | INFO: Finished glTF 2.0 export in 1.1327846050262451 s
+
+03:58:50 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:58:50 | INFO: Starting glTF 2.0 export
+03:58:50 | INFO: Extracting primitive: part_1.025
+03:58:50 | INFO: Primitives created: 1
+03:58:50 | INFO: Finished glTF 2.0 export in 0.051987648010253906 s
+
+03:58:52 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:58:52 | INFO: Starting glTF 2.0 export
+03:58:52 | INFO: Extracting primitive: part_2.025
+03:58:52 | INFO: Primitives created: 1
+03:58:52 | INFO: Finished glTF 2.0 export in 0.040305137634277344 s
+
+03:58:54 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:58:54 | INFO: Starting glTF 2.0 export
+03:58:54 | INFO: Extracting primitive: part_3.009
+03:58:54 | INFO: Primitives created: 1
+03:58:54 | INFO: Finished glTF 2.0 export in 0.05461931228637695 s
+
+03:58:57 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:58:57 | INFO: Starting glTF 2.0 export
+03:58:57 | INFO: Extracting primitive: part_4.003
+03:58:57 | INFO: Primitives created: 1
+03:58:57 | INFO: Finished glTF 2.0 export in 0.05150151252746582 s
+
+03:58:59 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:58:59 | INFO: Starting glTF 2.0 export
+03:58:59 | INFO: Extracting primitive: part_5.003
+03:58:59 | INFO: Primitives created: 1
+03:58:59 | INFO: Finished glTF 2.0 export in 0.04560112953186035 s
+
+03:59:01 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:59:01 | INFO: Starting glTF 2.0 export
+03:59:01 | INFO: Extracting primitive: part_6.003
+03:59:01 | INFO: Primitives created: 1
+03:59:01 | INFO: Finished glTF 2.0 export in 0.051204681396484375 s
+
+03:59:02 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:59:02 | INFO: Starting glTF 2.0 export
+03:59:02 | INFO: Extracting primitive: part_7.001
+03:59:02 | INFO: Primitives created: 1
+03:59:02 | INFO: Finished glTF 2.0 export in 0.031044721603393555 s
+
+03:59:03 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:59:03 | INFO: Starting glTF 2.0 export
+03:59:03 | INFO: Extracting primitive: part_8.001
+03:59:03 | INFO: Primitives created: 1
+03:59:03 | INFO: Finished glTF 2.0 export in 0.03453350067138672 s
+
+03:59:05 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+03:59:05 | INFO: Starting glTF 2.0 export
+03:59:05 | INFO: Extracting primitive: part_9.001
+03:59:05 | INFO: Primitives created: 1
+03:59:05 | INFO: Finished glTF 2.0 export in 0.047821044921875 s
+
+Processing 31249, 5 meshes
+04:00:00 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:00:00 | INFO: Starting glTF 2.0 export
+04:00:00 | INFO: Extracting primitive: part_0.027
+04:00:01 | INFO: Primitives created: 1
+04:00:01 | INFO: Finished glTF 2.0 export in 0.8841898441314697 s
+
+04:00:04 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:00:04 | INFO: Starting glTF 2.0 export
+04:00:04 | INFO: Extracting primitive: part_1.027
+04:00:04 | INFO: Primitives created: 1
+04:00:04 | INFO: Finished glTF 2.0 export in 0.07161664962768555 s
+
+04:00:07 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:00:07 | INFO: Starting glTF 2.0 export
+04:00:07 | INFO: Extracting primitive: part_2.027
+04:00:07 | INFO: Primitives created: 1
+04:00:07 | INFO: Finished glTF 2.0 export in 0.06439399719238281 s
+
+04:00:10 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:00:10 | INFO: Starting glTF 2.0 export
+04:00:10 | INFO: Extracting primitive: part_3.011
+04:00:10 | INFO: Primitives created: 1
+04:00:10 | INFO: Finished glTF 2.0 export in 0.06067371368408203 s
+
+04:00:12 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:00:12 | INFO: Starting glTF 2.0 export
+04:00:12 | INFO: Extracting primitive: part_4.005
+04:00:12 | INFO: Primitives created: 1
+04:00:12 | INFO: Finished glTF 2.0 export in 0.06138014793395996 s
+
+Processing 45194, 5 meshes
+04:01:18 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:01:18 | INFO: Starting glTF 2.0 export
+04:01:18 | INFO: Extracting primitive: part_0.029
+04:01:19 | INFO: Primitives created: 1
+04:01:19 | INFO: Finished glTF 2.0 export in 1.0526773929595947 s
+
+04:01:23 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:01:23 | INFO: Starting glTF 2.0 export
+04:01:23 | INFO: Extracting primitive: part_1.029
+04:01:23 | INFO: Primitives created: 1
+04:01:23 | INFO: Finished glTF 2.0 export in 0.08653712272644043 s
+
+04:01:27 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:01:27 | INFO: Starting glTF 2.0 export
+04:01:27 | INFO: Extracting primitive: part_2.029
+04:01:27 | INFO: Primitives created: 1
+04:01:27 | INFO: Finished glTF 2.0 export in 0.08475494384765625 s
+
+04:01:32 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:01:32 | INFO: Starting glTF 2.0 export
+04:01:32 | INFO: Extracting primitive: part_3.013
+04:01:32 | INFO: Primitives created: 1
+04:01:32 | INFO: Finished glTF 2.0 export in 0.09776949882507324 s
+
+04:01:36 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:01:36 | INFO: Starting glTF 2.0 export
+04:01:36 | INFO: Extracting primitive: part_4.007
+04:01:37 | INFO: Primitives created: 1
+04:01:37 | INFO: Finished glTF 2.0 export in 0.09733343124389648 s
+
+Processing 45503, 4 meshes
+04:02:23 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:02:23 | INFO: Starting glTF 2.0 export
+04:02:23 | INFO: Extracting primitive: part_0.031
+04:02:23 | INFO: Primitives created: 1
+04:02:23 | INFO: Finished glTF 2.0 export in 0.7718455791473389 s
+
+04:02:27 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:02:27 | INFO: Starting glTF 2.0 export
+04:02:27 | INFO: Extracting primitive: part_1.031
+04:02:27 | INFO: Primitives created: 1
+04:02:27 | INFO: Finished glTF 2.0 export in 0.0946495532989502 s
+
+04:02:31 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:02:31 | INFO: Starting glTF 2.0 export
+04:02:31 | INFO: Extracting primitive: part_2.031
+04:02:31 | INFO: Primitives created: 1
+04:02:31 | INFO: Finished glTF 2.0 export in 0.08872723579406738 s
+
+04:02:35 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:02:35 | INFO: Starting glTF 2.0 export
+04:02:35 | INFO: Extracting primitive: part_3.015
+04:02:35 | INFO: Primitives created: 1
+04:02:35 | INFO: Finished glTF 2.0 export in 0.08617854118347168 s
+
+Processing 45612, 7 meshes
+04:03:10 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:10 | INFO: Starting glTF 2.0 export
+04:03:10 | INFO: Extracting primitive: part_0.033
+04:03:11 | INFO: Primitives created: 1
+04:03:11 | INFO: Finished glTF 2.0 export in 0.7152361869812012 s
+
+04:03:12 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:12 | INFO: Starting glTF 2.0 export
+04:03:12 | INFO: Extracting primitive: part_1.033
+04:03:12 | INFO: Primitives created: 1
+04:03:12 | INFO: Finished glTF 2.0 export in 0.04768228530883789 s
+
+04:03:14 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:14 | INFO: Starting glTF 2.0 export
+04:03:14 | INFO: Extracting primitive: part_2.033
+04:03:14 | INFO: Primitives created: 1
+04:03:14 | INFO: Finished glTF 2.0 export in 0.038133859634399414 s
+
+04:03:15 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:15 | INFO: Starting glTF 2.0 export
+04:03:15 | INFO: Extracting primitive: part_3.017
+04:03:15 | INFO: Primitives created: 1
+04:03:15 | INFO: Finished glTF 2.0 export in 0.03675985336303711 s
+
+04:03:16 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:16 | INFO: Starting glTF 2.0 export
+04:03:16 | INFO: Extracting primitive: part_4.009
+04:03:16 | INFO: Primitives created: 1
+04:03:16 | INFO: Finished glTF 2.0 export in 0.0499873161315918 s
+
+04:03:18 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:18 | INFO: Starting glTF 2.0 export
+04:03:18 | INFO: Extracting primitive: part_5.005
+04:03:18 | INFO: Primitives created: 1
+04:03:18 | INFO: Finished glTF 2.0 export in 0.04985833168029785 s
+
+04:03:19 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:19 | INFO: Starting glTF 2.0 export
+04:03:19 | INFO: Extracting primitive: part_6.005
+04:03:19 | INFO: Primitives created: 1
+04:03:19 | INFO: Finished glTF 2.0 export in 0.04166078567504883 s
+
+Processing 47648, 7 meshes
+04:03:52 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:52 | INFO: Starting glTF 2.0 export
+04:03:52 | INFO: Extracting primitive: part_0.035
+04:03:52 | INFO: Primitives created: 1
+04:03:52 | INFO: Finished glTF 2.0 export in 0.6126484870910645 s
+
+04:03:53 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:53 | INFO: Starting glTF 2.0 export
+04:03:53 | INFO: Extracting primitive: part_1.035
+04:03:53 | INFO: Primitives created: 1
+04:03:53 | INFO: Finished glTF 2.0 export in 0.025620460510253906 s
+
+04:03:54 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:54 | INFO: Starting glTF 2.0 export
+04:03:54 | INFO: Extracting primitive: part_2.035
+04:03:54 | INFO: Primitives created: 1
+04:03:54 | INFO: Finished glTF 2.0 export in 0.02976369857788086 s
+
+04:03:55 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:55 | INFO: Starting glTF 2.0 export
+04:03:55 | INFO: Extracting primitive: part_3.019
+04:03:55 | INFO: Primitives created: 1
+04:03:55 | INFO: Finished glTF 2.0 export in 0.0231168270111084 s
+
+04:03:55 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:55 | INFO: Starting glTF 2.0 export
+04:03:55 | INFO: Extracting primitive: part_4.011
+04:03:55 | INFO: Primitives created: 1
+04:03:55 | INFO: Finished glTF 2.0 export in 0.02857041358947754 s
+
+04:03:56 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:56 | INFO: Starting glTF 2.0 export
+04:03:56 | INFO: Extracting primitive: part_5.007
+04:03:56 | INFO: Primitives created: 1
+04:03:56 | INFO: Finished glTF 2.0 export in 0.017065763473510742 s
+
+04:03:56 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:03:56 | INFO: Starting glTF 2.0 export
+04:03:56 | INFO: Extracting primitive: part_6.007
+04:03:56 | INFO: Primitives created: 1
+04:03:56 | INFO: Finished glTF 2.0 export in 0.016457557678222656 s
+
+Processing 8961, 3 meshes
+04:04:00 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:04:00 | INFO: Starting glTF 2.0 export
+04:04:00 | INFO: Extracting primitive: part_0.037
+04:04:01 | INFO: Primitives created: 1
+04:04:01 | INFO: Finished glTF 2.0 export in 0.10085415840148926 s
+
+04:04:08 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:04:08 | INFO: Starting glTF 2.0 export
+04:04:08 | INFO: Extracting primitive: part_1.037
+04:04:08 | INFO: Primitives created: 1
+04:04:08 | INFO: Finished glTF 2.0 export in 0.19105911254882812 s
+
+04:04:16 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:04:16 | INFO: Starting glTF 2.0 export
+04:04:16 | INFO: Extracting primitive: part_2.037
+04:04:16 | INFO: Primitives created: 1
+04:04:16 | INFO: Finished glTF 2.0 export in 0.1770639419555664 s
+
+Processing 9016, 3 meshes
+04:04:19 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:04:19 | INFO: Starting glTF 2.0 export
+04:04:19 | INFO: Extracting primitive: part_0.039
+04:04:19 | INFO: Primitives created: 1
+04:04:19 | INFO: Finished glTF 2.0 export in 0.06780791282653809 s
+
+04:04:25 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:04:25 | INFO: Starting glTF 2.0 export
+04:04:25 | INFO: Extracting primitive: part_1.039
+04:04:25 | INFO: Primitives created: 1
+04:04:25 | INFO: Finished glTF 2.0 export in 0.12855172157287598 s
+
+04:04:30 | INFO: Draco mesh compression is available, use library at /scratch4/enalisn1/ylu174/blender/3.6/python/lib/python3.10/site-packages/libextern_draco.so
+04:04:30 | INFO: Starting glTF 2.0 export
+04:04:30 | INFO: Extracting primitive: part_2.039
+04:04:31 | INFO: Primitives created: 1
+04:04:31 | INFO: Finished glTF 2.0 export in 0.12704968452453613 s
+
+Blender 3.6.5 (hash cf1e1ed46b7e built 2023-10-18 23:31:25)
+PLY import of 'part_0.ply' took 240.4 ms
+PLY import of 'part_1.ply' took 40.6 ms
+PLY import of 'part_2.ply' took 11.2 ms
+PLY import of 'part_0.ply' took 59.4 ms
+PLY import of 'part_1.ply' took 19.5 ms
+PLY import of 'part_2.ply' took 23.9 ms
+PLY import of 'part_0.ply' took 52.1 ms
+PLY import of 'part_1.ply' took 31.4 ms
+PLY import of 'part_2.ply' took 24.1 ms
+PLY import of 'part_0.ply' took 357.8 ms
+PLY import of 'part_1.ply' took 57.5 ms
+PLY import of 'part_2.ply' took 38.9 ms
+PLY import of 'part_0.ply' took 330.9 ms
+PLY import of 'part_1.ply' took 37.9 ms
+PLY import of 'part_2.ply' took 46.7 ms
+PLY import of 'part_3.ply' took 63.9 ms
+PLY import of 'part_0.ply' took 146.5 ms
+PLY import of 'part_1.ply' took 29.9 ms
+PLY import of 'part_2.ply' took 28.7 ms
+PLY import of 'part_3.ply' took 8.4 ms
+PLY import of 'part_0.ply' took 484.9 ms
+PLY import of 'part_1.ply' took 111.2 ms
+PLY import of 'part_2.ply' took 64.3 ms
+PLY import of 'part_3.ply' took 53.4 ms
+PLY import of 'part_4.ply' took 52.9 ms
+PLY import of 'part_5.ply' took 110.6 ms
+PLY import of 'part_6.ply' took 50.4 ms
+PLY import of 'part_0.ply' took 260.9 ms
+PLY import of 'part_1.ply' took 53.8 ms
+PLY import of 'part_2.ply' took 95.4 ms
+PLY import of 'part_0.ply' took 244.4 ms
+PLY import of 'part_1.ply' took 60.0 ms
+PLY import of 'part_2.ply' took 87.7 ms
+PLY import of 'part_0.ply' took 80.9 ms
+PLY import of 'part_1.ply' took 27.6 ms
+PLY import of 'part_2.ply' took 20.5 ms
+PLY import of 'part_0.ply' took 54.0 ms
+PLY import of 'part_1.ply' took 58.0 ms
+PLY import of 'part_2.ply' took 7.4 ms
+PLY import of 'part_0.ply' took 196.9 ms
+PLY import of 'part_1.ply' took 45.1 ms
+PLY import of 'part_2.ply' took 32.3 ms
+PLY import of 'part_3.ply' took 36.6 ms
+PLY import of 'part_0.ply' took 406.4 ms
+PLY import of 'part_1.ply' took 64.8 ms
+PLY import of 'part_2.ply' took 36.4 ms
+PLY import of 'part_3.ply' took 42.2 ms
+PLY import of 'part_4.ply' took 40.8 ms
+PLY import of 'part_5.ply' took 51.1 ms
+PLY import of 'part_6.ply' took 37.3 ms
+PLY import of 'part_7.ply' took 32.5 ms
+PLY import of 'part_8.ply' took 41.1 ms
+PLY import of 'part_9.ply' took 58.8 ms
+PLY import of 'part_0.ply' took 315.9 ms
+PLY import of 'part_1.ply' took 45.8 ms
+PLY import of 'part_2.ply' took 48.7 ms
+PLY import of 'part_3.ply' took 37.4 ms
+PLY import of 'part_4.ply' took 49.0 ms
+PLY import of 'part_0.ply' took 343.7 ms
+PLY import of 'part_1.ply' took 135.2 ms
+PLY import of 'part_2.ply' took 48.7 ms
+PLY import of 'part_3.ply' took 51.2 ms
+PLY import of 'part_4.ply' took 57.1 ms
+PLY import of 'part_0.ply' took 286.5 ms
+PLY import of 'part_1.ply' took 56.6 ms
+PLY import of 'part_2.ply' took 54.2 ms
+PLY import of 'part_3.ply' took 52.8 ms
+PLY import of 'part_0.ply' took 308.3 ms
+PLY import of 'part_1.ply' took 52.3 ms
+PLY import of 'part_2.ply' took 38.7 ms
+PLY import of 'part_3.ply' took 12.1 ms
+PLY import of 'part_4.ply' took 38.3 ms
+PLY import of 'part_5.ply' took 52.6 ms
+PLY import of 'part_6.ply' took 36.5 ms
+PLY import of 'part_0.ply' took 235.4 ms
+PLY import of 'part_1.ply' took 28.4 ms
+PLY import of 'part_2.ply' took 29.9 ms
+PLY import of 'part_3.ply' took 31.5 ms
+PLY import of 'part_4.ply' took 32.2 ms
+PLY import of 'part_5.ply' took 30.7 ms
+PLY import of 'part_6.ply' took 28.6 ms
+PLY import of 'part_0.ply' took 50.3 ms
+PLY import of 'part_1.ply' took 95.9 ms
+PLY import of 'part_2.ply' took 116.7 ms
+PLY import of 'part_0.ply' took 56.2 ms
+PLY import of 'part_1.ply' took 63.6 ms
+PLY import of 'part_2.ply' took 61.3 ms
+
+Blender quit

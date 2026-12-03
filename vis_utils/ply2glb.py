@@ -1,7 +1,9 @@
 import os
+import sys
+import argparse
 import bpy
 from glob import glob
-
+import argparse
 
 def clear_objects():
     bpy.ops.object.select_all(action='SELECT')
@@ -71,9 +73,18 @@ def convert_ply_to_glb(ply_path):
 
 
 if __name__ == "__main__":
-    # data_dir = '/mnt/fillipo/yuliu/wallbreaker/Projects/VideoArtGS/outputs/demo/urdf'
-    data_dir = os.path.join(os.getcwd(),"outputs/demo/urdf")
-    scenes = sorted(os.listdir(data_dir))
+    parser = argparse.ArgumentParser("PLY to GLB conversion parser")
+    parser.add_argument("--data_dir", type=str, default="outputs/urdf", help="Base URDF directory")
+    parser.add_argument("--subset", type=str, default="sapien", help="Subset of the dataset")
+    parser.add_argument("--scenes", type=str, default="all", help="Comma-separated scenes or 'all'")
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    args = parser.parse_args(argv)
+
+    data_dir = os.path.join(os.getcwd(), args.data_dir, args.subset)
+    if args.scenes == "all":
+        scenes = sorted([s for s in os.listdir(data_dir) if os.path.isdir(os.path.join(data_dir, s))])
+    else:
+        scenes = [s.strip() for s in args.scenes.split(',') if s.strip()]
 
     for s in scenes:
         mesh_dir = os.path.join(data_dir, s, 'meshes')

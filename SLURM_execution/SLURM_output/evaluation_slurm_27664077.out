@@ -1,0 +1,484 @@
+🧹 [Cleanup] Deleted previous logs.
+Running eval.sh
+=> Running mode 1: dataset=videoartgs, subset=sapien
+Evaluating scene: 100481
+⏭️ evaluation  already completed for 100481, skipping.
+Evaluating scene: 101284
+Looking for config file in outputs_PAT/videoartgs/sapien/101284/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/101284/final/cfg_args
+Evaluating ./data/videoartgs/sapien/101284 with outputs_PAT/videoartgs/sapien/101284/final
+pred_joint_list:  [{'origin': array([-0.13167992, -0.60161531,  0.58933866]), 'direction': array([-0.67799443, -0.43327999, -0.59379464]), 'joint_type': 'r', 'center': [0.17118418216705322, -0.5461047291755676, 0.1131243109703064]}, {'origin': array([ 0.0471819 ,  0.63374197, -0.08651806]), 'direction': array([ 0.47189778, -0.15365343, -0.86816078]), 'joint_type': 'r', 'center': [0.30703312158584595, 0.4711737036705017, 0.11248911172151566]}]
+gt_joint_list:  [{'origin': array([-0.09310087, -0.66826909,  0.        ]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 0}, {'origin': array([-0.09162359,  0.67247435,  0.        ]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 1}]
+                      0
+Metric                 
+CD_static      0.007785
+CD_whole       0.038828
+CD_dynamic     0.144649
+angle         41.663821
+distance       4.154257
+CD_dynamic_0   0.285437
+angle_0       53.573249
+distance_0     7.693903
+CD_dynamic_1   0.003861
+angle_1       29.754393
+distance_1     0.614612
+PSNR          -1.000000
+SSIM          -1.000000
+LPIPS         -1.000000
+Evaluating scene: 101287
+Looking for config file in outputs_PAT/videoartgs/sapien/101287/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/101287/final/cfg_args
+Evaluating ./data/videoartgs/sapien/101287 with outputs_PAT/videoartgs/sapien/101287/final
+pred_joint_list:  [{'origin': array([-0.23277317,  0.00690993,  0.14304399]), 'direction': array([-0.05737735, -0.99732918, -0.04519195]), 'joint_type': 'r', 'center': [0.31001245975494385, -0.306425541639328, -0.05812991037964821]}, {'origin': array([-8.72062221e-02,  5.31098187e-01, -5.17789194e-05]), 'direction': array([-1.69671432e-03, -3.76094104e-04, -9.99998510e-01]), 'joint_type': 'r', 'center': [0.27201882004737854, 0.3481397330760956, 0.01237955130636692]}]
+gt_joint_list:  [{'origin': array([-0.08665791,  0.53132336,  0.0956273 ]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 0}, {'origin': array([-0.08917783, -0.51195657,  0.095742  ]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 1}]
+                      0
+Metric                 
+CD_static      4.124355
+CD_whole       0.011748
+CD_dynamic     0.146602
+angle         43.754692
+distance       8.663055
+CD_dynamic_0   0.003965
+angle_0        0.099574
+distance_0     0.010117
+CD_dynamic_1   0.289238
+angle_1       87.409810
+distance_1    17.315993
+PSNR          -1.000000
+SSIM          -1.000000
+LPIPS         -1.000000
+Evaluating scene: 101808
+Looking for config file in outputs_PAT/videoartgs/sapien/101808/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/101808/final/cfg_args
+Evaluating ./data/videoartgs/sapien/101808 with outputs_PAT/videoartgs/sapien/101808/final
+pred_joint_list:  [{'origin': array([-4.70475614e-01, -2.84377835e-04, -5.72524548e-01]), 'direction': array([-4.64189652e-04, -9.99999523e-01,  8.78159015e-04]), 'joint_type': 'r', 'center': [-0.8317635655403137, 0.03701973706483841, -0.3954666256904602]}, {'origin': array([-4.67983156e-01, -3.08632705e-04,  1.56004623e-01]), 'direction': array([ 6.70326990e-04, -9.99999762e-01,  3.24933862e-05]), 'joint_type': 'r', 'center': [-0.6670680642127991, 0.0030211652629077435, 0.2356964349746704]}]
+gt_joint_list:  [{'origin': array([-0.46776119,  0.4281465 , -0.57199019]), 'direction': array([-0.06627497, -0.9978014 ,  0.        ]), 'joint_type': 'r', 'idx': 0}, {'origin': array([-0.46814416,  0.43369219,  0.15593221]), 'direction': array([-0.06627497, -0.9978014 ,  0.        ]), 'joint_type': 'r', 'idx': 1}]
+                     0
+Metric                
+CD_static     0.099618
+CD_whole      0.105838
+CD_dynamic    0.024155
+angle         3.806135
+distance      0.046770
+CD_dynamic_0  0.028198
+angle_0       3.773800
+distance_0    0.087702
+CD_dynamic_1  0.020112
+angle_1       3.838469
+distance_1    0.005838
+PSNR         -1.000000
+SSIM         -1.000000
+LPIPS        -1.000000
+Evaluating scene: 101908
+Looking for config file in outputs_PAT/videoartgs/sapien/101908/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/101908/final/cfg_args
+Evaluating ./data/videoartgs/sapien/101908 with outputs_PAT/videoartgs/sapien/101908/final
+pred_joint_list:  [{'origin': array([-0.34235904,  0.00328186, -0.41638786]), 'direction': array([ 0.01270373, -0.99975133, -0.01832495]), 'joint_type': 'r', 'center': [-0.6701769232749939, -0.6187235116958618, -0.2481124848127365]}, {'origin': array([-0.09378012,  0.27718416, -0.69284695]), 'direction': array([ 0.29884854, -0.87138927, -0.38906336]), 'joint_type': 'r', 'center': [-0.7195239067077637, 0.6217767596244812, -0.2205897569656372]}, {'origin': array([-0.33285531, -0.00035639, -0.18980315]), 'direction': array([-9.46115397e-05, -9.99997973e-01,  2.04360997e-03]), 'joint_type': 'r', 'center': [-0.5772249698638916, -0.006945150904357433, -0.06518424302339554]}]
+gt_joint_list:  [{'origin': array([-0.3321967 , -0.803184  , -0.42992255]), 'direction': array([0, 1, 0]), 'joint_type': 'r', 'idx': 0}, {'origin': array([-0.33172161, -0.382108  , -0.19071232]), 'direction': array([0, 1, 0]), 'joint_type': 'r', 'idx': 1}, {'origin': array([-0.33296274,  0.808077  , -0.43159624]), 'direction': array([ 0, -1,  0]), 'joint_type': 'r', 'idx': 2}]
+                      0
+Metric                 
+CD_static      0.111356
+CD_whole       0.095254
+CD_dynamic     0.057459
+angle         10.258134
+distance       1.075708
+CD_dynamic_0   0.009868
+angle_0        1.277671
+distance_0     0.064056
+CD_dynamic_1   0.012597
+angle_1        0.117216
+distance_1     0.109045
+CD_dynamic_2   0.149911
+angle_2       29.379515
+distance_2     3.054024
+PSNR          -1.000000
+SSIM          -1.000000
+LPIPS         -1.000000
+Evaluating scene: 103015
+Looking for config file in outputs_PAT/videoartgs/sapien/103015/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/103015/final/cfg_args
+Evaluating ./data/videoartgs/sapien/103015 with outputs_PAT/videoartgs/sapien/103015/final
+pred_joint_list:  [{'origin': array([-1.39841659e-03,  3.24677094e-04,  6.90734327e-01]), 'direction': array([-3.44724249e-04, -9.99999881e-01,  4.69348335e-04]), 'joint_type': 'r', 'center': [-0.19195115566253662, 0.0069121308624744415, 0.5572213530540466]}, {'origin': array([-0.00562178, -0.01942963,  0.69838494]), 'direction': array([ 0.02537777, -0.9992969 , -0.02759695]), 'joint_type': 'r', 'center': [-0.2002001255750656, -0.41706588864326477, 0.5519956946372986]}, {'origin': array([ 0.13011758, -0.14765798,  0.45252863]), 'direction': array([ 0.18930832, -0.91613179, -0.3533622 ]), 'joint_type': 'r', 'center': [-0.19536107778549194, 0.47899386286735535, 0.5585088729858398]}]
+gt_joint_list:  [{'origin': array([-0.0015768 , -0.647619  ,  0.69216682]), 'direction': array([ 0, -1,  0]), 'joint_type': 'r', 'idx': 0}, {'origin': array([-0.0015768 , -0.647619  ,  0.69216682]), 'direction': array([ 0, -1,  0]), 'joint_type': 'r', 'idx': 1}, {'origin': array([-0.0015768 , -0.647619  ,  0.69216682]), 'direction': array([ 0, -1,  0]), 'joint_type': 'r', 'idx': 2}]
+                      0
+Metric                 
+CD_static      0.241860
+CD_whole       0.215207
+CD_dynamic     0.011989
+angle          8.605002
+distance       0.161838
+CD_dynamic_0   0.007069
+angle_0        2.148616
+distance_0     0.123155
+CD_dynamic_1   0.004564
+angle_1        0.033366
+distance_1     0.070421
+CD_dynamic_2   0.024333
+angle_2       23.633025
+distance_2     0.291938
+PSNR          -1.000000
+SSIM          -1.000000
+LPIPS         -1.000000
+Evaluating scene: 103811
+Looking for config file in outputs_PAT/videoartgs/sapien/103811/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/103811/final/cfg_args
+Evaluating ./data/videoartgs/sapien/103811 with outputs_PAT/videoartgs/sapien/103811/final
+pred_joint_list:  [{'origin': array([0., 0., 0.]), 'direction': array([ 0.42588809, -0.29786542, -0.85433918]), 'joint_type': 'p', 'center': [-1.0402911901474, -0.08594778925180435, -0.7588248252868652]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.49169457, -0.00663194, -0.87074244]), 'joint_type': 'p', 'center': [-0.9417808055877686, 0.06892739981412888, 0.13149695098400116]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.66759616,  0.00104603, -0.74452293]), 'joint_type': 'p', 'center': [-0.9684666395187378, 0.04309185594320297, -0.2116149514913559]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.77488369,  0.07784929, -0.62729174]), 'joint_type': 'p', 'center': [-1.0057663917541504, -0.00015908938075881451, -0.43267107009887695]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.99999303, -0.00270562, -0.00259091]), 'joint_type': 'p', 'center': [-0.6411343812942505, 0.12464898079633713, 0.5384001731872559]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.86848783,  0.03372094, -0.49456227]), 'joint_type': 'p', 'center': [-0.9430251121520996, -0.23269735276699066, 0.05598066374659538]}]
+gt_joint_list:  [{'origin': array([-0.483586  , -0.00137163, -0.71603848]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 25}, {'origin': array([-0.483586  , -0.00137163, -0.71603848]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 26}, {'origin': array([-0.483586  , -0.00137163, -0.71603848]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 27}, {'origin': array([-0.483586  , -0.00137163, -0.71603848]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 28}, {'origin': array([-0.483586  , -0.00137163, -0.71603848]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 29}, {'origin': array([-0.293641  , -0.06583424,  0.45804298]), 'direction': array([1, 0, 0]), 'joint_type': 'p', 'idx': 30}]
+                      0
+Metric                 
+CD_static      2.342021
+CD_whole       0.460990
+CD_dynamic     4.914010
+angle         40.432675
+distance       0.000000
+CD_dynamic_0   2.440392
+angle_0        0.214636
+distance_0     0.000000
+CD_dynamic_1   2.683742
+angle_1       60.547977
+distance_1     0.000000
+CD_dynamic_2   6.608316
+angle_2       29.716614
+distance_2     0.000000
+CD_dynamic_3   2.482441
+angle_3       48.118198
+distance_3     0.000000
+CD_dynamic_4   2.551596
+angle_4       39.205517
+distance_4     0.000000
+CD_dynamic_5  12.717574
+angle_5       64.793109
+distance_5     0.000000
+PSNR          -1.000000
+SSIM          -1.000000
+LPIPS         -1.000000
+Evaluating scene: 10489
+Looking for config file in outputs_PAT/videoartgs/sapien/10489/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/10489/final/cfg_args
+Evaluating ./data/videoartgs/sapien/10489 with outputs_PAT/videoartgs/sapien/10489/final
+pred_joint_list:  [{'origin': array([-0.28992581, -0.30818409,  0.00047403]), 'direction': array([-6.19058614e-04, -9.55764903e-04, -9.99999344e-01]), 'joint_type': 'r', 'center': [-0.5649920105934143, -0.5044480562210083, 0.5912013649940491]}, {'origin': array([-2.90929109e-01, -3.08397502e-01,  1.46217571e-04]), 'direction': array([-9.25880158e-04,  3.99315817e-04, -9.99999464e-01]), 'joint_type': 'r', 'center': [-0.6096972823143005, -0.511449933052063, -0.2630402445793152]}]
+gt_joint_list:  [{'origin': array([-0.28687769, -0.30829935, -0.899549  ]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 1}, {'origin': array([-0.28687769, -0.30829935, -0.899549  ]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 2}]
+                     0
+Metric                
+CD_static     0.049506
+CD_whole      0.063441
+CD_dynamic    0.010223
+angle         0.061509
+distance      0.215779
+CD_dynamic_0  0.007515
+angle_0       0.065245
+distance_0    0.262101
+CD_dynamic_1  0.012930
+angle_1       0.057772
+distance_1    0.169457
+PSNR         -1.000000
+SSIM         -1.000000
+LPIPS        -1.000000
+Evaluating scene: 10655
+Looking for config file in outputs_PAT/videoartgs/sapien/10655/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/10655/final/cfg_args
+Evaluating ./data/videoartgs/sapien/10655 with outputs_PAT/videoartgs/sapien/10655/final
+pred_joint_list:  [{'origin': array([-1.95039213e-01,  4.42254782e-01, -1.75762871e-05]), 'direction': array([-1.28915824e-04, -9.65957443e-05, -1.00000000e+00]), 'joint_type': 'r', 'center': [-0.3679019808769226, 0.5776110291481018, 0.026917772367596626]}, {'origin': array([-2.11926445e-01, -4.95093048e-01,  1.84879653e-04]), 'direction': array([-9.85108418e-05, -3.31256131e-04, -1.00000000e+00]), 'joint_type': 'r', 'center': [-0.561815619468689, -0.7210032939910889, 0.0471033900976181]}]
+gt_joint_list:  [{'origin': array([-0.21105892, -0.49634208,  0.811119  ]), 'direction': array([ 0,  0, -1]), 'joint_type': 'r', 'idx': 1}, {'origin': array([-0.19533683,  0.44348677,  0.811119  ]), 'direction': array([ 0,  0, -1]), 'joint_type': 'r', 'idx': 2}]
+                     0
+Metric                
+CD_static     0.064341
+CD_whole      0.083495
+CD_dynamic    0.014746
+angle         0.014515
+distance      0.117598
+CD_dynamic_0  0.014772
+angle_0       0.019801
+distance_0    0.118757
+CD_dynamic_1  0.014720
+angle_1       0.009230
+distance_1    0.116439
+PSNR         -1.000000
+SSIM         -1.000000
+LPIPS        -1.000000
+Evaluating scene: 1280
+⏭️ evaluation  already completed for 1280, skipping.
+Evaluating scene: 168
+Looking for config file in outputs_PAT/videoartgs/sapien/168/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/168/final/cfg_args
+Evaluating ./data/videoartgs/sapien/168 with outputs_PAT/videoartgs/sapien/168/final
+pred_joint_list:  [{'origin': array([ 0.21214215, -0.04366862,  0.0044522 ]), 'direction': array([-0.00229527, -0.1124576 , -0.99365383]), 'joint_type': 'r', 'center': [0.5353380441665649, -0.5442084074020386, 0.628633975982666]}, {'origin': array([-0.26657802,  0.54593062, -0.25491238]), 'direction': array([ 0.58832979, -0.0880446 , -0.80381358]), 'joint_type': 'r', 'center': [0.009421967901289463, -0.2754784822463989, -0.5786353349685669]}]
+gt_joint_list:  [{'origin': array([ 0.21739314,  0.        , -0.48966786]), 'direction': array([ 0, -1,  0]), 'joint_type': 'r', 'idx': 0}, {'origin': array([0.21739327, 0.04188373, 0.        ]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 2}]
+                      0
+Metric                 
+CD_static      6.800559
+CD_whole       0.029643
+CD_dynamic     3.162842
+angle         45.703616
+distance      12.769569
+CD_dynamic_0   3.571877
+angle_0       84.948876
+distance_0    25.188713
+CD_dynamic_1   2.753808
+angle_1        6.458356
+distance_1     0.350425
+PSNR          -1.000000
+SSIM          -1.000000
+LPIPS         -1.000000
+Evaluating scene: 25493
+Looking for config file in outputs_PAT/videoartgs/sapien/25493/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/25493/final/cfg_args
+Evaluating ./data/videoartgs/sapien/25493 with outputs_PAT/videoartgs/sapien/25493/final
+pred_joint_list:  [{'origin': array([0., 0., 0.]), 'direction': array([-9.99998450e-01,  4.42747463e-04, -1.67876133e-03]), 'joint_type': 'p', 'center': [-0.4205859303474426, -0.0025012807454913855, 0.13889336585998535]}, {'origin': array([0., 0., 0.]), 'direction': array([ 9.99982297e-01, -6.38797928e-06, -5.94827160e-03]), 'joint_type': 'p', 'center': [-0.43113958835601807, 0.4178801476955414, 0.13600951433181763]}, {'origin': array([0., 0., 0.]), 'direction': array([-0.41184857, -0.03583553, -0.91054738]), 'joint_type': 'p', 'center': [-0.3394901156425476, -0.43873000144958496, 0.0518210232257843]}]
+gt_joint_list:  [{'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 0}, {'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 1}, {'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 2}]
+                      0
+Metric                 
+CD_static      0.119218
+CD_whole       0.066367
+CD_dynamic     0.653026
+angle         22.039758
+distance       0.000000
+CD_dynamic_0   1.431843
+angle_0       65.678987
+distance_0     0.000000
+CD_dynamic_1   0.242063
+angle_1        0.099475
+distance_1     0.000000
+CD_dynamic_2   0.285174
+angle_2        0.340813
+distance_2     0.000000
+PSNR          -1.000000
+SSIM          -1.000000
+LPIPS         -1.000000
+Evaluating scene: 30666
+Looking for config file in outputs_PAT/videoartgs/sapien/30666/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/30666/final/cfg_args
+Evaluating ./data/videoartgs/sapien/30666 with outputs_PAT/videoartgs/sapien/30666/final
+pred_joint_list:  [{'origin': array([0., 0., 0.]), 'direction': array([ 0.82575786,  0.00243391, -0.56401956]), 'joint_type': 'p', 'center': [-0.6825875043869019, 0.5799658894538879, 0.12733380496501923]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.80155587, -0.20898761, -0.56020731]), 'joint_type': 'p', 'center': [-0.7271254658699036, -0.6326650381088257, -0.1461888998746872]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.92211664, -0.05624915, -0.38280159]), 'joint_type': 'p', 'center': [-0.5548079013824463, -0.0003293693589512259, 0.2972138226032257]}, {'origin': array([0., 0., 0.]), 'direction': array([-0.04948309, -0.00678558, -0.99875182]), 'joint_type': 'p', 'center': [-0.6717204451560974, 0.5227488279342651, -0.3616692125797272]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.99114656,  0.00326573, -0.13273159]), 'joint_type': 'p', 'center': [-0.6416284441947937, 0.5724035501480103, -0.051050394773483276]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.99971867,  0.00718904, -0.02260355]), 'joint_type': 'p', 'center': [-0.7029045820236206, -0.5258662104606628, -0.21562863886356354]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.41416445,  0.0084449 , -0.91016281]), 'joint_type': 'p', 'center': [-0.6541520953178406, 0.5687047839164734, 0.2782253623008728]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.88376176,  0.00556616, -0.46790403]), 'joint_type': 'p', 'center': [-0.6495000123977661, -0.574771523475647, 0.3087672293186188]}, {'origin': array([0., 0., 0.]), 'direction': array([ 8.27180564e-01,  1.23239166e-04, -5.61936080e-01]), 'joint_type': 'p', 'center': [-0.6953363418579102, -0.5830234289169312, 0.07292895019054413]}]
+gt_joint_list:  [{'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 0}, {'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 1}, {'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 2}, {'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 3}, {'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 4}, {'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 5}, {'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 6}, {'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 7}, {'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 8}]
+                       0
+Metric                  
+CD_static       0.233005
+CD_whole        0.190604
+CD_dynamic     12.594239
+angle          35.288258
+distance        0.000000
+CD_dynamic_0    1.222269
+angle_0        27.900474
+distance_0      0.000000
+CD_dynamic_1    1.321545
+angle_1        34.189800
+distance_1      0.000000
+CD_dynamic_2    2.275679
+angle_2         1.359140
+distance_2      0.000000
+CD_dynamic_3  100.000000
+angle_3        36.721060
+distance_3      0.000000
+CD_dynamic_4    0.355225
+angle_4        22.762500
+distance_4      0.000000
+CD_dynamic_5    3.661834
+angle_5        65.533289
+distance_5      0.000000
+CD_dynamic_6    1.792022
+angle_6        34.334599
+distance_6      0.000000
+CD_dynamic_7    1.870172
+angle_7         7.629792
+distance_7      0.000000
+CD_dynamic_8    0.849408
+angle_8        87.163669
+distance_8      0.000000
+PSNR           -1.000000
+SSIM           -1.000000
+LPIPS          -1.000000
+Evaluating scene: 31249
+Looking for config file in outputs_PAT/videoartgs/sapien/31249/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/31249/final/cfg_args
+Evaluating ./data/videoartgs/sapien/31249 with outputs_PAT/videoartgs/sapien/31249/final
+pred_joint_list:  [{'origin': array([0., 0., 0.]), 'direction': array([ 9.99998212e-01,  1.84768462e-03, -3.98526900e-04]), 'joint_type': 'p', 'center': [-0.4429921805858612, 0.42814400792121887, 0.36083731055259705]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.99999678, -0.00184664, -0.00172433]), 'joint_type': 'p', 'center': [-0.44900277256965637, -0.3702327013015747, 0.35395824909210205]}, {'origin': array([-2.24281549e-01,  5.36896050e-01,  7.89824699e-05]), 'direction': array([ 7.89902755e-04,  4.77081281e-04, -9.99999583e-01]), 'joint_type': 'r', 'center': [-0.4653250277042389, 0.3867257535457611, -0.17789210379123688]}, {'origin': array([-0.22147809, -0.51268268,  0.03627469]), 'direction': array([ 0.06983712, -0.10039309, -0.99249381]), 'joint_type': 'r', 'center': [-0.5208486914634705, -0.32735586166381836, -0.14942613244056702]}]
+gt_joint_list:  [{'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 0}, {'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 1}, {'origin': array([-0.22285942,  0.53685446,  0.048819  ]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 3}, {'origin': array([-0.22386712, -0.5119219 ,  0.048819  ]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 4}]
+                     0
+Metric                
+CD_static     0.096045
+CD_whole      0.091534
+CD_dynamic    0.126049
+angle         1.832622
+distance      0.057439
+CD_dynamic_0  0.200343
+angle_0       0.144760
+distance_0    0.000000
+CD_dynamic_1  0.285285
+angle_1       0.108299
+distance_1    0.000000
+CD_dynamic_2  0.008571
+angle_2       0.052872
+distance_2    0.077083
+CD_dynamic_3  0.009998
+angle_3       7.024555
+distance_3    0.152673
+PSNR         -1.000000
+SSIM         -1.000000
+LPIPS        -1.000000
+Evaluating scene: 45194
+Looking for config file in outputs_PAT/videoartgs/sapien/45194/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/45194/final/cfg_args
+Evaluating ./data/videoartgs/sapien/45194 with outputs_PAT/videoartgs/sapien/45194/final
+pred_joint_list:  [{'origin': array([-4.09422845e-01,  6.82185531e-01, -5.09291189e-04]), 'direction': array([ 9.33860021e-04, -1.86089092e-04, -9.99999523e-01]), 'joint_type': 'r', 'center': [-0.7591165900230408, 0.4873771369457245, -0.1753033548593521]}, {'origin': array([-4.12943780e-01, -6.67082787e-01, -6.49893831e-04]), 'direction': array([-1.77528727e-05,  9.85221704e-04, -9.99999523e-01]), 'joint_type': 'r', 'center': [-0.7131605744361877, -0.5017293095588684, -0.12914595007896423]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.25021073, -0.27988547, -0.92685419]), 'joint_type': 'p', 'center': [-0.7274146676063538, 0.07480708509683609, 0.508019745349884]}, {'origin': array([0., 0., 0.]), 'direction': array([-0.07514071, -0.89903736, -0.43137655]), 'joint_type': 'p', 'center': [-0.39283403754234314, -0.23999537527561188, 0.30153322219848633]}]
+gt_joint_list:  [{'origin': array([-0.41176484, -0.66816078, -0.50025803]), 'direction': array([ 0,  0, -1]), 'joint_type': 'r', 'idx': 0}, {'origin': array([-0.40982595,  0.68130713, -0.50025803]), 'direction': array([ 0,  0, -1]), 'joint_type': 'r', 'idx': 1}, {'origin': array([ 0.41649199, -0.32163679,  0.40784781]), 'direction': array([-1.,  0.,  0.]), 'joint_type': 'p', 'idx': 2}, {'origin': array([0.41649199, 0.36420768, 0.40596716]), 'direction': array([-1.,  0.,  0.]), 'joint_type': 'p', 'idx': 3}]
+                      0
+Metric                 
+CD_static      1.377369
+CD_whole       0.109170
+CD_dynamic     3.812754
+angle         40.327932
+distance       0.052489
+CD_dynamic_0   0.009046
+angle_0        0.056458
+distance_0     0.115933
+CD_dynamic_1   0.008558
+angle_1        0.054558
+distance_1     0.094024
+CD_dynamic_2   8.894647
+angle_2       85.690693
+distance_2     0.000000
+CD_dynamic_3   6.338766
+angle_3       75.510017
+distance_3     0.000000
+PSNR          -1.000000
+SSIM          -1.000000
+LPIPS         -1.000000
+Evaluating scene: 45503
+Looking for config file in outputs_PAT/videoartgs/sapien/45503/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/45503/final/cfg_args
+Evaluating ./data/videoartgs/sapien/45503 with outputs_PAT/videoartgs/sapien/45503/final
+pred_joint_list:  [{'origin': array([-2.27496698e-01,  4.54208821e-05, -3.24565709e-01]), 'direction': array([ 1.57530867e-05, -1.00000000e+00, -1.50985317e-04]), 'joint_type': 'r', 'center': [-0.5190640687942505, 0.012779129669070244, -0.49836376309394836]}, {'origin': array([-0.22014266,  0.52233976, -0.02751981]), 'direction': array([ 0.04677341, -0.03288657, -0.99836403]), 'joint_type': 'r', 'center': [-0.5095841884613037, 0.39620205760002136, 0.20596502721309662]}, {'origin': array([-0.26011252, -0.35524151, -0.72351563]), 'direction': array([ 0.68129122, -0.72364372,  0.11037204]), 'joint_type': 'r', 'center': [-0.5219389796257019, -0.38925331830978394, 0.33159908652305603]}]
+gt_joint_list:  [{'origin': array([-0.2272052 ,  0.52997971,  0.77883924]), 'direction': array([ 0,  0, -1]), 'joint_type': 'r', 'idx': 0}, {'origin': array([-0.22566282,  0.5398852 , -0.32256294]), 'direction': array([0, 1, 0]), 'joint_type': 'r', 'idx': 1}, {'origin': array([-0.22467267, -0.52859208,  0.77884654]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 2}]
+                      0
+Metric                 
+CD_static      0.115162
+CD_whole       0.079280
+CD_dynamic     0.017567
+angle         28.983253
+distance       3.241473
+CD_dynamic_0   0.012153
+angle_0        3.277823
+distance_0     0.218764
+CD_dynamic_1   0.014764
+angle_1        0.008698
+distance_1     0.203180
+CD_dynamic_2   0.025785
+angle_2       83.663237
+distance_2     9.302475
+PSNR          -1.000000
+SSIM          -1.000000
+LPIPS         -1.000000
+Evaluating scene: 45612
+Looking for config file in outputs_PAT/videoartgs/sapien/45612/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/45612/final/cfg_args
+Evaluating ./data/videoartgs/sapien/45612 with outputs_PAT/videoartgs/sapien/45612/final
+pred_joint_list:  [{'origin': array([0., 0., 0.]), 'direction': array([-0.0189652 , -0.80123264, -0.59805244]), 'joint_type': 'p', 'center': [-0.18210354447364807, 0.3213750422000885, 0.2688518464565277]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.99181569,  0.02291946, -0.12560365]), 'joint_type': 'p', 'center': [-0.483351469039917, -0.4849540889263153, 0.06201474368572235]}, {'origin': array([-0.16149518,  0.28438026, -0.04028478]), 'direction': array([ 0.12265822, -0.07057682, -0.98993635]), 'joint_type': 'r', 'center': [-0.4095887839794159, 0.20335373282432556, -0.11882854998111725]}, {'origin': array([-0.31586316, -0.04382917, -0.17611338]), 'direction': array([ 0.17792629, -0.98118705, -0.07492758]), 'joint_type': 'r', 'center': [-0.5320093631744385, -0.6925150752067566, -0.28281959891319275]}, {'origin': array([ 0.67295474,  0.38553703, -0.21247205]), 'direction': array([ 0.49135634, -0.87064028, -0.02354889]), 'joint_type': 'r', 'center': [-0.4440278112888336, 0.7045774459838867, -0.26279976963996887]}, {'origin': array([-0.00670362, -0.30405933, -0.14971167]), 'direction': array([ 0.99713111, -0.04997598,  0.05685112]), 'joint_type': 'r', 'center': [-0.20587599277496338, -0.26367783546447754, -0.014645641669631004]}]
+gt_joint_list:  [{'origin': array([-0.24067303, -0.84099672,  0.25511301]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 0}, {'origin': array([-0.24272739, -0.33109517,  0.25511301]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 1}, {'origin': array([-0.24049763,  0.32916201, -0.38160601]), 'direction': array([ 0,  0, -1]), 'joint_type': 'r', 'idx': 2}, {'origin': array([-0.23827436,  0.84037761, -0.38160601]), 'direction': array([ 0,  0, -1]), 'joint_type': 'r', 'idx': 3}, {'origin': array([ 0.246307  , -0.59704746,  0.34852842]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 4}, {'origin': array([0.246307  , 0.5888897 , 0.35324779]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 5}]
+                       0
+Metric                  
+CD_static       0.608393
+CD_whole        0.079570
+CD_dynamic     20.894530
+angle          72.495947
+distance       24.077274
+CD_dynamic_0    8.047990
+angle_0        82.784383
+distance_0     83.521213
+CD_dynamic_1    4.759830
+angle_1        86.740914
+distance_1      3.881657
+CD_dynamic_2    0.064865
+angle_2         8.135447
+distance_2      0.058575
+CD_dynamic_3    1.505006
+angle_3        88.650623
+distance_3     57.002200
+CD_dynamic_4  100.000000
+angle_4        79.751004
+distance_4      0.000000
+CD_dynamic_5   10.989490
+angle_5        88.913309
+distance_5      0.000000
+PSNR           -1.000000
+SSIM           -1.000000
+LPIPS          -1.000000
+Evaluating scene: 47648
+Looking for config file in outputs_PAT/videoartgs/sapien/47648/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/47648/final/cfg_args
+Evaluating ./data/videoartgs/sapien/47648 with outputs_PAT/videoartgs/sapien/47648/final
+pred_joint_list:  [{'origin': array([-0.20561224, -0.35963452,  0.00304804]), 'direction': array([ 0.00677419, -0.01234753, -0.99990088]), 'joint_type': 'r', 'center': [-0.3915015757083893, -0.3300141990184784, -0.4807978570461273]}, {'origin': array([-0.03242781, -0.44156262,  0.04795475]), 'direction': array([ 0.09548371, -0.11440206, -0.9888351 ]), 'joint_type': 'r', 'center': [-0.31081444025039673, -0.33631622791290283, 0.46718236804008484]}, {'origin': array([ 0.18628478,  0.85905182, -0.65162277]), 'direction': array([ 0.98132426, -0.18999788,  0.03005996]), 'joint_type': 'r', 'center': [-0.16916154325008392, 0.07626128196716309, -0.3817933201789856]}, {'origin': array([ 0.37315261, -0.00074182,  0.35320771]), 'direction': array([ 0.03348677, -0.99873638, -0.03747527]), 'joint_type': 'r', 'center': [0.016289718449115753, 0.08536118268966675, 0.5751477479934692]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.87032771, -0.49115884,  0.03595342]), 'joint_type': 'p', 'center': [-0.19203051924705505, -0.2218114733695984, -0.1174091249704361]}, {'origin': array([0., 0., 0.]), 'direction': array([ 0.7878595 , -0.51119524, -0.34344849]), 'joint_type': 'p', 'center': [-0.3957757353782654, 0.3369266092777252, -0.4500598609447479]}]
+gt_joint_list:  [{'origin': array([-0.20202081, -0.36827737, -0.103316  ]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 0}, {'origin': array([-0.20050831,  0.36603626, -0.103316  ]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 1}, {'origin': array([-0.10143296, -0.35841568,  0.193048  ]), 'direction': array([ 0,  0, -1]), 'joint_type': 'r', 'idx': 2}, {'origin': array([-0.0961456 ,  0.35564654,  0.193048  ]), 'direction': array([ 0,  0, -1]), 'joint_type': 'r', 'idx': 3}, {'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 4}, {'origin': array([0, 0, 0]), 'direction': array([-1,  0,  0]), 'joint_type': 'p', 'idx': 5}]
+                       0
+Metric                  
+CD_static       0.191282
+CD_whole        0.061977
+CD_dynamic     21.019961
+angle          34.622631
+distance       10.938786
+CD_dynamic_0    0.038365
+angle_0         0.806964
+distance_0      0.100847
+CD_dynamic_1    0.027447
+angle_1        69.912886
+distance_1     19.792577
+CD_dynamic_2    0.044807
+angle_2         8.569752
+distance_2      0.030095
+CD_dynamic_3   20.846611
+angle_3        87.852322
+distance_3     45.709196
+CD_dynamic_4  100.000000
+angle_4        29.503255
+distance_4      0.000000
+CD_dynamic_5    5.162533
+angle_5        11.090608
+distance_5      0.000000
+PSNR           -1.000000
+SSIM           -1.000000
+LPIPS          -1.000000
+Evaluating scene: 8961
+Looking for config file in outputs_PAT/videoartgs/sapien/8961/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/8961/final/cfg_args
+Evaluating ./data/videoartgs/sapien/8961 with outputs_PAT/videoartgs/sapien/8961/final
+pred_joint_list:  [{'origin': array([ 5.65457568e-02, -4.97781992e-01, -8.82493259e-05]), 'direction': array([ 5.85325979e-05,  1.83934128e-04, -1.00000000e+00]), 'joint_type': 'r', 'center': [-0.20791326463222504, -0.40330201387405396, 0.02008245326578617]}, {'origin': array([ 6.44688830e-02,  5.04169464e-01, -9.72127527e-05]), 'direction': array([ 3.52075323e-04, -2.37837972e-04, -9.99999881e-01]), 'joint_type': 'r', 'center': [-0.19835588335990906, 0.38355520367622375, 0.002058721613138914]}]
+gt_joint_list:  [{'origin': array([0.0665638 , 0.50310696, 0.84635502]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 1}, {'origin': array([ 0.05746366, -0.49657881,  0.84635502]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 2}]
+                     0
+Metric                
+CD_static     0.017878
+CD_whole      0.034896
+CD_dynamic    0.021365
+angle         0.017702
+distance      0.040104
+CD_dynamic_0  0.023601
+angle_0       0.024344
+distance_0    0.029225
+CD_dynamic_1  0.019130
+angle_1       0.011059
+distance_1    0.050983
+PSNR         -1.000000
+SSIM         -1.000000
+LPIPS        -1.000000
+Evaluating scene: 9016
+Looking for config file in outputs_PAT/videoartgs/sapien/9016/final/cfg_args
+Config file found: outputs_PAT/videoartgs/sapien/9016/final/cfg_args
+Evaluating ./data/videoartgs/sapien/9016 with outputs_PAT/videoartgs/sapien/9016/final
+pred_joint_list:  [{'origin': array([2.76545048e-01, 6.60257399e-01, 3.45480075e-04]), 'direction': array([ 6.36088604e-04,  2.56828353e-04, -9.99999702e-01]), 'joint_type': 'r', 'center': [-0.10425155609846115, 0.4166574478149414, 0.044884245842695236]}, {'origin': array([ 2.82308161e-01, -6.56687915e-01, -5.91863703e-04]), 'direction': array([ 0.00212605,  0.00181526, -0.99999607]), 'joint_type': 'r', 'center': [-0.08060137927532196, -0.42739102244377136, 0.034245193004608154]}]
+gt_joint_list:  [{'origin': array([ 0.2868444 , -0.65657633,  0.60394901]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 1}, {'origin': array([0.27882879, 0.65630449, 0.60394901]), 'direction': array([0, 0, 1]), 'joint_type': 'r', 'idx': 2}]
+                     0
+Metric                
+CD_static     0.024326
+CD_whole      0.032184
+CD_dynamic    0.015830
+angle         0.099739
+distance      0.369055
+CD_dynamic_0  0.014964
+angle_0       0.160175
+distance_0    0.286067
+CD_dynamic_1  0.016696
+angle_1       0.039304
+distance_1    0.452043
+PSNR         -1.000000
+SSIM         -1.000000
+LPIPS        -1.000000

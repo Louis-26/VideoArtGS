@@ -1,12 +1,16 @@
-# Constant/Non-trainable parameters
-
-- $T$: number of frames extracted in a video(total number of frames for the given object)
-- $M$: number of canonical static multiview frames
-- $N$: number of Gaussian Primitives
-- $i$: gaussian primitive index
-- $t$: frame index, or time index with different ranges
-
 # Estimated parameters
+
+## 3D Gaussian
+- $\mu_i$: position for Gaussian primitive $i$  
+  - $\mu_i^c$: canonical position for Gaussian primitive $i$ 
+  - $\mu_i^t$: position for Gaussian primitive $i$ at time $t$
+- $r_i$: quaternion for Gaussian primitive $i$  
+  - $r_i^c$: canonical unit quaternion for Gaussian primitive $i$ 
+  - $r_i^t$: quaternion for Gaussian primitive $i$ at time $t$
+- $s_i$: scale for Gaussian primitive $i$
+- $\sigma_i$: opacity for Gaussian primitive $i$
+- $h_i$: spherical harmonics coefficients for Gaussian primitive $i$
+
 
 ## segmentation parameters
 
@@ -25,7 +29,7 @@ number of parts in an articulated object, usually containing $1$ static part and
 assignment of each gaussian primitives, as a part id
 
 - notation: $l_i \in \{1, \cdots, K\}$, for $i \in 1, \cdots, N$ where $N$ is the number of gaussian primitives,
-- ground truth: doesn' exist
+- ground truth: doesn't exist
 - estimation: derived from the argmax of the assignment probabilities $\mathbf{m}_i = [m_{i0}, m_{i1}, \dots, m_{i,K-1}]^{\top} \in [0, 1]^K$ for $i \in \{1, \dots, N\}$, i.e., $\hat{k}_i = \arg\max_k m_{ik}$
 - loss function:
   - $\mathcal{L}_{\text{RGB}} = (1 - \lambda_{\text{SSIM}}) \mathcal{L}_1 + \lambda_{\text{SSIM}} (1 - \text{SSIM})$
@@ -45,7 +49,7 @@ part center for each part
 - loss function: $\mathcal{L}_{reg}=0.1 \times \sum_{k=1}^{K-1} \left\| p_k - \frac{\sum_{i=1}^N m_{ik} \sigma_i \mu_i^c}{\sum_{i=1}^N m_{ik} \sigma_i + \epsilon} \right\|_2^2$
 - evaluation metric: CD(Chamfer Distance) loss of static, dynamic and the whole object, as $CD_{static}$, $CD_{dynamic}$, and $CD_{whole}$ respectively.
 
-### part scale vector
+### part radial extent vector
 
 - notation: $\lambda_k \in \mathbb{R}^3$, for $k \in 2, \cdots, K$
 - ground truth: not provided
@@ -53,11 +57,13 @@ part center for each part
 - loss function: $\mathcal{L}_{RGB}$ and $\mathcal{L}_{track}$
 - evaluation metric: implicitely revealed by CD(Chamfer Distance) loss of static, dynamic and the whole object, as $CD_{static}$, $CD_{dynamic}$, and $CD_{whole}$ respectively.
 
-### part rotation matrix
+### part rotation quaternion/matrix
 
-rotation matrix for each movable part
+rotation matrix for each movable part $k \in 2, \cdots, K$
 
-- notation: $V_k \in \mathbb{R}^{3 \times 3}$, for $k \in 2, \cdots, K$
+- notation:
+  - $v_k \in \mathbb{R}^4$
+  - $V_k \in \mathbb{R}^{3 \times 3}$
 - ground truth: not provided
 - estimation: induced by unit quaternion, initialized with identity matrix, and then optimized with loss function
 - loss function: $\mathcal{L}_{RGB}$ and $\mathcal{L}_{track}$
@@ -67,10 +73,10 @@ rotation matrix for each movable part
 
 ### articulation type
 
-- notation: $type$, `prismatic`/`revolute`/`both`/`null`
+- notation: $\tau_k$, `prismatic`/`revolute`/`both`/`null`
 - ground truth: `data/*/*/gt/mobility_v2.json` 
 - estimation
-  - VideoArtGS: derived from motion pattern analysis and VLM inference
+  - VideoArtGS: derived from VLM inference
   - ArtTrans: inferred by the transformer model
 - loss function:
   - VideoArtGS: no loss function
@@ -82,7 +88,7 @@ rotation matrix for each movable part
 - notation: $d_k \in \mathbb{R}^3$, for $k \in 2, \cdots, K$
 - ground truth: `data/*/*/gt/mobility_v2.json`
 - estimation:
-  - VideoArtGS: derived from motion pattern analysis and VLM inference
+  - VideoArtGS: derived from motion pattern analysis 
   - ArtTrans: inferred by the transformer model
 - loss function: $\mathcal{L}_{RGB}$, $\mathcal{L}_{track}$ and $\mathcal{L}_{axis}$
 - evaluation metric: arccosine of the dot product between the predicted axis direction and the ground truth axis direction, i.e., $\arccos(\frac{d_k^{\top} d_k^{gt}}{\|d_k\|\|d_k^{gt}\|}) \times \frac{180 ^\circ}{\pi}$
@@ -120,3 +126,19 @@ $\hat{\mathbf{x}}_i^t = R_k(\mathbf{d}_k, \theta_t)(\mathbf{x}_i^c - \mathbf{o}_
     - ArtTrans: inferred from the transformer model
 - loss function: /
 - evaluation metric: mean absolute error between the predicted joint motion limits and the ground truth joint motion limits, i.e., $\frac{1}{K-1} \limits\sum_{k=2}^K |\theta_{k}^{min,pred} - \theta_{k}^{min,gt}| + |\theta_{k}^{max,pred} - \theta_{k}^{max,gt}|$, `cm` for prismatic joints and `degree` for revolute joints.
+
+## Model output
+### part assignment probability vector
+- notation: $m_i \in \mathbb{R}^K$, $m=1,\ldots,N$
+
+## Gaussian Primitive transformation
+- $q_{k}^t$: quaternion for part $k$ at time $t$($q_{k}^t=q_{k,r}^t+q_{k,d}^t$)
+  - $q_{k,r}^t$: real part of the quaternion for part $k$ at time $t$
+  - $q_{k,d}^t$: dual part of the quaternion for part $k$ at time $t$
+- $q_{g,i}^t$: quaternion for Gaussian primitive $i$ at time $t$ after DQLB
+  - $q_{g,i,r}^t$: real part of the quaternion for Gaussian primitive $i$ at time $t$ after DQLB
+  - $q_{g,i,d}^t$: dual part of the quaternion for Gaussian primitive $i$ at time $t$ after DQLB
+- $\hat{q}_{g,i}^t$: normalized quaternion for Gaussian primitive $i$ at time $t$ after DQLB
+- $R_i^t$: rotation matrix for Gaussian primitive $i$ at time $t$ 
+- $\tilde{t}_i$: quaternion intermediate computation outcome with quaternion multiplication 
+- $t_i$: translation vector for Gaussian primitive $i$ at time $t$

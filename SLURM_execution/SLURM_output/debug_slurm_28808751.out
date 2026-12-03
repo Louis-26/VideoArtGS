@@ -1,0 +1,20 @@
+🧹 [Cleanup] Deleted previous logs.
+semantic features: Parameter containing:
+tensor([[0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.],
+        ...,
+        [0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.]], device='cuda:0', requires_grad=True)
+SH color: torch.Size([42458, 48])
+--- Canonical Gaussian Core Architecture ---
+Total point number N = 42458
+1. Position (mu) shape:   torch.Size([42458, 3])
+2. Rotation (q) shape:    torch.Size([42458, 4])
+3. Scale (s) shape:       torch.Size([42458, 3])
+4. Opacity (alpha) shape: torch.Size([42458, 1])
+5. SH feature shape:      torch.Size([42458, 48])
+6. part feature: torch.Size([42458, 16])
+
+Complete Concantenated feature matrix shape: torch.Size([42458, 75])

@@ -204,44 +204,44 @@ def compute_pcd_torch(K, pose, rgb, depth, mask=None):
     return pts, colors, normals
 
 
-def compute_pcd_torch_batch(c2w, K, rgbs=None, depths=None,
-                         masks=None, eps=0.075, cluster=False, min_samples=5, coord_trans=True):
+    def compute_pcd_torch_batch(c2w, K, rgbs=None, depths=None,
+                            masks=None, eps=0.075, cluster=False, min_samples=5, coord_trans=True):
 
-    B, H, W = depths.shape
-    xyz_map = depth2xyzmap_batch(depths, K) # (B, H, W, 3)
-    # xyz_map = torch.stack([depth2xyzmap_torch(depth, K[0]) for depth in depths], 0)
+        B, H, W = depths.shape
+        xyz_map = depth2xyzmap_batch(depths, K) # (B, H, W, 3)
+        # xyz_map = torch.stack([depth2xyzmap_torch(depth, K[0]) for depth in depths], 0)
 
-    if coord_trans:
-        T = torch.from_numpy(glcam_in_cvcam).float().cuda()[None].repeat(B, 1, 1)
-        c2w = c2w @ T
-    xyz_map = xyz_map.reshape(B, -1, 3) @ c2w[:, :3, :3].transpose(1, 2) + c2w[:, :3, 3].unsqueeze(1)
-    xyz_map = xyz_map.reshape(B, H, W, 3)
-    normal_map = depthpts_to_normal_batch(xyz_map)
-    valid = depths > 0.01
-    if masks is not None:
-        valid = valid & (masks > 0)
-    # remove the points on the border because the normal is zero
-    valid[:, :, 0] = False
-    valid[:, :, -1] = False
-    valid[:, 0, :] = False
-    valid[:, -1, :] = False
+        if coord_trans:
+            T = torch.from_numpy(glcam_in_cvcam).float().cuda()[None].repeat(B, 1, 1)
+            c2w = c2w @ T
+        xyz_map = xyz_map.reshape(B, -1, 3) @ c2w[:, :3, :3].transpose(1, 2) + c2w[:, :3, 3].unsqueeze(1)
+        xyz_map = xyz_map.reshape(B, H, W, 3)
+        normal_map = depthpts_to_normal_batch(xyz_map)
+        valid = depths > 0.01
+        if masks is not None:
+            valid = valid & (masks > 0)
+        # remove the points on the border because the normal is zero
+        valid[:, :, 0] = False
+        valid[:, :, -1] = False
+        valid[:, 0, :] = False
+        valid[:, -1, :] = False
 
-    pts = xyz_map[valid].reshape(-1, 3).cpu().numpy()
-    normals = normal_map[valid].reshape(-1, 3).cpu().numpy()
-    colors = rgbs[valid].reshape(-1, 3).cpu().numpy()
+        pts = xyz_map[valid].reshape(-1, 3).cpu().numpy()
+        normals = normal_map[valid].reshape(-1, 3).cpu().numpy()
+        colors = rgbs[valid].reshape(-1, 3).cpu().numpy()
 
-    pcd = toOpen3dCloud(pts, colors, normals)
-    pcd = pcd.voxel_down_sample(eps / 5)
-    if cluster:
-        pcd, ind = pcd.remove_statistical_outlier(nb_neighbors=30, std_ratio=2.0)
-    pts = np.asarray(pcd.points)
-    colors = np.asarray(pcd.colors)
-    normals = np.asarray(pcd.normals)
-    if cluster:
-        keep_mask = find_biggest_cluster(pts, eps, min_samples)
-    else:
-        keep_mask = np.ones((len(pts)), dtype=bool)
-    return pts[keep_mask], colors[keep_mask], normals[keep_mask]
+        pcd = toOpen3dCloud(pts, colors, normals)
+        pcd = pcd.voxel_down_sample(eps / 5)
+        if cluster:
+            pcd, ind = pcd.remove_statistical_outlier(nb_neighbors=30, std_ratio=2.0)
+        pts = np.asarray(pcd.points)
+        colors = np.asarray(pcd.colors)
+        normals = np.asarray(pcd.normals)
+        if cluster:
+            keep_mask = find_biggest_cluster(pts, eps, min_samples)
+        else:
+            keep_mask = np.ones((len(pts)), dtype=bool)
+        return pts[keep_mask], colors[keep_mask], normals[keep_mask]
 
 
 def compute_pcd_frames_batch(c2w, K, rgbs=None, depths=None,

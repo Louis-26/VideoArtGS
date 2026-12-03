@@ -1,0 +1,589 @@
+🧹 [Cleanup] Deleted previous logs.
+Running train.sh
+=> Running mode 1: dataset=videoartgs, subset=sapien
+Training scene: 100481
+⏭️ [SKIP] Scene 100481 exists, skipping training.
+Training scene: 101284
+Optimizing outputs_PAT/videoartgs/sapien/101284/final
+Loading trained model at iteration None [10/07 19:15:22]
+Found transforms.json file, assuming Nerf data set! [10/07 19:15:22]
+Reading Training Transforms [10/07 19:15:22]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 19:15:22]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 19:15:43]
+Read train transforms with 250 cameras [10/07 19:15:43]
+Read test transforms with 0 cameras [10/07 19:15:43]
+Cameras extent:  5.0201864 [10/07 19:15:43]
+Loading Cameras [10/07 19:15:43]
+Output folder: outputs_PAT/videoartgs/sapien/101284/final [10/07 19:15:59]
+Init GaussianModel and DeformModel. [10/07 19:15:59]
+Init canonical gaussians from coarse gaussian. [10/07 19:16:00]
+
+[ITER 5000] Saving Gaussians [10/07 19:19:26]
+
+[ITER 10000] Saving Gaussians [10/07 19:22:52]
+
+[ITER 15000] Saving Gaussians [10/07 19:26:18]
+
+[ITER 15100] Saving Gaussians [10/07 19:26:23]
+
+[ITER 17000] Saving Gaussians [10/07 19:27:42]
+
+[ITER 18000] Saving Gaussians [10/07 19:28:23]
+
+[ITER 19000] Saving Gaussians [10/07 19:29:05]
+
+[ITER 20000] Saving Gaussians [10/07 19:29:47]
+
+[ITER 20000] Saving Gaussians [10/07 19:29:47]
+
+Training complete. [10/07 19:29:48]
+Training scene: 101287
+Optimizing outputs_PAT/videoartgs/sapien/101287/final
+Loading trained model at iteration None [10/07 19:29:59]
+Found transforms.json file, assuming Nerf data set! [10/07 19:29:59]
+Reading Training Transforms [10/07 19:29:59]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 19:29:59]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 19:30:21]
+Read train transforms with 250 cameras [10/07 19:30:21]
+Read test transforms with 0 cameras [10/07 19:30:21]
+Cameras extent:  4.991713 [10/07 19:30:21]
+Loading Cameras [10/07 19:30:21]
+Output folder: outputs_PAT/videoartgs/sapien/101287/final [10/07 19:30:38]
+Init GaussianModel and DeformModel. [10/07 19:30:38]
+Init canonical gaussians from coarse gaussian. [10/07 19:30:38]
+
+[ITER 5000] Saving Gaussians [10/07 19:34:04]
+
+[ITER 10000] Saving Gaussians [10/07 19:37:29]
+
+[ITER 15000] Saving Gaussians [10/07 19:40:53]
+
+[ITER 15100] Saving Gaussians [10/07 19:40:58]
+
+[ITER 20000] Saving Gaussians [10/07 19:44:16]
+
+Training complete. [10/07 19:44:17]
+Training scene: 101808
+Optimizing outputs_PAT/videoartgs/sapien/101808/final
+Loading trained model at iteration None [10/07 19:44:28]
+Found transforms.json file, assuming Nerf data set! [10/07 19:44:28]
+Reading Training Transforms [10/07 19:44:28]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 19:44:28]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 19:44:50]
+Read train transforms with 250 cameras [10/07 19:44:50]
+Read test transforms with 0 cameras [10/07 19:44:50]
+Cameras extent:  7.157945 [10/07 19:44:51]
+Loading Cameras [10/07 19:44:51]
+Output folder: outputs_PAT/videoartgs/sapien/101808/final [10/07 19:45:07]
+Init GaussianModel and DeformModel. [10/07 19:45:07]
+Init canonical gaussians from coarse gaussian. [10/07 19:45:07]
+
+[ITER 5000] Saving Gaussians [10/07 19:48:30]
+
+[ITER 10000] Saving Gaussians [10/07 19:51:53]
+
+[ITER 15000] Saving Gaussians [10/07 19:55:28]
+
+[ITER 15100] Saving Gaussians [10/07 19:55:34]
+
+[ITER 16000] Saving Gaussians [10/07 19:56:12]
+
+[ITER 17000] Saving Gaussians [10/07 19:56:55]
+
+[ITER 18000] Saving Gaussians [10/07 19:57:37]
+
+[ITER 20000] Saving Gaussians [10/07 19:59:01]
+
+Training complete. [10/07 19:59:02]
+Training scene: 101908
+Optimizing outputs_PAT/videoartgs/sapien/101908/final
+Loading trained model at iteration None [10/07 19:59:13]
+Found transforms.json file, assuming Nerf data set! [10/07 19:59:13]
+Reading Training Transforms [10/07 19:59:13]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 19:59:13]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 19:59:41]
+Read train transforms with 300 cameras [10/07 19:59:41]
+Read test transforms with 0 cameras [10/07 19:59:41]
+Cameras extent:  7.0361 [10/07 19:59:41]
+Loading Cameras [10/07 19:59:41]
+Output folder: outputs_PAT/videoartgs/sapien/101908/final [10/07 20:00:01]
+Init GaussianModel and DeformModel. [10/07 20:00:01]
+Init canonical gaussians from coarse gaussian. [10/07 20:00:02]
+
+[ITER 5000] Saving Gaussians [10/07 20:04:09]
+
+[ITER 10000] Saving Gaussians [10/07 20:08:24]
+
+[ITER 15000] Saving Gaussians [10/07 20:12:37]
+
+[ITER 15100] Saving Gaussians [10/07 20:12:44]
+
+[ITER 16000] Saving Gaussians [10/07 20:13:32]
+
+[ITER 17000] Saving Gaussians [10/07 20:14:26]
+
+[ITER 18000] Saving Gaussians [10/07 20:15:26]
+
+[ITER 19000] Saving Gaussians [10/07 20:16:20]
+
+[ITER 20000] Saving Gaussians [10/07 20:17:13]
+
+[ITER 20000] Saving Gaussians [10/07 20:17:14]
+
+Training complete. [10/07 20:17:15]
+Training scene: 103015
+Optimizing outputs_PAT/videoartgs/sapien/103015/final
+Loading trained model at iteration None [10/07 20:17:26]
+Found transforms.json file, assuming Nerf data set! [10/07 20:17:26]
+Reading Training Transforms [10/07 20:17:26]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 20:17:26]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 20:17:56]
+Read train transforms with 300 cameras [10/07 20:17:56]
+Read test transforms with 0 cameras [10/07 20:17:56]
+Cameras extent:  6.0357175 [10/07 20:17:56]
+Loading Cameras [10/07 20:17:56]
+Output folder: outputs_PAT/videoartgs/sapien/103015/final [10/07 20:18:16]
+Init GaussianModel and DeformModel. [10/07 20:18:16]
+Init canonical gaussians from coarse gaussian. [10/07 20:18:16]
+
+[ITER 5000] Saving Gaussians [10/07 20:22:23]
+
+[ITER 10000] Saving Gaussians [10/07 20:26:28]
+
+[ITER 15000] Saving Gaussians [10/07 20:30:31]
+
+[ITER 15100] Saving Gaussians [10/07 20:30:37]
+
+[ITER 16000] Saving Gaussians [10/07 20:31:21]
+
+[ITER 17000] Saving Gaussians [10/07 20:32:11]
+
+[ITER 18000] Saving Gaussians [10/07 20:33:01]
+
+[ITER 19000] Saving Gaussians [10/07 20:33:50]
+
+[ITER 20000] Saving Gaussians [10/07 20:34:39]
+
+[ITER 20000] Saving Gaussians [10/07 20:34:41]
+
+Training complete. [10/07 20:34:42]
+Training scene: 103811
+Optimizing outputs_PAT/videoartgs/sapien/103811/final
+Loading trained model at iteration None [10/07 20:34:53]
+Found transforms.json file, assuming Nerf data set! [10/07 20:34:53]
+Reading Training Transforms [10/07 20:34:53]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 20:34:53]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 20:35:34]
+Read train transforms with 450 cameras [10/07 20:35:34]
+Read test transforms with 0 cameras [10/07 20:35:34]
+Cameras extent:  8.735783 [10/07 20:35:34]
+Loading Cameras [10/07 20:35:34]
+Output folder: outputs_PAT/videoartgs/sapien/103811/final [10/07 20:36:04]
+Init GaussianModel and DeformModel. [10/07 20:36:04]
+Init canonical gaussians from coarse gaussian. [10/07 20:36:05]
+
+[ITER 5000] Saving Gaussians [10/07 20:39:58]
+
+[ITER 10000] Saving Gaussians [10/07 20:43:51]
+
+[ITER 15000] Saving Gaussians [10/07 20:47:44]
+
+[ITER 15100] Saving Gaussians [10/07 20:47:49]
+
+[ITER 16000] Saving Gaussians [10/07 20:48:32]
+
+[ITER 17000] Saving Gaussians [10/07 20:49:19]
+
+[ITER 18000] Saving Gaussians [10/07 20:50:06]
+
+[ITER 19000] Saving Gaussians [10/07 20:50:53]
+
+[ITER 20000] Saving Gaussians [10/07 20:51:40]
+
+[ITER 20000] Saving Gaussians [10/07 20:51:40]
+
+Training complete. [10/07 20:51:41]
+Training scene: 10489
+Optimizing outputs_PAT/videoartgs/sapien/10489/final
+Loading trained model at iteration None [10/07 20:51:53]
+Found transforms.json file, assuming Nerf data set! [10/07 20:51:53]
+Reading Training Transforms [10/07 20:51:53]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 20:51:53]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 20:52:15]
+Read train transforms with 250 cameras [10/07 20:52:15]
+Read test transforms with 0 cameras [10/07 20:52:15]
+Cameras extent:  6.727257 [10/07 20:52:15]
+Loading Cameras [10/07 20:52:15]
+Output folder: outputs_PAT/videoartgs/sapien/10489/final [10/07 20:52:31]
+Init GaussianModel and DeformModel. [10/07 20:52:31]
+Init canonical gaussians from coarse gaussian. [10/07 20:52:31]
+
+[ITER 5000] Saving Gaussians [10/07 20:56:10]
+
+[ITER 10000] Saving Gaussians [10/07 20:59:48]
+
+[ITER 15000] Saving Gaussians [10/07 21:03:25]
+
+[ITER 15100] Saving Gaussians [10/07 21:03:30]
+
+[ITER 20000] Saving Gaussians [10/07 21:06:50]
+
+Training complete. [10/07 21:06:51]
+Training scene: 10655
+Optimizing outputs_PAT/videoartgs/sapien/10655/final
+Loading trained model at iteration None [10/07 21:07:02]
+Found transforms.json file, assuming Nerf data set! [10/07 21:07:02]
+Reading Training Transforms [10/07 21:07:02]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 21:07:02]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 21:07:26]
+Read train transforms with 250 cameras [10/07 21:07:26]
+Read test transforms with 0 cameras [10/07 21:07:26]
+Cameras extent:  7.082569 [10/07 21:07:26]
+Loading Cameras [10/07 21:07:26]
+Output folder: outputs_PAT/videoartgs/sapien/10655/final [10/07 21:07:43]
+Init GaussianModel and DeformModel. [10/07 21:07:43]
+Init canonical gaussians from coarse gaussian. [10/07 21:07:43]
+
+[ITER 5000] Saving Gaussians [10/07 21:11:07]
+
+[ITER 10000] Saving Gaussians [10/07 21:14:29]
+
+[ITER 15000] Saving Gaussians [10/07 21:17:50]
+
+[ITER 15100] Saving Gaussians [10/07 21:17:55]
+
+[ITER 16000] Saving Gaussians [10/07 21:18:31]
+
+[ITER 17000] Saving Gaussians [10/07 21:19:12]
+
+[ITER 18000] Saving Gaussians [10/07 21:19:53]
+
+[ITER 20000] Saving Gaussians [10/07 21:21:15]
+
+Training complete. [10/07 21:21:15]
+Training scene: 1280
+⏭️ [SKIP] Scene 1280 exists, skipping training.
+Training scene: 168
+Optimizing outputs_PAT/videoartgs/sapien/168/final
+Loading trained model at iteration None [10/07 21:21:26]
+Found transforms.json file, assuming Nerf data set! [10/07 21:21:26]
+Reading Training Transforms [10/07 21:21:26]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 21:21:26]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 21:21:49]
+Read train transforms with 250 cameras [10/07 21:21:49]
+Read test transforms with 0 cameras [10/07 21:21:49]
+Cameras extent:  6.707584 [10/07 21:21:49]
+Loading Cameras [10/07 21:21:49]
+Output folder: outputs_PAT/videoartgs/sapien/168/final [10/07 21:22:06]
+Init GaussianModel and DeformModel. [10/07 21:22:06]
+Init canonical gaussians from coarse gaussian. [10/07 21:22:06]
+
+[ITER 5000] Saving Gaussians [10/07 21:25:32]
+
+[ITER 10000] Saving Gaussians [10/07 21:28:56]
+
+[ITER 15000] Saving Gaussians [10/07 21:32:23]
+
+[ITER 15100] Saving Gaussians [10/07 21:32:28]
+
+[ITER 20000] Saving Gaussians [10/07 21:35:46]
+
+Training complete. [10/07 21:35:47]
+Training scene: 25493
+Optimizing outputs_PAT/videoartgs/sapien/25493/final
+Loading trained model at iteration None [10/07 21:36:00]
+Found transforms.json file, assuming Nerf data set! [10/07 21:36:00]
+Reading Training Transforms [10/07 21:36:00]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 21:36:00]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 21:36:29]
+Read train transforms with 300 cameras [10/07 21:36:29]
+Read test transforms with 0 cameras [10/07 21:36:29]
+Cameras extent:  5.907822 [10/07 21:36:29]
+Loading Cameras [10/07 21:36:29]
+Output folder: outputs_PAT/videoartgs/sapien/25493/final [10/07 21:36:50]
+Init GaussianModel and DeformModel. [10/07 21:36:50]
+Init canonical gaussians from coarse gaussian. [10/07 21:36:50]
+
+[ITER 5000] Saving Gaussians [10/07 21:40:07]
+
+[ITER 10000] Saving Gaussians [10/07 21:43:21]
+
+[ITER 15000] Saving Gaussians [10/07 21:46:34]
+
+[ITER 15100] Saving Gaussians [10/07 21:46:40]
+
+[ITER 16000] Saving Gaussians [10/07 21:47:15]
+
+[ITER 17000] Saving Gaussians [10/07 21:47:54]
+
+[ITER 18000] Saving Gaussians [10/07 21:48:33]
+
+[ITER 19000] Saving Gaussians [10/07 21:49:12]
+
+[ITER 20000] Saving Gaussians [10/07 21:49:51]
+
+[ITER 20000] Saving Gaussians [10/07 21:49:52]
+
+Training complete. [10/07 21:49:54]
+Training scene: 30666
+Optimizing outputs_PAT/videoartgs/sapien/30666/final
+Loading trained model at iteration None [10/07 21:50:06]
+Found transforms.json file, assuming Nerf data set! [10/07 21:50:06]
+Reading Training Transforms [10/07 21:50:06]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 21:50:06]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 21:51:04]
+Read train transforms with 600 cameras [10/07 21:51:04]
+Read test transforms with 0 cameras [10/07 21:51:04]
+Cameras extent:  7.5832887 [10/07 21:51:04]
+Loading Cameras [10/07 21:51:04]
+Output folder: outputs_PAT/videoartgs/sapien/30666/final [10/07 21:51:44]
+Init GaussianModel and DeformModel. [10/07 21:51:44]
+Init canonical gaussians from coarse gaussian. [10/07 21:51:44]
+
+[ITER 5000] Saving Gaussians [10/07 21:56:31]
+
+[ITER 10000] Saving Gaussians [10/07 22:01:20]
+
+[ITER 15000] Saving Gaussians [10/07 22:06:02]
+
+[ITER 15100] Saving Gaussians [10/07 22:06:09]
+
+[ITER 16000] Saving Gaussians [10/07 22:07:00]
+
+[ITER 17000] Saving Gaussians [10/07 22:07:57]
+
+[ITER 18000] Saving Gaussians [10/07 22:08:54]
+
+[ITER 19000] Saving Gaussians [10/07 22:09:51]
+
+[ITER 20000] Saving Gaussians [10/07 22:10:50]
+
+[ITER 20000] Saving Gaussians [10/07 22:10:51]
+
+Training complete. [10/07 22:10:52]
+Training scene: 31249
+Optimizing outputs_PAT/videoartgs/sapien/31249/final
+Loading trained model at iteration None [10/07 22:11:05]
+Found transforms.json file, assuming Nerf data set! [10/07 22:11:05]
+Reading Training Transforms [10/07 22:11:05]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 22:11:05]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 22:11:37]
+Read train transforms with 350 cameras [10/07 22:11:37]
+Read test transforms with 0 cameras [10/07 22:11:37]
+Cameras extent:  6.920621 [10/07 22:11:37]
+Loading Cameras [10/07 22:11:37]
+Output folder: outputs_PAT/videoartgs/sapien/31249/final [10/07 22:12:00]
+Init GaussianModel and DeformModel. [10/07 22:12:00]
+Init canonical gaussians from coarse gaussian. [10/07 22:12:01]
+
+[ITER 5000] Saving Gaussians [10/07 22:16:24]
+
+[ITER 10000] Saving Gaussians [10/07 22:20:31]
+
+[ITER 15000] Saving Gaussians [10/07 22:24:38]
+
+[ITER 15100] Saving Gaussians [10/07 22:24:45]
+
+[ITER 16000] Saving Gaussians [10/07 22:25:30]
+
+[ITER 17000] Saving Gaussians [10/07 22:26:19]
+
+[ITER 18000] Saving Gaussians [10/07 22:27:09]
+
+[ITER 19000] Saving Gaussians [10/07 22:27:59]
+
+[ITER 20000] Saving Gaussians [10/07 22:28:49]
+
+[ITER 20000] Saving Gaussians [10/07 22:28:50]
+
+Training complete. [10/07 22:28:52]
+Training scene: 45194
+Optimizing outputs_PAT/videoartgs/sapien/45194/final
+Loading trained model at iteration None [10/07 22:29:04]
+Found transforms.json file, assuming Nerf data set! [10/07 22:29:04]
+Reading Training Transforms [10/07 22:29:04]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 22:29:04]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 22:29:38]
+Read train transforms with 350 cameras [10/07 22:29:38]
+Read test transforms with 0 cameras [10/07 22:29:38]
+Cameras extent:  7.2702427 [10/07 22:29:38]
+Loading Cameras [10/07 22:29:38]
+Output folder: outputs_PAT/videoartgs/sapien/45194/final [10/07 22:30:02]
+Init GaussianModel and DeformModel. [10/07 22:30:02]
+Init canonical gaussians from coarse gaussian. [10/07 22:30:02]
+
+[ITER 5000] Saving Gaussians [10/07 22:34:21]
+
+[ITER 10000] Saving Gaussians [10/07 22:38:31]
+
+[ITER 15000] Saving Gaussians [10/07 22:42:36]
+
+[ITER 15100] Saving Gaussians [10/07 22:42:42]
+
+[ITER 16000] Saving Gaussians [10/07 22:43:27]
+
+[ITER 17000] Saving Gaussians [10/07 22:44:17]
+
+[ITER 18000] Saving Gaussians [10/07 22:45:07]
+
+[ITER 20000] Saving Gaussians [10/07 22:46:45]
+
+Training complete. [10/07 22:46:46]
+Training scene: 45503
+Optimizing outputs_PAT/videoartgs/sapien/45503/final
+Loading trained model at iteration None [10/07 22:46:57]
+Found transforms.json file, assuming Nerf data set! [10/07 22:46:57]
+Reading Training Transforms [10/07 22:46:57]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 22:46:57]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 22:47:28]
+Read train transforms with 300 cameras [10/07 22:47:28]
+Read test transforms with 0 cameras [10/07 22:47:28]
+Cameras extent:  6.47976 [10/07 22:47:28]
+Loading Cameras [10/07 22:47:28]
+Output folder: outputs_PAT/videoartgs/sapien/45503/final [10/07 22:47:48]
+Init GaussianModel and DeformModel. [10/07 22:47:48]
+Init canonical gaussians from coarse gaussian. [10/07 22:47:49]
+
+[ITER 5000] Saving Gaussians [10/07 22:52:09]
+
+[ITER 10000] Saving Gaussians [10/07 22:56:27]
+
+[ITER 15000] Saving Gaussians [10/07 23:00:35]
+
+[ITER 15100] Saving Gaussians [10/07 23:00:41]
+
+[ITER 16000] Saving Gaussians [10/07 23:01:25]
+
+[ITER 17000] Saving Gaussians [10/07 23:02:14]
+
+[ITER 18000] Saving Gaussians [10/07 23:03:03]
+
+[ITER 19000] Saving Gaussians [10/07 23:03:51]
+
+[ITER 20000] Saving Gaussians [10/07 23:04:40]
+
+[ITER 20000] Saving Gaussians [10/07 23:04:41]
+
+Training complete. [10/07 23:04:43]
+Training scene: 45612
+Optimizing outputs_PAT/videoartgs/sapien/45612/final
+Loading trained model at iteration None [10/07 23:04:54]
+Found transforms.json file, assuming Nerf data set! [10/07 23:04:54]
+Reading Training Transforms [10/07 23:04:54]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 23:04:54]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 23:05:36]
+Read train transforms with 450 cameras [10/07 23:05:36]
+Read test transforms with 0 cameras [10/07 23:05:36]
+Cameras extent:  6.798468 [10/07 23:05:36]
+Loading Cameras [10/07 23:05:36]
+Output folder: outputs_PAT/videoartgs/sapien/45612/final [10/07 23:06:06]
+Init GaussianModel and DeformModel. [10/07 23:06:06]
+Init canonical gaussians from coarse gaussian. [10/07 23:06:07]
+
+[ITER 5000] Saving Gaussians [10/07 23:11:36]
+
+[ITER 10000] Saving Gaussians [10/07 23:17:06]
+
+[ITER 15000] Saving Gaussians [10/07 23:22:19]
+
+[ITER 15100] Saving Gaussians [10/07 23:22:26]
+
+[ITER 16000] Saving Gaussians [10/07 23:23:23]
+
+[ITER 17000] Saving Gaussians [10/07 23:24:26]
+
+[ITER 18000] Saving Gaussians [10/07 23:25:29]
+
+[ITER 19000] Saving Gaussians [10/07 23:26:31]
+
+[ITER 20000] Saving Gaussians [10/07 23:27:34]
+
+[ITER 20000] Saving Gaussians [10/07 23:27:35]
+
+Training complete. [10/07 23:27:37]
+Training scene: 47648
+Optimizing outputs_PAT/videoartgs/sapien/47648/final
+Loading trained model at iteration None [10/07 23:27:48]
+Found transforms.json file, assuming Nerf data set! [10/07 23:27:48]
+Reading Training Transforms [10/07 23:27:48]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 23:27:48]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 23:28:29]
+Read train transforms with 450 cameras [10/07 23:28:29]
+Read test transforms with 0 cameras [10/07 23:28:29]
+Cameras extent:  6.385374 [10/07 23:28:29]
+Loading Cameras [10/07 23:28:29]
+Output folder: outputs_PAT/videoartgs/sapien/47648/final [10/07 23:28:59]
+Init GaussianModel and DeformModel. [10/07 23:28:59]
+Init canonical gaussians from coarse gaussian. [10/07 23:28:59]
+
+[ITER 5000] Saving Gaussians [10/07 23:34:06]
+
+[ITER 10000] Saving Gaussians [10/07 23:39:11]
+
+[ITER 15000] Saving Gaussians [10/07 23:44:15]
+
+[ITER 15100] Saving Gaussians [10/07 23:44:22]
+
+[ITER 16000] Saving Gaussians [10/07 23:45:18]
+
+[ITER 20000] Saving Gaussians [10/07 23:49:20]
+
+Training complete. [10/07 23:49:21]
+Training scene: 8961
+Optimizing outputs_PAT/videoartgs/sapien/8961/final
+Loading trained model at iteration None [10/07 23:49:32]
+Found transforms.json file, assuming Nerf data set! [10/07 23:49:32]
+Reading Training Transforms [10/07 23:49:32]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 23:49:32]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 23:49:56]
+Read train transforms with 250 cameras [10/07 23:49:56]
+Read test transforms with 0 cameras [10/07 23:49:56]
+Cameras extent:  6.311898 [10/07 23:49:56]
+Loading Cameras [10/07 23:49:56]
+Output folder: outputs_PAT/videoartgs/sapien/8961/final [10/07 23:50:12]
+Init GaussianModel and DeformModel. [10/07 23:50:12]
+Init canonical gaussians from coarse gaussian. [10/07 23:50:12]
+
+[ITER 5000] Saving Gaussians [10/07 23:53:38]
+
+[ITER 10000] Saving Gaussians [10/07 23:57:01]
+
+[ITER 15000] Saving Gaussians [11/07 00:00:25]
+
+[ITER 15100] Saving Gaussians [11/07 00:00:29]
+
+[ITER 17000] Saving Gaussians [11/07 00:01:47]
+
+[ITER 18000] Saving Gaussians [11/07 00:02:28]
+
+[ITER 20000] Saving Gaussians [11/07 00:03:50]
+
+Training complete. [11/07 00:03:50]
+Training scene: 9016
+Optimizing outputs_PAT/videoartgs/sapien/9016/final
+Loading trained model at iteration None [11/07 00:04:01]
+Found transforms.json file, assuming Nerf data set! [11/07 00:04:01]
+Reading Training Transforms [11/07 00:04:01]
+reading flows with neighbors=20, interval=30, resolution=1 [11/07 00:04:01]
+reading flows with neighbors=20, interval=30, resolution=1 [11/07 00:04:22]
+Read train transforms with 250 cameras [11/07 00:04:22]
+Read test transforms with 0 cameras [11/07 00:04:22]
+Cameras extent:  5.7986197 [11/07 00:04:22]
+Loading Cameras [11/07 00:04:22]
+Output folder: outputs_PAT/videoartgs/sapien/9016/final [11/07 00:04:39]
+Init GaussianModel and DeformModel. [11/07 00:04:39]
+Init canonical gaussians from coarse gaussian. [11/07 00:04:39]
+
+[ITER 5000] Saving Gaussians [11/07 00:08:03]
+
+[ITER 10000] Saving Gaussians [11/07 00:11:25]
+
+[ITER 15000] Saving Gaussians [11/07 00:14:48]
+
+[ITER 15100] Saving Gaussians [11/07 00:14:52]
+
+[ITER 17000] Saving Gaussians [11/07 00:16:09]
+
+[ITER 20000] Saving Gaussians [11/07 00:18:10]
+
+Training complete. [11/07 00:18:11]

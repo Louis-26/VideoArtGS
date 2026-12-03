@@ -219,18 +219,34 @@ jupyter nbconvert --to notebook --execute --inplace vis_videoartgs.ipynb
 # step 6: export URDF and USD files
 ```bash
 cd "$(git rev-parse --show-toplevel)"
-python vis_utils/json2urdf.py
-
+# export URDF files
+python vis_utils/json2urdf.py \
+    --dataset videoartgs \
+    --input_dir outputs \
+    --output_dir outputs/urdf \
+    --subset sapien \
+    --model_name final \
+    --scenes all
 ```
 
-
-install blender
+install blender and render glb files
 ```bash
 wget https://download.blender.org/release/Blender3.6/blender-3.6.5-linux-x64.tar.xz
-tar -xvf blender-3.6.5-linux-x64.tar.xz
+mkdir -p blender && tar -xvf blender-3.6.5-linux-x64.tar.xz -C blender --strip-components=1 && rm -rf blender-3.6.5-linux-x64.tar.xz
+cd "$(git rev-parse --show-toplevel)"
+
+# export glb files
+../blender/blender -b -P vis_utils/ply2glb.py \
+    --dataset videoartgs \
+    --input_dir outputs \
+    --output_dir outputs/glb \
+    --subset sapien \
+    --model_name final \
+    --scenes all 
+
+# alternatively, because of potential OOM
+cd "$(git rev-parse --show-toplevel)/SLURM_execution/SLURM_script"
+sbatch export_glb.sh
 ```
 
-```bash
-cd "$(git rev-parse --show-toplevel)"
-../blender-3.6.5-linux-x64/blender -b -P vis_utils/ply2glb.py
-```
+## steo

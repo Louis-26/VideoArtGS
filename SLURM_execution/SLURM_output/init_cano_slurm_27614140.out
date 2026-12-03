@@ -1,0 +1,383 @@
+🧹 [Cleanup] Deleted previous logs.
+Running init_cano.sh
+=> Running mode 1: dataset=videoartgs, subset=sapien
+Optimizing outputs_PAT/videoartgs/sapien/100481/init
+Output folder: outputs_PAT/videoartgs/sapien/100481/init [10/07 04:11:42]
+Found transforms.json file, assuming Nerf data set! [10/07 04:11:42]
+Reading Training Transforms [10/07 04:11:42]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:11:42]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:11:56]
+Read train transforms with 250 cameras [10/07 04:11:56]
+Read test transforms with 0 cameras [10/07 04:11:56]
+Cameras extent:  6.944627 [10/07 04:11:56]
+Loading Cameras [10/07 04:11:56]
+Number of points at initialisation :  105806 [10/07 04:12:12]
+
+[ITER 5000] Saving deformation model [10/07 04:12:54]
+
+[ITER 10000] Saving deformation model [10/07 04:13:39]
+
+[ITER 15000] Saving deformation model [10/07 04:14:25]
+
+[ITER 20000] Saving deformation model [10/07 04:15:08]
+Optimizing outputs_PAT/videoartgs/sapien/101284/init
+Output folder: outputs_PAT/videoartgs/sapien/101284/init [10/07 04:15:20]
+Found transforms.json file, assuming Nerf data set! [10/07 04:15:20]
+Reading Training Transforms [10/07 04:15:20]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:15:20]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:15:39]
+Read train transforms with 250 cameras [10/07 04:15:39]
+Read test transforms with 0 cameras [10/07 04:15:39]
+Cameras extent:  5.0201864 [10/07 04:15:39]
+Loading Cameras [10/07 04:15:39]
+Number of points at initialisation :  17293 [10/07 04:15:56]
+
+[ITER 5000] Saving deformation model [10/07 04:16:34]
+
+[ITER 10000] Saving deformation model [10/07 04:17:14]
+
+[ITER 15000] Saving deformation model [10/07 04:17:55]
+
+[ITER 20000] Saving deformation model [10/07 04:18:34]
+Optimizing outputs_PAT/videoartgs/sapien/101287/init
+Output folder: outputs_PAT/videoartgs/sapien/101287/init [10/07 04:18:46]
+Found transforms.json file, assuming Nerf data set! [10/07 04:18:46]
+Reading Training Transforms [10/07 04:18:46]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:18:46]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:19:06]
+Read train transforms with 250 cameras [10/07 04:19:06]
+Read test transforms with 0 cameras [10/07 04:19:06]
+Cameras extent:  4.991713 [10/07 04:19:06]
+Loading Cameras [10/07 04:19:06]
+Number of points at initialisation :  20731 [10/07 04:19:22]
+
+[ITER 5000] Saving deformation model [10/07 04:20:00]
+
+[ITER 10000] Saving deformation model [10/07 04:20:41]
+
+[ITER 15000] Saving deformation model [10/07 04:21:23]
+
+[ITER 20000] Saving deformation model [10/07 04:22:03]
+Optimizing outputs_PAT/videoartgs/sapien/101808/init
+Output folder: outputs_PAT/videoartgs/sapien/101808/init [10/07 04:22:16]
+Found transforms.json file, assuming Nerf data set! [10/07 04:22:16]
+Reading Training Transforms [10/07 04:22:16]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:22:16]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:22:36]
+Read train transforms with 250 cameras [10/07 04:22:36]
+Read test transforms with 0 cameras [10/07 04:22:36]
+Cameras extent:  7.157945 [10/07 04:22:36]
+Loading Cameras [10/07 04:22:36]
+Number of points at initialisation :  177928 [10/07 04:22:52]
+
+[ITER 5000] Saving deformation model [10/07 04:23:37]
+
+[ITER 10000] Saving deformation model [10/07 04:24:23]
+
+[ITER 15000] Saving deformation model [10/07 04:25:09]
+
+[ITER 20000] Saving deformation model [10/07 04:25:54]
+Optimizing outputs_PAT/videoartgs/sapien/101908/init
+Output folder: outputs_PAT/videoartgs/sapien/101908/init [10/07 04:26:07]
+Found transforms.json file, assuming Nerf data set! [10/07 04:26:07]
+Reading Training Transforms [10/07 04:26:07]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:26:07]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:26:31]
+Read train transforms with 300 cameras [10/07 04:26:31]
+Read test transforms with 0 cameras [10/07 04:26:31]
+Cameras extent:  7.0361 [10/07 04:26:31]
+Loading Cameras [10/07 04:26:31]
+Number of points at initialisation :  135859 [10/07 04:26:51]
+
+[ITER 5000] Saving deformation model [10/07 04:27:34]
+
+[ITER 10000] Saving deformation model [10/07 04:28:21]
+
+[ITER 15000] Saving deformation model [10/07 04:29:10]
+
+[ITER 20000] Saving deformation model [10/07 04:29:58]
+Optimizing outputs_PAT/videoartgs/sapien/103015/init
+Output folder: outputs_PAT/videoartgs/sapien/103015/init [10/07 04:30:11]
+Found transforms.json file, assuming Nerf data set! [10/07 04:30:11]
+Reading Training Transforms [10/07 04:30:11]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:30:11]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:30:39]
+Read train transforms with 300 cameras [10/07 04:30:39]
+Read test transforms with 0 cameras [10/07 04:30:39]
+Cameras extent:  6.0357175 [10/07 04:30:39]
+Loading Cameras [10/07 04:30:39]
+Number of points at initialisation :  83355 [10/07 04:30:58]
+
+[ITER 5000] Saving deformation model [10/07 04:31:40]
+
+[ITER 10000] Saving deformation model [10/07 04:32:27]
+
+[ITER 15000] Saving deformation model [10/07 04:33:18]
+
+[ITER 20000] Saving deformation model [10/07 04:34:05]
+Optimizing outputs_PAT/videoartgs/sapien/103811/init
+Output folder: outputs_PAT/videoartgs/sapien/103811/init [10/07 04:34:20]
+Found transforms.json file, assuming Nerf data set! [10/07 04:34:20]
+Reading Training Transforms [10/07 04:34:20]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:34:20]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:34:58]
+Read train transforms with 450 cameras [10/07 04:34:58]
+Read test transforms with 0 cameras [10/07 04:34:58]
+Cameras extent:  8.735783 [10/07 04:34:58]
+Loading Cameras [10/07 04:34:58]
+Number of points at initialisation :  253060 [10/07 04:35:27]
+
+[ITER 5000] Saving deformation model [10/07 04:36:12]
+
+[ITER 10000] Saving deformation model [10/07 04:36:58]
+
+[ITER 15000] Saving deformation model [10/07 04:37:44]
+
+[ITER 20000] Saving deformation model [10/07 04:38:28]
+Optimizing outputs_PAT/videoartgs/sapien/10489/init
+Output folder: outputs_PAT/videoartgs/sapien/10489/init [10/07 04:38:41]
+Found transforms.json file, assuming Nerf data set! [10/07 04:38:41]
+Reading Training Transforms [10/07 04:38:41]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:38:41]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:39:01]
+Read train transforms with 250 cameras [10/07 04:39:01]
+Read test transforms with 0 cameras [10/07 04:39:01]
+Cameras extent:  6.727257 [10/07 04:39:01]
+Loading Cameras [10/07 04:39:01]
+Number of points at initialisation :  160130 [10/07 04:39:18]
+
+[ITER 5000] Saving deformation model [10/07 04:40:03]
+
+[ITER 10000] Saving deformation model [10/07 04:40:48]
+
+[ITER 15000] Saving deformation model [10/07 04:41:32]
+
+[ITER 20000] Saving deformation model [10/07 04:42:13]
+Optimizing outputs_PAT/videoartgs/sapien/10655/init
+Output folder: outputs_PAT/videoartgs/sapien/10655/init [10/07 04:42:25]
+Found transforms.json file, assuming Nerf data set! [10/07 04:42:26]
+Reading Training Transforms [10/07 04:42:26]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:42:26]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:42:48]
+Read train transforms with 250 cameras [10/07 04:42:48]
+Read test transforms with 0 cameras [10/07 04:42:48]
+Cameras extent:  7.082569 [10/07 04:42:48]
+Loading Cameras [10/07 04:42:48]
+Number of points at initialisation :  152587 [10/07 04:43:05]
+
+[ITER 5000] Saving deformation model [10/07 04:43:49]
+
+[ITER 10000] Saving deformation model [10/07 04:44:34]
+
+[ITER 15000] Saving deformation model [10/07 04:45:20]
+
+[ITER 20000] Saving deformation model [10/07 04:46:01]
+Optimizing outputs_PAT/videoartgs/sapien/1280/init
+Output folder: outputs_PAT/videoartgs/sapien/1280/init [10/07 04:46:15]
+Found transforms.json file, assuming Nerf data set! [10/07 04:46:15]
+Reading Training Transforms [10/07 04:46:15]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:46:15]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:46:34]
+Read train transforms with 250 cameras [10/07 04:46:34]
+Read test transforms with 0 cameras [10/07 04:46:34]
+Cameras extent:  6.1002965 [10/07 04:46:34]
+Loading Cameras [10/07 04:46:34]
+Number of points at initialisation :  23303 [10/07 04:46:51]
+
+[ITER 5000] Saving deformation model [10/07 04:47:28]
+
+[ITER 10000] Saving deformation model [10/07 04:48:12]
+
+[ITER 15000] Saving deformation model [10/07 04:49:00]
+
+[ITER 20000] Saving deformation model [10/07 04:49:48]
+Optimizing outputs_PAT/videoartgs/sapien/168/init
+Output folder: outputs_PAT/videoartgs/sapien/168/init [10/07 04:50:01]
+Found transforms.json file, assuming Nerf data set! [10/07 04:50:01]
+Reading Training Transforms [10/07 04:50:01]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:50:01]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:50:21]
+Read train transforms with 250 cameras [10/07 04:50:21]
+Read test transforms with 0 cameras [10/07 04:50:21]
+Cameras extent:  6.707584 [10/07 04:50:21]
+Loading Cameras [10/07 04:50:21]
+Number of points at initialisation :  28906 [10/07 04:50:38]
+
+[ITER 5000] Saving deformation model [10/07 04:51:15]
+
+[ITER 10000] Saving deformation model [10/07 04:51:56]
+
+[ITER 15000] Saving deformation model [10/07 04:52:40]
+
+[ITER 20000] Saving deformation model [10/07 04:53:22]
+Optimizing outputs_PAT/videoartgs/sapien/25493/init
+Output folder: outputs_PAT/videoartgs/sapien/25493/init [10/07 04:53:34]
+Found transforms.json file, assuming Nerf data set! [10/07 04:53:34]
+Reading Training Transforms [10/07 04:53:34]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:53:34]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:54:00]
+Read train transforms with 300 cameras [10/07 04:54:00]
+Read test transforms with 0 cameras [10/07 04:54:00]
+Cameras extent:  5.907822 [10/07 04:54:00]
+Loading Cameras [10/07 04:54:00]
+Number of points at initialisation :  81039 [10/07 04:54:19]
+
+[ITER 5000] Saving deformation model [10/07 04:55:00]
+
+[ITER 10000] Saving deformation model [10/07 04:55:47]
+
+[ITER 15000] Saving deformation model [10/07 04:56:36]
+
+[ITER 20000] Saving deformation model [10/07 04:57:24]
+Optimizing outputs_PAT/videoartgs/sapien/30666/init
+Output folder: outputs_PAT/videoartgs/sapien/30666/init [10/07 04:57:39]
+Found transforms.json file, assuming Nerf data set! [10/07 04:57:39]
+Reading Training Transforms [10/07 04:57:39]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:57:39]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 04:58:31]
+Read train transforms with 600 cameras [10/07 04:58:31]
+Read test transforms with 0 cameras [10/07 04:58:31]
+Cameras extent:  7.5832887 [10/07 04:58:31]
+Loading Cameras [10/07 04:58:31]
+Number of points at initialisation :  173772 [10/07 04:59:10]
+
+[ITER 5000] Saving deformation model [10/07 04:59:54]
+
+[ITER 10000] Saving deformation model [10/07 05:00:39]
+
+[ITER 15000] Saving deformation model [10/07 05:01:26]
+
+[ITER 20000] Saving deformation model [10/07 05:02:10]
+Optimizing outputs_PAT/videoartgs/sapien/31249/init
+Output folder: outputs_PAT/videoartgs/sapien/31249/init [10/07 05:02:24]
+Found transforms.json file, assuming Nerf data set! [10/07 05:02:24]
+Reading Training Transforms [10/07 05:02:24]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:02:24]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:02:54]
+Read train transforms with 350 cameras [10/07 05:02:54]
+Read test transforms with 0 cameras [10/07 05:02:54]
+Cameras extent:  6.920621 [10/07 05:02:54]
+Loading Cameras [10/07 05:02:54]
+Number of points at initialisation :  176809 [10/07 05:03:17]
+
+[ITER 5000] Saving deformation model [10/07 05:04:03]
+
+[ITER 10000] Saving deformation model [10/07 05:04:52]
+
+[ITER 15000] Saving deformation model [10/07 05:05:45]
+
+[ITER 20000] Saving deformation model [10/07 05:06:34]
+Optimizing outputs_PAT/videoartgs/sapien/45194/init
+Output folder: outputs_PAT/videoartgs/sapien/45194/init [10/07 05:06:48]
+Found transforms.json file, assuming Nerf data set! [10/07 05:06:49]
+Reading Training Transforms [10/07 05:06:49]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:06:49]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:07:19]
+Read train transforms with 350 cameras [10/07 05:07:19]
+Read test transforms with 0 cameras [10/07 05:07:19]
+Cameras extent:  7.2702427 [10/07 05:07:19]
+Loading Cameras [10/07 05:07:19]
+Number of points at initialisation :  223873 [10/07 05:07:41]
+
+[ITER 5000] Saving deformation model [10/07 05:08:29]
+
+[ITER 10000] Saving deformation model [10/07 05:09:20]
+
+[ITER 15000] Saving deformation model [10/07 05:10:12]
+
+[ITER 20000] Saving deformation model [10/07 05:11:02]
+Optimizing outputs_PAT/videoartgs/sapien/45503/init
+Output folder: outputs_PAT/videoartgs/sapien/45503/init [10/07 05:11:17]
+Found transforms.json file, assuming Nerf data set! [10/07 05:11:17]
+Reading Training Transforms [10/07 05:11:17]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:11:17]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:11:44]
+Read train transforms with 300 cameras [10/07 05:11:44]
+Read test transforms with 0 cameras [10/07 05:11:44]
+Cameras extent:  6.47976 [10/07 05:11:44]
+Loading Cameras [10/07 05:11:44]
+Number of points at initialisation :  179189 [10/07 05:12:04]
+
+[ITER 5000] Saving deformation model [10/07 05:12:49]
+
+[ITER 10000] Saving deformation model [10/07 05:13:36]
+
+[ITER 15000] Saving deformation model [10/07 05:14:25]
+
+[ITER 20000] Saving deformation model [10/07 05:15:11]
+Optimizing outputs_PAT/videoartgs/sapien/45612/init
+Output folder: outputs_PAT/videoartgs/sapien/45612/init [10/07 05:15:25]
+Found transforms.json file, assuming Nerf data set! [10/07 05:15:25]
+Reading Training Transforms [10/07 05:15:25]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:15:25]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:16:05]
+Read train transforms with 450 cameras [10/07 05:16:05]
+Read test transforms with 0 cameras [10/07 05:16:05]
+Cameras extent:  6.798468 [10/07 05:16:05]
+Loading Cameras [10/07 05:16:05]
+Number of points at initialisation :  155352 [10/07 05:16:34]
+
+[ITER 5000] Saving deformation model [10/07 05:17:19]
+
+[ITER 10000] Saving deformation model [10/07 05:18:06]
+
+[ITER 15000] Saving deformation model [10/07 05:18:56]
+
+[ITER 20000] Saving deformation model [10/07 05:19:42]
+Optimizing outputs_PAT/videoartgs/sapien/47648/init
+Output folder: outputs_PAT/videoartgs/sapien/47648/init [10/07 05:19:56]
+Found transforms.json file, assuming Nerf data set! [10/07 05:19:56]
+Reading Training Transforms [10/07 05:19:56]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:19:56]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:20:35]
+Read train transforms with 450 cameras [10/07 05:20:35]
+Read test transforms with 0 cameras [10/07 05:20:35]
+Cameras extent:  6.385374 [10/07 05:20:35]
+Loading Cameras [10/07 05:20:35]
+Number of points at initialisation :  110445 [10/07 05:21:04]
+
+[ITER 5000] Saving deformation model [10/07 05:21:47]
+
+[ITER 10000] Saving deformation model [10/07 05:22:33]
+
+[ITER 15000] Saving deformation model [10/07 05:23:20]
+
+[ITER 20000] Saving deformation model [10/07 05:24:04]
+Optimizing outputs_PAT/videoartgs/sapien/8961/init
+Output folder: outputs_PAT/videoartgs/sapien/8961/init [10/07 05:24:18]
+Found transforms.json file, assuming Nerf data set! [10/07 05:24:18]
+Reading Training Transforms [10/07 05:24:18]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:24:18]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:24:40]
+Read train transforms with 250 cameras [10/07 05:24:40]
+Read test transforms with 0 cameras [10/07 05:24:40]
+Cameras extent:  6.311898 [10/07 05:24:40]
+Loading Cameras [10/07 05:24:40]
+Number of points at initialisation :  81012 [10/07 05:24:56]
+
+[ITER 5000] Saving deformation model [10/07 05:25:38]
+
+[ITER 10000] Saving deformation model [10/07 05:26:21]
+
+[ITER 15000] Saving deformation model [10/07 05:27:04]
+
+[ITER 20000] Saving deformation model [10/07 05:27:45]
+Optimizing outputs_PAT/videoartgs/sapien/9016/init
+Output folder: outputs_PAT/videoartgs/sapien/9016/init [10/07 05:27:57]
+Found transforms.json file, assuming Nerf data set! [10/07 05:27:57]
+Reading Training Transforms [10/07 05:27:57]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:27:57]
+reading flows with neighbors=20, interval=30, resolution=1 [10/07 05:28:17]
+Read train transforms with 250 cameras [10/07 05:28:17]
+Read test transforms with 0 cameras [10/07 05:28:17]
+Cameras extent:  5.7986197 [10/07 05:28:17]
+Loading Cameras [10/07 05:28:17]
+Number of points at initialisation :  68506 [10/07 05:28:33]
+
+[ITER 5000] Saving deformation model [10/07 05:29:13]
+
+[ITER 10000] Saving deformation model [10/07 05:29:53]
+
+[ITER 15000] Saving deformation model [10/07 05:30:35]
+
+[ITER 20000] Saving deformation model [10/07 05:31:14]
