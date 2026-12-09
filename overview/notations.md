@@ -19,7 +19,8 @@
 ## Upstream Models
 - $P$: number of tracking points in TAPIP3D output
 - $X_t$: 3D tracking point set at time $t$ 
-- $P_{cano}$: canonical fused point cloud for canonical 3D Gaussian Primitive construction
+- $V_t$: Visibility mask at time $t$
+- $\mathcal{P}_{cano}$: canonical fused point cloud for canonical 3D Gaussian Primitive construction
 
 
 ## Segmentation Module 

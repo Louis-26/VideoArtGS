@@ -1,6 +1,4 @@
-# Estimated parameters
-
-## 3D Gaussian
+# 3D Gaussian
 - $\mu_i$: position for Gaussian primitive $i$  
   - $\mu_i^c$: canonical position for Gaussian primitive $i$ 
   - $\mu_i^t$: position for Gaussian primitive $i$ at time $t$
@@ -12,9 +10,11 @@
 - $h_i$: spherical harmonics coefficients for Gaussian primitive $i$
 
 
-## segmentation parameters
+# segmentation module
+## motion MLP
+- $\delta_i^s \in \mathbb{R}^{3(K-1)}$
 
-### part number
+## part number
 
 number of parts in an articulated object, usually containing $1$ static part and $K-1$ movable parts.
 
@@ -34,7 +34,7 @@ assignment of each gaussian primitives, as a part id
 - loss function:
   - $\mathcal{L}_{\text{RGB}} = (1 - \lambda_{\text{SSIM}}) \mathcal{L}_1 + \lambda_{\text{SSIM}} (1 - \text{SSIM})$
   - $\mathcal{L}_{\text{track}} = \frac{1}{|P|} \sum_{p \in P} \left\| \mathcal{F}(x_p^c, \mathbf{m}_p, t) - x_p(t) \right\|_2^2$
-  - $\mathcal{L}_{\text{reg}} = 0.1 \times \sum_{k=1}^{K-1} \left\| p_k - \frac{\sum_{i=1}^N m_{ik} \sigma_i \mu_i^c}{\sum_{i=1}^N m_{ik} \sigma_i + \epsilon} \right\|_2^2$
+  - $\mathcal{L}_{\text{reg}} = 0.1 \times \sum_{k=1}^{K-1} \left\| c_k - \frac{\sum_{i=1}^N m_{ik} \sigma_i \mu_i^c}{\sum_{i=1}^N m_{ik} \sigma_i + \epsilon} \right\|_2^2$
 - evaluation metric: CD(Chamfer Distance) loss of static, dynamic and the whole object, as $CD_{static}$, $CD_{dynamic}$, and $CD_{whole}$ respectively.
 
 ### part center
@@ -46,7 +46,7 @@ part center for each part
 - estimation
   - VideoArtGS: prior derived from the motion analysis, optimized through downstream refinement
   - ArtTrans: prior derived from transformer inference, optimized through downstream refinement
-- loss function: $\mathcal{L}_{reg}=0.1 \times \sum_{k=1}^{K-1} \left\| p_k - \frac{\sum_{i=1}^N m_{ik} \sigma_i \mu_i^c}{\sum_{i=1}^N m_{ik} \sigma_i + \epsilon} \right\|_2^2$
+- loss function: $\mathcal{L}_{reg}=0.1 \times \sum_{k=1}^{K-1} \left\| c_k - \frac{\sum_{i=1}^N m_{ik} \sigma_i \mu_i^c}{\sum_{i=1}^N m_{ik} \sigma_i + \epsilon} \right\|_2^2$
 - evaluation metric: CD(Chamfer Distance) loss of static, dynamic and the whole object, as $CD_{static}$, $CD_{dynamic}$, and $CD_{whole}$ respectively.
 
 ### part radial extent vector
@@ -94,7 +94,7 @@ rotation matrix for each movable part $k \in 2, \cdots, K$
 - evaluation metric: arccosine of the dot product between the predicted axis direction and the ground truth axis direction, i.e., $\arccos(\frac{d_k^{\top} d_k^{gt}}{\|d_k\|\|d_k^{gt}\|}) \times \frac{180 ^\circ}{\pi}$
 
 ### axis origin
-$\hat{\mathbf{x}}_i^t = R_k(\mathbf{d}_k, \theta_t)(\mathbf{x}_i^c - \mathbf{o}_k) + \mathbf{o}_k$ for $i \in 1, \cdots, n$, $k \in 2, ..., K$
+$\hat{\mathbf{x}}_i^t = R_k(\mathbf{d}_k, \theta_t)(\mathbf{x}_i^c - \mathbf{o}_k) + \mathbf{o}_k$ for $i \in 1, \cdots, P$, $k \in 2, ..., K$
 
 - notation: $o_k \in \mathbb{R}^3$, for $k \in 2, \cdots, K$
 - ground truth: `data/sapien/*/gt/mobility_v2.json`(provided in `sapien`, not provided in `realscan`)
@@ -102,9 +102,9 @@ $\hat{\mathbf{x}}_i^t = R_k(\mathbf{d}_k, \theta_t)(\mathbf{x}_i^c - \mathbf{o}_
   - VideoArtGS: derived from motion pattern analysis and VLM inference
   - ArtTrans: inferred by the transformer model
 - loss function: $\mathcal{L}_{track} = \mathcal{L}_{c2o} + \mathcal{L}_{o2o}$
-  - $\mathcal{L}_{c2o} = \frac{1}{N} \sum_{i=1}^N \|\mathbf{x}_i^t - \hat{\mathbf{x}}_i^t\|_2^2$ (canonical-to-observation)
-  - $\mathcal{L}_{o2o} = \frac{1}{N} \sum_{i=1}^N \|\mathbf{x}_i^{t_1} - \hat{\mathbf{x}}_i^{t_1}\|_2^2$ (observation-to-observation)
-  - where $N$ is the number of sampled 3D tracking points, $\mathbf{x}_i^t$ is the tracked point position, and $\hat{\mathbf{x}}_i^t = \mathcal{F}(\mathbf{x}_i^c, t)$ is the predicted position transformed by articulation parameters.
+  - $\mathcal{L}_{c2o} = \frac{1}{P} \sum_{i=1}^P \|\mathbf{x}_i^t - \hat{\mathbf{x}}_i^t\|_2^2$ (canonical-to-observation)
+  - $\mathcal{L}_{o2o} = \frac{1}{P} \sum_{i=1}^P \|\mathbf{x}_i^{t_1} - \hat{\mathbf{x}}_i^{t_1}\|_2^2$ (observation-to-observation)
+  - where $P$ is the number of sampled 3D tracking points, $\mathbf{x}_i^t$ is the tracked point position, and $\hat{\mathbf{x}}_i^t = \mathcal{F}(\mathbf{x}_i^c, t)$ is the predicted position transformed by articulation parameters.
 - evaluation metric: $d(l_{pred}, l_{gt}) = \frac{|(o_{pred} - o_{gt}) \cdot (d_{pred} \times d_{gt})|}{\|d_{pred} \times d_{gt}\|}$
 
 ## motion parameters
@@ -128,11 +128,15 @@ $\hat{\mathbf{x}}_i^t = R_k(\mathbf{d}_k, \theta_t)(\mathbf{x}_i^c - \mathbf{o}_
 - evaluation metric: mean absolute error between the predicted joint motion limits and the ground truth joint motion limits, i.e., $\frac{1}{K-1} \limits\sum_{k=2}^K |\theta_{k}^{min,pred} - \theta_{k}^{min,gt}| + |\theta_{k}^{max,pred} - \theta_{k}^{max,gt}|$, `cm` for prismatic joints and `degree` for revolute joints.
 
 ## Model output
+
+###
+
+
 ### part assignment probability vector
-- notation: $m_i \in \mathbb{R}^K$, $m=1,\ldots,N$
+- notation: $m_i \in \mathbb{R}^K$, $i=1,\ldots,N$
 
 ## Gaussian Primitive transformation
-- $q_{k}^t$: quaternion for part $k$ at time $t$($q_{k}^t=q_{k,r}^t+q_{k,d}^t$)
+- $q_{k}^t$: dual quaternion for part $k$ at time $t$($q_{k}^t=q_{k,r}^t+\epsilon q_{k,d}^t$)
   - $q_{k,r}^t$: real part of the quaternion for part $k$ at time $t$
   - $q_{k,d}^t$: dual part of the quaternion for part $k$ at time $t$
 - $q_{g,i}^t$: quaternion for Gaussian primitive $i$ at time $t$ after DQLB

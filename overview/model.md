@@ -104,7 +104,7 @@ with the structure above, the **Dynamic Base Hash Grid** output the part feature
 
 ## Hybrid Part-Assignment MLPs
 ### static base MLP
-
+- Notation: $MLP_{static}$
 - Input
 The input is concantenated by $X_c$ and $F_{motion}$:
   - Gaussian primitive coordinates $X_c \in \mathbb{R}^{N \times 3}$ where $X_c=\mu$ as the position vectors of gaussian primitives
@@ -121,6 +121,7 @@ The input is concantenated by $X_c$ and $F_{motion}$:
   - static logits $z_0 \in \mathbb{R}^{N}$
 
 ### dynamic part MLP
+- Notation: $MLP_{dynamic}$
 - Input 
   - centers $c_k \in \mathbb{R}^3$
   - scales $\lambda_k \in \mathbb{R}^3$

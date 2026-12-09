@@ -33,7 +33,7 @@ compute 3D tracking trajectories from *TAPIP3D*
   - $\{X_t\}_{t=M+1}^T \in \mathbb{R}^{(T-M) \times P \times 3}$, with $X_t=\{X_{i,t}\}_{i=1}^P \in \mathbb{R}^{P \times 3}$  
 
 ## step 5: fused point cloud construction
-[Construct fused point cloud](./formulations.md#fused-point-cloud-construction) $\mathcal{P}_{cano}={(x_i,c_i,n_i)}_{i=1}^{N_{init}}$ from first M static multiview frames, depth maps, camera intrinsics and extrinsics, and mask images
+[Construct fused point cloud](./formulations.md#fused-point-  cloud-construction) $\mathcal{P}_{cano}={(x_i,c_i,n_i)}_{i=1}^{N_{init}}$ from first M static multiview frames, depth maps, camera intrinsics and extrinsics, and mask images
 - Input 
   - RGB images $\{I_t\}_{t=1}^M$
   - Depth maps $\{D_t\}_{t=1}^M$
@@ -90,6 +90,7 @@ Based on 3D tracking information, conduct [motion analysis](./formulations.md#mo
 For time $t=1,...,T$, compute joint states $\theta_t$ from the [time model](./model.md#time-model) of Articulation Module
 refine articulation axis $\{d_k\}$ and articulation origin $\{o_k\}$ 
 - Input
+  - time index t, $t=1,...,T$
   - articulation axis $\{d_k\} \in \mathbb{R}^3$
   - articulation origin $\{o_k\} \in \mathbb{R}^3$
 - Computation
@@ -104,18 +105,18 @@ Perform **Dual Quaternion Linear Blending (DQLB)**
    - per-Gaussian part assignment probabilitiy vector $m=\{m_i\}_{i=1}^N$, and $m_i=[m_{i,1},\cdots, m_{i,K}] \in \mathbb{R}^K$
 - Output
    - $q_{g,i}^t=\sum\limits_{k=1}^K m_{i,k}q_k^t$ for all Gaussian primitives $i=1,\cdots,N$
-   - normalized dual quaternion $\hat{q}_{g,i}^t=\frac{q_{g,i}^t}{||q_{g,i}^t||}$
+   - normalized dual quaternion $\tilde{q}_{g,i}^t=\frac{q_{g,i}^t}{||q_{g,i}^t||}$
 
 ## step 11: quaternion computation forward upon each gaussian primitive
 Update the Gaussian primitive parameters $\Theta^t$ with $t=1,\cdots,T$
 - Input 
-  - normalized dual quaternion $\hat{q}_{g,i}^t$ for all Gaussian primitives $i=1,\cdots,N$
+  - normalized dual quaternion $\tilde{q}_{g,i}^t$ for all Gaussian primitives $i=1,\cdots,N$
 - Computation
   - [Derive rotation matrix](./formulations.md#quaternion-to-rotation-matrix) and get rotation matrix $R_i^t$
-  - $\tilde{t}_i=[0,t_i]=2(\hat{q}_{g,i,d} \otimes \hat{q}_{g,i,r}^*)$ 
+  - $\tilde{t}_i=[0,t_i]=2(\tilde{q}_{g,i,d} \otimes \tilde{q}_{g,i,r}^*)$ 
 - Output
   - updated position of gaussian primitive $\mu_i^t=R_i^t \cdot \mu_i^c + t_i$
-  - updated rotation quaternion of gaussian primitive $r_i^t=\hat{q}_{g,i,r}^t \otimes r_i^c$
+  - updated rotation quaternion of gaussian primitive $r_i^t=\tilde{q}_{g,i,r}^t \otimes r_i^c$
   - deformed Gaussian primitive $\mathcal{G}^t=\{G_i^t\}_{i=1}^N$ with updated parameters $\Theta^t$
     - position $\mu_i^t$
     - rotation $r_i^t$
