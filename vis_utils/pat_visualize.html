@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAT Transformer Explainer — 模型全链路数据流可视化</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #0f1117;
+      --content: #161922;
+      --card: #1c202b;
+      --card-border: #2c3242;
+      --border: #2c3242;
+      --foreground: #e6e8eb;
+      --muted-foreground: #9aa4b2;
+      --code-foreground: #a5f3fc;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #262c3a;
+      --secondary-foreground: #d1d5db;
+      --link: #60a5fa;
+      --chart-1: #60a5fa;
+      --chart-2: #a78bfa;
+      --chart-3: #fbbf24;
+      --chart-4: #34d399;
+      --chart-5: #f472b6;
+    }
+    .matrix-grid {
+      display: grid;
+      gap: 2px;
+    }
+    .cell {
+      border-radius: 2px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .cell:hover {
+      transform: scale(1.18);
+      z-index: 10;
+    }
+    .module-box {
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+    }
+    .module-box.selected {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .dimmed {
+      opacity: 0.28;
+      filter: grayscale(0.75);
+    }
+    .ribbon {
+      fill: none;
+      stroke-linecap: round;
+      transition: stroke-width 0.2s ease, opacity 0.2s ease;
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -24; }
+    }
+    .ribbon-active {
+      stroke-dasharray: 6 6;
+      animation: dashMove 1.1s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-5 min-h-screen">
+  <div class="max-w-[1560px] mx-auto space-y-4">
+
+    <!-- Top Header & Controls -->
+    <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-base sm:text-lg font-bold">PAT (Particulate Articulation Transformer) — Architecture & Dataflow Explainer</h1>
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">PAT_B · 6 Blocks · 12 Heads · D=768 (d_head=64)</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          从左到右追踪张量流向：点击或悬停左侧「Part Slot」或「Point Group」，实时查看 Q/K/V、Tri-Attention（attn1/2/3）热力图及最终 Decoder 输出变化。
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="inline-flex rounded-lg border border-[var(--border)] p-1 bg-[var(--content)]">
+          <button id="modeOrig" class="px-2.5 py-1 rounded font-medium">原版 Particulate</button>
+          <button id="modeExt" class="px-2.5 py-1 rounded font-medium">VideoArtGS + Tracking/VGGT</button>
+        </div>
+
+        <select id="scenePreset" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+          <option value="cabinet">示例物体: 双开门柜 (168: Base + Door L + Door R)</option>
+          <option value="microwave">示例物体: 微波炉 (Base + Revolute Door)</option>
+          <option value="combo">示例物体: 抽屉门柜 (Base + Prismatic Drawer + Door)</option>
+        </select>
+
+        <select id="blockSelect" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+          <option value="0">Block 0 (早期几何耦合)</option>
+          <option value="1">Block 1</option>
+          <option value="2">Block 2</option>
+          <option value="3">Block 3 (部件分化)</option>
+          <option value="4">Block 4</option>
+          <option value="5" selected>Block 5 (最终精细锁定)</option>
+        </select>
+
+        <select id="headSelect" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+          <option value="0">Head 0 (几何边界)</option>
+          <option value="3">Head 3 (转轴/轨迹)</option>
+          <option value="7">Head 7 (部件归属)</option>
+          <option value="11">Head 11 (全局结构)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Interactive Token Focus Bar -->
+    <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-semibold text-[var(--muted-foreground)]">聚焦 Part Query:</span>
+        <div id="slotPills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-[var(--muted-foreground)]">
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> 新增全量 (extra_embeds)</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> LoRA 微调 (attn1/2/3)</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span> 冻结骨干</span>
+      </div>
+    </div>
+
+    <!-- Horizontal Left-to-Right Flow Canvas (Transformer Explainer Style) -->
+    <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 overflow-x-auto">
+      <div class="relative min-w-[1360px]" id="flowWrapper">
+        <!-- SVG Bezier Ribbons Layer -->
+        <svg id="flowSvg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+
+        <!-- 5 Columns Architecture -->
+        <div class="relative z-10 grid grid-cols-12 gap-4 items-stretch">
+
+          <!-- COL 1 (3 cols): Inputs & Embeddings -->
+          <div class="col-span-3 space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] px-1">1. Input Tokenization</div>
+
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5 space-y-2">
+              <div class="text-xs font-semibold flex justify-between">
+                <span>Point Stream (采样 Np 点)</span>
+                <span class="font-mono text-[var(--muted-foreground)]">→ 768-d</span>
+              </div>
+
+              <div id="box-xyz" data-mod="pos_embed" class="module-box cursor-pointer p-2 rounded border border-[var(--border)] bg-[var(--card)] flex justify-between items-center text-xs">
+                <div>
+                  <div class="font-medium">xyz <span class="font-mono text-[var(--muted-foreground)]">[Np×3]</span></div>
+                  <div class="font-mono text-[var(--muted-foreground)]">PosEmbed(64) → Linear</div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+              </div>
+
+              <div id="box-normals" data-mod="normal_embed" class="module-box cursor-pointer p-2 rounded border border-[var(--border)] bg-[var(--card)] flex justify-between items-center text-xs">
+                <div>
+                  <div class="font-medium">normals <span class="font-mono text-[var(--muted-foreground)]">[Np×3]</span></div>
+                  <div class="font-mono text-[var(--muted-foreground)]">PosEmbed(64) → Linear</div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+              </div>
+
+              <div id="box-partfield" data-mod="feat_proj" class="module-box cursor-pointer p-2 rounded border border-[var(--border)] bg-[var(--card)] flex justify-between items-center text-xs">
+                <div>
+                  <div class="font-medium">PartField <span class="font-mono text-[var(--muted-foreground)]">[Np×448]</span></div>
+                  <div class="font-mono text-[var(--muted-foreground)]">feat_proj (40k Triplane)</div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+              </div>
+
+              <div id="box-track-geo" data-mod="extra_track_geo" class="module-box cursor-pointer p-2 rounded border border-emerald-500/40 bg-[var(--card)] flex justify-between items-center text-xs">
+                <div>
+                  <div class="font-medium text-emerald-400">track_geo <span class="font-mono">[Np×56]</span></div>
+                  <div class="font-mono text-[var(--muted-foreground)]">LN → MLP (Zero-Init)</div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              </div>
+
+              <div id="box-track-tapip" data-mod="extra_track_tapip" class="module-box cursor-pointer p-2 rounded border border-emerald-500/40 bg-[var(--card)] flex justify-between items-center text-xs">
+                <div>
+                  <div class="font-medium text-emerald-400">track_tapip <span class="font-mono">[Np×384]</span></div>
+                  <div class="font-mono text-[var(--muted-foreground)]">LN → MLP (Zero-Init)</div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              </div>
+
+              <div id="box-vggt" data-mod="extra_vggt" class="module-box cursor-pointer p-2 rounded border border-emerald-500/40 bg-[var(--card)] flex justify-between items-center text-xs">
+                <div>
+                  <div class="font-medium text-emerald-400">vggt <span class="font-mono">[Np×128]</span></div>
+                  <div class="font-mono text-[var(--muted-foreground)]">LN → MLP (Zero-Init)</div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              </div>
+
+              <div id="box-x-mat" data-mod="point_tokens" class="module-box cursor-pointer p-2.5 rounded border border-[var(--primary)]/50 bg-[var(--secondary)]/40 space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span>⊕ Point Tokens <span class="font-mono text-[var(--primary)]">x</span></span>
+                  <span class="font-mono">[Np × 768]</span>
+                </div>
+                <div id="xMatrixGrid" class="space-y-1"></div>
+              </div>
+            </div>
+
+            <div id="box-q-mat" data-mod="query_tokens" class="module-box cursor-pointer bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5 space-y-1.5">
+              <div class="text-xs font-semibold flex justify-between">
+                <span>Part Queries <span class="font-mono text-[var(--primary)]">q</span></span>
+                <span class="font-mono">[16 × 768]</span>
+              </div>
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">part_id_embed(0..15 / 16)</div>
+              <div id="qMatrixGrid" class="space-y-1"></div>
+            </div>
+          </div>
+
+          <!-- COL 2 (5 cols): Inside 1 of 6 Transformer Blocks (Tri-Attention) -->
+          <div class="col-span-5 space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <span id="blockHeader" class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">2. Inside Block 5 of 6 (Tri-Attention)</span>
+              <span class="text-xs font-mono text-amber-400">RMSNorm(Q,K) · 12 Heads</span>
+            </div>
+
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-3">
+              <div id="box-attn1" data-mod="attn1" class="module-box cursor-pointer bg-[var(--card)] border border-amber-500/40 rounded-lg p-2.5 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold">① attn1: Query Self-Attention <span class="font-mono text-[var(--muted-foreground)]">q = q + Attn(LN(q))</span></span>
+                  <span class="font-mono text-amber-400">LoRA + [16×16]</span>
+                </div>
+                <div class="grid grid-cols-12 gap-2 items-center">
+                  <div class="col-span-4 space-y-1 text-xs font-mono">
+                    <div class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>Q_q</span><span class="text-[var(--chart-1)]">[16×64]</span></div>
+                    <div class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>K_q</span><span class="text-[var(--chart-2)]">[16×64]</span></div>
+                    <div class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>V_q</span><span class="text-[var(--chart-4)]">[16×64]</span></div>
+                  </div>
+                  <div class="col-span-8 space-y-1">
+                    <div class="text-xs text-[var(--muted-foreground)] flex justify-between">
+                      <span>Softmax(Q_q·K_qᵀ / √64)</span>
+                      <span class="font-mono">Slot ↔ Slot</span>
+                    </div>
+                    <div id="attn1Heatmap" class="matrix-grid"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="box-attn2" data-mod="attn2" class="module-box cursor-pointer bg-[var(--card)] border border-amber-500/40 rounded-lg p-2.5 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold">② attn2: Point → Query Cross <span class="font-mono text-[var(--muted-foreground)]">q = q + Attn(LN(q), x)</span></span>
+                  <span class="font-mono text-amber-400">LoRA + [16×Np]</span>
+                </div>
+                <div class="grid grid-cols-12 gap-2 items-center">
+                  <div class="col-span-4 space-y-1 text-xs font-mono">
+                    <div class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>Q (from q)</span><span class="text-[var(--chart-1)]">[16×64]</span></div>
+                    <div class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>K (from x)</span><span class="text-[var(--chart-2)]">[Np×64]</span></div>
+                    <div class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>V (from x)</span><span class="text-[var(--chart-4)]">[Np×64]</span></div>
+                  </div>
+                  <div class="col-span-8 space-y-1">
+                    <div class="text-xs text-[var(--muted-foreground)] flex justify-between">
+                      <span>Query 聚合 3D 点云线索</span>
+                      <span id="attn2Note" class="font-mono text-emerald-400">Tracking 激活</span>
+                    </div>
+                    <div id="attn2Heatmap" class="space-y-1"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="box-attn3" data-mod="attn3" class="module-box cursor-pointer bg-[var(--card)] border border-amber-500/40 rounded-lg p-2.5 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold">③ attn3: Query → Point Cross <span class="font-mono text-[var(--muted-foreground)]">x = x + Attn(LN(x), q)</span></span>
+                  <span class="font-mono text-amber-400">LoRA + [Np×16]</span>
+                </div>
+                <div class="grid grid-cols-12 gap-2 items-center">
+                  <div class="col-span-4 space-y-1 text-xs font-mono">
+                    <div class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>Q (from x)</span><span class="text-[var(--chart-1)]">[Np×64]</span></div>
+                    <div class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--border)] flex justify-between"><span>K,V (from q)</span><span class="text-[var(--chart-2)]">[16×64]</span></div>
+                  </div>
+                  <div class="col-span-8 space-y-1">
+                    <div class="text-xs text-[var(--muted-foreground)]">把 Slot 级角色广播回每个点</div>
+                    <div id="attn3Heatmap" class="space-y-1"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="box-ffn" data-mod="ffn" class="module-box cursor-pointer bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold">④ Dual FFN: <span class="font-mono">mlp_x(LN(x))</span> & <span class="font-mono">mlp_q(LN(q))</span></span>
+                  <span class="font-mono text-[var(--muted-foreground)]">768 → 3072 (GEGLU) → 768</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-1 flex justify-between">
+                  <span>输出精修后的点特征 <span class="font-mono text-[var(--foreground)]">x_out [Np×768]</span></span>
+                  <span>输出槽位特征 <span class="font-mono text-[var(--foreground)]">q_out [16×768]</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COL 3 (2 cols): Multi-Head Decoders -->
+          <div class="col-span-2 space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] px-1">3. Multi-Head Decoders</div>
+
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5 space-y-2 text-xs">
+              <div id="box-dec-mask" data-mod="dec_mask" class="module-box cursor-pointer bg-[var(--card)] border border-[var(--border)] rounded p-2 space-y-1">
+                <div class="font-semibold">point_mask_decoder</div>
+                <div class="font-mono text-[var(--muted-foreground)]">[x, q] (1536) → [Np×16]</div>
+                <div id="maskBars" class="space-y-1 pt-1"></div>
+              </div>
+
+              <div id="box-dec-cls" data-mod="dec_cls" class="module-box cursor-pointer bg-[var(--card)] border border-[var(--border)] rounded p-2 space-y-1">
+                <div class="font-semibold">part_motion_classifier</div>
+                <div class="font-mono text-[var(--muted-foreground)]">q (768) → 4 logits</div>
+                <div id="clsBars" class="space-y-1 pt-1"></div>
+              </div>
+
+              <div id="box-dec-closest" data-mod="dec_closest" class="module-box cursor-pointer bg-[var(--card)] border border-[var(--border)] rounded p-2 space-y-1">
+                <div class="font-semibold">point_motion_decoder</div>
+                <div class="font-mono text-[var(--muted-foreground)]">[x, q_k] (1536) → 3</div>
+                <div class="text-[var(--chart-5)] font-mono">逐点最近轴点 → SVD 拟合轴</div>
+              </div>
+
+              <div id="box-dec-axes" data-mod="dec_axes" class="module-box cursor-pointer bg-[var(--card)] border border-[var(--border)] rounded p-2 space-y-1">
+                <div class="font-semibold">revolute / prismatic</div>
+                <div class="font-mono text-[var(--muted-foreground)]">q (768) → axis(3) + lim(2)</div>
+                <div id="axisReadout" class="font-mono text-[var(--chart-4)] pt-0.5"></div>
+              </div>
+
+              <div id="box-dec-hier" data-mod="dec_hier" class="module-box cursor-pointer bg-[var(--card)] border border-dashed border-[var(--border)] rounded p-2 opacity-60">
+                <div class="flex justify-between items-center">
+                  <span class="font-semibold">hierarchy_decoder</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">Unused</span>
+                </div>
+                <div class="font-mono text-[var(--muted-foreground)]">[q_i, q_j] → DAG</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COL 4 (2 cols): VideoArtGS Bridge -->
+          <div class="col-span-2 space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] px-1">4. VideoArtGS Bridge</div>
+
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5 space-y-2.5 text-xs h-full flex flex-col justify-between">
+              <div class="space-y-2">
+                <div id="box-denorm" data-mod="bridge_denorm" class="module-box cursor-pointer bg-[var(--card)] border border-[var(--border)] rounded p-2">
+                  <div class="font-semibold">① 反归一化到世界系</div>
+                  <div class="font-mono text-[var(--muted-foreground)] mt-1">o = Rᵀ(o_norm·s + c)</div>
+                </div>
+
+                <div id="box-match" data-mod="bridge_match" class="module-box cursor-pointer bg-[var(--card)] border border-[var(--border)] rounded p-2">
+                  <div class="font-semibold">② 匈牙利匹配 (Slot 对齐)</div>
+                  <div class="text-[var(--muted-foreground)] mt-1">按质心距离匹配 VLM 关节槽位</div>
+                </div>
+
+                <div id="box-inject" data-mod="bridge_inject" class="module-box cursor-pointer bg-[var(--card)] border border-[var(--primary)]/50 rounded p-2">
+                  <div class="font-semibold text-[var(--primary)]">③ 注入 DeformModel</div>
+                  <div class="font-mono text-[var(--muted-foreground)] mt-1">c_k, λ_k → S_Φ<br/>d_k, o_k → Ψ</div>
+                </div>
+
+                <div id="box-warmup" data-mod="bridge_warmup" class="module-box cursor-pointer bg-[var(--card)] border border-[var(--border)] rounded p-2">
+                  <div class="font-semibold">④ 10k 轨迹预热 + 20k 联合</div>
+                  <div class="text-[var(--muted-foreground)] mt-1">L_o2o + L_c2o → L_render</div>
+                </div>
+              </div>
+
+              <div id="bridgeWarning" class="p-2 rounded bg-[var(--card)] border border-amber-500/40 text-[var(--muted-foreground)]">
+                <span class="font-semibold text-amber-400">注意:</span> 目前 Bridge 只注入球体 center/extent，PAT 的逐点 mask 尚未直接监督 HybridSeg。
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Detail Inspector -->
+    <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start text-xs">
+      <div class="lg:col-span-5 space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm" id="detailTitle">② attn2: Point-to-Query Cross-Attention</span>
+          <span class="font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]" id="detailTag">LoRA Adapted</span>
+        </div>
+        <p id="detailDesc" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+      </div>
+      <div class="lg:col-span-4">
+        <div class="font-semibold text-[var(--muted-foreground)] mb-1">PyTorch 张量与计算式</div>
+        <pre id="detailCode" class="font-mono p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--code-foreground)] overflow-x-auto"></pre>
+      </div>
+      <div class="lg:col-span-3">
+        <div class="font-semibold text-[var(--muted-foreground)] mb-1">参数训练状态</div>
+        <div id="detailTrain" class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)] leading-relaxed whitespace-pre-line"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const presets = {
+      cabinet: {
+        slots: [
+          { id: 0, name: 'Slot 0: Base', type: 'static', probs: [0.95, 0.02, 0.02, 0.01], axis: 'static', origAttn: [0.85, 0.25, 0.25, 0.15], extAttn: [0.92, 0.10, 0.08, 0.05] },
+          { id: 1, name: 'Slot 1: Left Door', type: 'revolute', probs: [0.03, 0.92, 0.02, 0.03], axis: 'd=[0,0,1], o=[-0.35,0.2,0]', origAttn: [0.18, 0.52, 0.50, 0.45], extAttn: [0.06, 0.88, 0.82, 0.30] },
+          { id: 2, name: 'Slot 2: Right Door', type: 'revolute', probs: [0.03, 0.91, 0.03, 0.03], axis: 'd=[0,0,-1], o=[0.35,0.2,0]', origAttn: [0.18, 0.49, 0.51, 0.44], extAttn: [0.06, 0.12, 0.86, 0.89] },
+          { id: 3, name: 'Slot 3..15: Empty', type: 'static', probs: [0.98, 0.01, 0.01, 0.00], axis: 'unused (conf < thr)', origAttn: [0.10, 0.10, 0.10, 0.10], extAttn: [0.05, 0.05, 0.05, 0.05] }
+        ],
+        pointGroups: ['Body pts', 'Left Hinge', 'Left Tip', 'Right Door']
+      },
+      microwave: {
+        slots: [
+          { id: 0, name: 'Slot 0: Body', type: 'static', probs: [0.96, 0.02, 0.01, 0.01], axis: 'static', origAttn: [0.88, 0.22, 0.14, 0.12], extAttn: [0.94, 0.08, 0.05, 0.04] },
+          { id: 1, name: 'Slot 1: Door', type: 'revolute', probs: [0.02, 0.95, 0.01, 0.02], axis: 'd=[0,0,1], o=[-0.28,0.18,0]', origAttn: [0.15, 0.56, 0.62, 0.58], extAttn: [0.05, 0.85, 0.91, 0.93] },
+          { id: 2, name: 'Slot 2..15: Empty', type: 'static', probs: [0.98, 0.01, 0.01, 0.00], axis: 'unused', origAttn: [0.08, 0.08, 0.08, 0.08], extAttn: [0.04, 0.04, 0.04, 0.04] }
+        ],
+        pointGroups: ['Shell pts', 'Hinge Edge', 'Glass Door', 'Handle']
+      },
+      combo: {
+        slots: [
+          { id: 0, name: 'Slot 0: Frame', type: 'static', probs: [0.94, 0.02, 0.03, 0.01], axis: 'static', origAttn: [0.86, 0.20, 0.22, 0.14], extAttn: [0.93, 0.07, 0.08, 0.05] },
+          { id: 1, name: 'Slot 1: Top Drawer', type: 'prismatic', probs: [0.04, 0.06, 0.88, 0.02], axis: 'd=[0,1,0], lim=[0,0.38]', origAttn: [0.18, 0.72, 0.30, 0.25], extAttn: [0.05, 0.92, 0.12, 0.10] },
+          { id: 2, name: 'Slot 2: Bottom Door', type: 'revolute', probs: [0.02, 0.91, 0.04, 0.03], axis: 'd=[1,0,0], o=[0,0.2,-0.3]', origAttn: [0.16, 0.25, 0.68, 0.64], extAttn: [0.04, 0.08, 0.89, 0.90] }
+        ],
+        pointGroups: ['Frame pts', 'Drawer Front', 'Door Hinge', 'Door Panel']
+      }
+    };
+
+    const moduleDetails = {
+      pos_embed: { title: 'pos_embed(xyz)', tag: 'Frozen in LoRA', desc: '对归一化到 [-0.5, 0.5]³ 的点坐标做 64 维正余弦位置编码（拼接原始 3 维坐标共 195 维）并映射到 768 维。', code: 'x_pos = MLP(cat([sin/cos(xyz), xyz]))  # [1, Np, 768]', train: 'PAT_finetune: 冻结\nPAT_train_full: 全量更新' },
+      normal_embed: { title: 'normal_embed(normals)', tag: 'Frozen in LoRA', desc: '编码点云局部表面法线，帮网络分辨正反面、板材厚度与门缝折角。', code: 'x_norm = MLP(cat([sin/cos(normals), normals]))  # [1, Np, 768]', train: 'PAT_finetune: 冻结\nPAT_train_full: 全量更新' },
+      feat_proj: { title: 'PartField feat_proj', tag: '448 → 768', desc: 'PartField 先用 40k 点构造 Triplane，再在 Np 个 decoder 点插值出 448 维部件语义特征，经线性层投影到 768 维。', code: 'x_pf = feat_proj(PartField(xyz))  # [1, Np, 768]', train: 'PartField 永远冻结；feat_proj 在全参微调时更新' },
+      extra_track_geo: { title: "extra_embeds['track_geo'] (新增)", tag: '56 → 768 · Zero-Init', desc: '将 TAPIP3D 3D 轨迹位移、PCA 主方向、运动拟合轴和置信度映射给每个点。最后一层全零初始化以保护预训练起点。', code: 'Linear(768, 768) initialized with zeros\nx += extra_embeds["track_geo"](feat_56)', train: 'PAT_finetune: 全量训练\n原版 Particulate: 无' },
+      extra_track_tapip: { title: "extra_embeds['track_tapip'] (新增)", tag: '384 → 768 · Zero-Init', desc: '通过距离反比加权 k-NN (k=4) 把 TAPIP3D 内部的 384 维动态追踪隐状态特征搬运到点云点上。', code: 'x += extra_embeds["track_tapip"](feat_384)', train: 'PAT_finetune: 全量训练\n原版 Particulate: 无' },
+      extra_vggt: { title: "extra_embeds['vggt'] (新增)", tag: '128 → 768 · Zero-Init', desc: '反投影点云到多视角图片采样 VGGT Aggregator token，PCA 降维至 128 维，补充外观语义与边缘线索。', code: 'x += extra_embeds["vggt"](feat_128)', train: 'PAT_finetune: 全量训练\n原版 Particulate: 无' },
+      point_tokens: { title: '融合 Point Tokens x', tag: '[1, Np, 768]', desc: '所有模态的 768 维特征在送入 Transformer 之前逐点相加。每多加一个模态，都在同一维度叠加信息。', code: 'x = x_pf + x_pos + x_norm + Σ extra_embeds', train: 'Token 数 Np = 65536 (推理) / 2048 (LoRA 微调)' },
+      query_tokens: { title: 'Part Slot Queries q', tag: '[1, 16, 768]', desc: '16 个固定槽位向量（由 0..15/16 位置编码生成），类似 DETR Object Queries，每个槽位负责探测物体上的一个部件。', code: 'q = part_id_embed(arange(16) / 16)  # [1, 16, 768]', train: '在 6 层 Block 中反复与点云交互，不断提纯各部件的表征' },
+      attn1: { title: '① attn1: Query Self-Attention', tag: 'LoRA Adapted', desc: '16 个部件槽位内部相互通信，协调分工（例如 Slot 1 认领左门后，Slot 2 就去认领右门），避免重复检测。', code: 'q = q + Attn1(Q=LN(q), K=LN(q), V=LN(q))  # [16, 16]', train: 'PAT_finetune: attn1 Q/K/V/Out 注入 rank-8 LoRA' },
+      attn2: { title: '② attn2: Point-to-Query Cross-Attention', tag: 'LoRA Adapted', desc: '最核心的信息汇聚步！Query 去点云里“捞”信息：几何对称时注意力分散，加上 track_geo 轨迹特征后立刻锁定真正旋转的门板和铰链点。', code: 'q = q + Attn2(Q=LN(q), K=x, V=x)  # AttnMap: [12, 16, Np]', train: 'PAT_finetune: attn2 注入 rank-8 LoRA' },
+      attn3: { title: '③ attn3: Query-to-Point Cross-Attention', tag: 'LoRA Adapted', desc: '点云反过来查询 16 个 Slot，把“你是左门还是底座”的部件级结论广播回每个 3D 点，确保分割掩码和轴拟合整块一致。', code: 'x = x + Attn3(Q=LN(x), K=q, V=q)  # AttnMap: [12, Np, 16]', train: 'PAT_finetune: attn3 注入 rank-8 LoRA' },
+      ffn: { title: '④ Dual FFN (mlp_x & mlp_q)', tag: 'GEGLU 768→3072→768', desc: '点云支路和槽位支路分别通过带残差连接的 GEGLU FeedForward 层做非线性特征提纯，完成 1 层 Block。', code: 'x = x + mlp_x(final_norm_x(x)); q = q + mlp_q(final_norm_q(q))', train: 'PAT_finetune: 冻结\nPAT_train_full: 全量更新' },
+      dec_mask: { title: 'point_mask_decoder', tag: '[Np, 16] → part_ids', desc: '把每个点特征与 16 个槽位特征两两拼接（1536 维），过 MLP 打分后取 argmax 得到每个点的部件编号。', code: 'logits = MLP(cat([x_i, q_k]))  # [1, Np, 16]', train: 'Loss: Cross-Entropy + Soft Dice' },
+      dec_cls: { title: 'part_motion_classifier', tag: '[16, 4]', desc: '从每个槽位特征 q_k 预测 4 类运动概率：0 静止 / 1 旋转 / 2 平移 / 3 复合。', code: 'logits = MLP(q)  # [1, 16, 4]', train: 'Loss: Cross-Entropy' },
+      dec_closest: { title: 'point_motion_decoder (per_point_closest)', tag: '[Np, 3] → SVD 拟合轴', desc: 'Particulate 稳定轴向的关键设计：让旋转部件上的每个点各自预测到转轴的最近点，再把全部几千个点的预测通过 SVD 拟合成 Plücker 轴线！', code: 'closest_pt = MLP(cat([x_i, q_k]))  # [1, Np, 3]', train: 'Loss: L1 loss on closest point to GT axis' },
+      dec_axes: { title: 'revolute / prismatic_motion_decoder', tag: '[16, 5]', desc: '输出旋转/平移方向 d_k 与限位范围，配合最近点算出精确轴原点 o_k。', code: 'plucker_to_axis_point(plucker) -> (d_k, o_k)', train: 'Loss: Cosine + L1 on axis' },
+      dec_hier: { title: 'part_hierarchy_decoder', tag: 'Bridge Unused', desc: '原版 Particulate 用来预测父子部件树状拓扑；VideoArtGS 只用星形单层结构，Bridge 阶段未使用该头输出。', code: 'adj = MLP(cat([q_i, q_j]))  # [1, 16, 16]', train: 'PAT_train_full 中 loss 权重为 0' },
+      bridge_denorm: { title: 'Bridge ① 反归一化', tag: 'init_deform_PAT.py', desc: '将 PAT 在 [-0.5, 0.5]³ (+Z-up) 预测的轴心与方向乘回 norm_scale、加回 norm_center 并转回世界系。', code: 'o_world = up_rot.T @ (o_norm * norm_scale + norm_center)', train: '纯几何坐标变换，无参数' },
+      bridge_match: { title: 'Bridge ② 匈牙利匹配', tag: 'linear_sum_assignment', desc: '按质心距离将 PAT 槽位与 VLM 给出的关节槽位做最优一一匹配（未匹配到的会 fallback 回 motion_analysis）。', code: 'rows, cols = linear_sum_assignment(dist_matrix)', train: '决定哪些槽位采用 PAT 预测' },
+      bridge_inject: { title: 'Bridge ③ 注入 DeformModel', tag: 'S_Φ, Ψ 初始化', desc: '把中心 c_k、半径 λ_k 注入 HybridSeg (S_Φ)，把轴向 d_k、原点 o_k 注入 ArticulationModel (Ψ)。', code: 'deform.init_from_joint_info(joint_infos)', train: '注: PAT 逐点 mask 目前仅保存 ply，尚未直接监督 HybridSeg' },
+      bridge_warmup: { title: 'Bridge ④ 10k 预热 + 20k 联合优化', tag: 'PAT_5 关键修复', desc: '先用 TAPIP3D 轨迹跑 10k 步 fit_deform_to_tracks，再进 20k 步全视频渲染联合优化。', code: 'track_loss_o2o + track_loss_c2o (10k) -> L_joint (20k)', train: '这一步让 PAT_5 CD-m 从 1.46cm 降到 0.29cm' }
+    };
+
+    let state = {
+      mode: 'ext',
+      preset: 'cabinet',
+      block: 5,
+      head: 3,
+      selectedSlot: 1,
+      selectedMod: 'attn2'
+    };
+
+    function heatColor(val, hue = 215) {
+      const v = Math.max(0, Math.min(1, val));
+      const alpha = 0.15 + v * 0.85;
+      return `hsla(${hue}, 88%, 56%, ${alpha.toFixed(2)})`;
+    }
+
+    function renderSlotPills() {
+      const container = document.getElementById('slotPills');
+      const p = presets[state.preset];
+      container.innerHTML = '';
+      p.slots.forEach((s, idx) => {
+        const b = document.createElement('button');
+        b.textContent = s.name;
+        const active = state.selectedSlot === idx;
+        b.className = 'px-2.5 py-1 rounded-md font-medium border transition-colors ' +
+          (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]');
+        b.onclick = () => { state.selectedSlot = idx; renderAll(); };
+        container.appendChild(b);
+      });
+    }
+
+    function renderTokenMatrices() {
+      const p = presets[state.preset];
+      const xGrid = document.getElementById('xMatrixGrid');
+      const qGrid = document.getElementById('qMatrixGrid');
+      xGrid.innerHTML = '';
+      qGrid.innerHTML = '';
+
+      p.pointGroups.forEach((g, gi) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-1.5 text-xs';
+        const lbl = document.createElement('span');
+        lbl.className = 'w-20 truncate font-mono text-[var(--muted-foreground)]';
+        lbl.textContent = g;
+        row.appendChild(lbl);
+
+        const cells = document.createElement('div');
+        cells.className = 'flex-1 grid grid-cols-10 gap-0.5';
+        for (let c = 0; c < 10; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'h-2.5 cell';
+          const baseVal = Math.abs(Math.sin((gi + 1) * 1.7 + c * 0.9 + (state.mode === 'ext' ? 0.4 : 0)));
+          const hue = (state.mode === 'ext' && c >= 7) ? 152 : 215;
+          cell.style.background = heatColor(baseVal, hue);
+          cells.appendChild(cell);
+        }
+        row.appendChild(cells);
+        xGrid.appendChild(row);
+      });
+
+      p.slots.forEach((s, si) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-1.5 text-xs ' + (si === state.selectedSlot ? 'font-bold text-[var(--primary)]' : '');
+        const lbl = document.createElement('span');
+        lbl.className = 'w-20 truncate font-mono';
+        lbl.textContent = s.name.split(':')[0];
+        row.appendChild(lbl);
+
+        const cells = document.createElement('div');
+        cells.className = 'flex-1 grid grid-cols-10 gap-0.5';
+        for (let c = 0; c < 10; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'h-2.5 cell';
+          const v = Math.abs(Math.cos((si + 1) * 1.3 + c * 0.7));
+          cell.style.background = heatColor(v, si === state.selectedSlot ? 38 : 265);
+          cells.appendChild(cell);
+        }
+        row.appendChild(cells);
+        qGrid.appendChild(row);
+      });
+    }
+
+    function renderHeatmaps() {
+      const p = presets[state.preset];
+      const slot = p.slots[state.selectedSlot] || p.slots[0];
+      const blockFactor = 0.45 + 0.55 * (state.block / 5);
+      const headBias = (state.head % 4) * 0.08;
+
+      const a1 = document.getElementById('attn1Heatmap');
+      const nSlots = p.slots.length;
+      a1.style.gridTemplateColumns = `repeat(${nSlots}, minmax(0, 1fr))`;
+      a1.innerHTML = '';
+      for (let r = 0; r < nSlots; r++) {
+        for (let c = 0; c < nSlots; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'h-4 cell flex items-center justify-center font-mono text-[12px]';
+          let v = r === c ? 0.78 : (0.12 + 0.1 * Math.abs(Math.sin(r + c + state.head)));
+          if (r === state.selectedSlot) v = Math.min(0.95, v + 0.12);
+          cell.style.background = heatColor(v, r === state.selectedSlot ? 38 : 265);
+          cell.title = `${p.slots[r].name.split(':')[0]} → ${p.slots[c].name.split(':')[0]}: ${v.toFixed(2)}`;
+          a1.appendChild(cell);
+        }
+      }
+
+      const a2 = document.getElementById('attn2Heatmap');
+      a2.innerHTML = '';
+      p.slots.forEach((s, si) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-1.5 text-xs';
+        const lbl = document.createElement('span');
+        lbl.className = 'w-14 font-mono truncate ' + (si === state.selectedSlot ? 'text-[var(--primary)] font-bold' : 'text-[var(--muted-foreground)]');
+        lbl.textContent = s.name.split(':')[0];
+        row.appendChild(lbl);
+
+        const barRow = document.createElement('div');
+        barRow.className = 'flex-1 grid grid-cols-4 gap-1';
+        const rawArr = state.mode === 'ext' ? s.extAttn : s.origAttn;
+        rawArr.forEach((base, pi) => {
+          const v = Math.min(0.98, Math.max(0.05, base * blockFactor + (si === state.selectedSlot ? headBias : 0)));
+          const cell = document.createElement('div');
+          cell.className = 'h-4 cell text-center leading-4 font-mono text-[12px] text-white';
+          cell.style.background = heatColor(v, state.mode === 'ext' ? 155 : 215);
+          cell.textContent = v.toFixed(2);
+          cell.title = `${s.name} attends to ${p.pointGroups[pi]}: ${v.toFixed(2)}`;
+          barRow.appendChild(cell);
+        });
+        row.appendChild(barRow);
+        a2.appendChild(row);
+      });
+
+      document.getElementById('attn2Note').textContent = state.mode === 'ext'
+        ? 'Tracking + VGGT 精准锁定运动部件'
+        : '仅静态几何（对称门易混淆）';
+      document.getElementById('attn2Note').className = 'font-mono ' + (state.mode === 'ext' ? 'text-emerald-400' : 'text-amber-400');
+
+      const a3 = document.getElementById('attn3Heatmap');
+      a3.innerHTML = '';
+      p.pointGroups.forEach((pg, pi) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-1.5 text-xs';
+        const lbl = document.createElement('span');
+        lbl.className = 'w-20 font-mono truncate text-[var(--muted-foreground)]';
+        lbl.textContent = pg;
+        row.appendChild(lbl);
+
+        const barRow = document.createElement('div');
+        barRow.className = 'flex-1 grid gap-1';
+        barRow.style.gridTemplateColumns = `repeat(${nSlots}, minmax(0, 1fr))`;
+        p.slots.forEach((s, si) => {
+          const rawArr = state.mode === 'ext' ? s.extAttn : s.origAttn;
+          const v = Math.min(0.96, rawArr[pi] * blockFactor);
+          const cell = document.createElement('div');
+          cell.className = 'h-3.5 cell';
+          cell.style.background = heatColor(v, si === state.selectedSlot ? 38 : 215);
+          cell.title = `${pg} ← ${s.name}: ${v.toFixed(2)}`;
+          barRow.appendChild(cell);
+        });
+        row.appendChild(barRow);
+        a3.appendChild(row);
+      });
+
+      const maskBars = document.getElementById('maskBars');
+      maskBars.innerHTML = '';
+      const rawArr = state.mode === 'ext' ? slot.extAttn : slot.origAttn;
+      p.pointGroups.forEach((pg, pi) => {
+        const v = Math.round(rawArr[pi] * 100);
+        const d = document.createElement('div');
+        d.className = 'flex items-center gap-1.5';
+        d.innerHTML = `<span class="w-16 truncate font-mono text-[var(--muted-foreground)]">${pg}</span>
+          <div class="flex-1 h-2 rounded bg-[var(--content)] overflow-hidden">
+            <div class="h-full bg-[var(--chart-4)]" style="width:${v}%"></div>
+          </div>
+          <span class="w-8 text-right font-mono">${v}%</span>`;
+        maskBars.appendChild(d);
+      });
+
+      const clsBars = document.getElementById('clsBars');
+      clsBars.innerHTML = '';
+      ['static', 'revolute', 'prismatic', 'both'].forEach((cname, ci) => {
+        const v = Math.round(slot.probs[ci] * 100);
+        const d = document.createElement('div');
+        d.className = 'flex items-center gap-1.5';
+        d.innerHTML = `<span class="w-16 font-mono text-[var(--muted-foreground)]">${cname}</span>
+          <div class="flex-1 h-2 rounded bg-[var(--content)] overflow-hidden">
+            <div class="h-full bg-[var(--chart-1)]" style="width:${v}%"></div>
+          </div>
+          <span class="w-8 text-right font-mono">${v}%</span>`;
+        clsBars.appendChild(d);
+      });
+
+      document.getElementById('axisReadout').textContent = slot.axis;
+    }
+
+    function drawRibbons() {
+      const svg = document.getElementById('flowSvg');
+      const wrap = document.getElementById('flowWrapper');
+      const wr = wrap.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${wr.width} ${wr.height}`);
+      svg.innerHTML = '';
+
+      const pairs = [
+        ['box-xyz', 'box-x-mat', '#60a5fa', false],
+        ['box-normals', 'box-x-mat', '#60a5fa', false],
+        ['box-partfield', 'box-x-mat', '#a78bfa', false],
+        ['box-track-geo', 'box-x-mat', '#10b981', state.mode === 'ext'],
+        ['box-track-tapip', 'box-x-mat', '#10b981', state.mode === 'ext'],
+        ['box-vggt', 'box-x-mat', '#10b981', state.mode === 'ext'],
+        ['box-x-mat', 'box-attn2', '#60a5fa', true],
+        ['box-x-mat', 'box-attn3', '#60a5fa', false],
+        ['box-q-mat', 'box-attn1', '#fbbf24', true],
+        ['box-attn1', 'box-attn2', '#fbbf24', true],
+        ['box-attn2', 'box-attn3', '#fbbf24', true],
+        ['box-attn3', 'box-ffn', '#34d399', true],
+        ['box-ffn', 'box-dec-mask', '#34d399', true],
+        ['box-ffn', 'box-dec-cls', '#60a5fa', false],
+        ['box-ffn', 'box-dec-closest', '#f472b6', true],
+        ['box-ffn', 'box-dec-axes', '#34d399', false],
+        ['box-dec-axes', 'box-denorm', '#60a5fa', true],
+        ['box-denorm', 'box-match', '#60a5fa', false],
+        ['box-match', 'box-inject', '#3b82f6', true],
+        ['box-inject', 'box-warmup', '#3b82f6', true]
+      ];
+
+      pairs.forEach(([fromId, toId, color, active]) => {
+        const a = document.getElementById(fromId);
+        const b = document.getElementById(toId);
+        if (!a || !b) return;
+        if ((state.mode === 'orig' && fromId.startsWith('box-track')) || (state.mode === 'orig' && fromId === 'box-vggt')) return;
+        const ar = a.getBoundingClientRect();
+        const br = b.getBoundingClientRect();
+        const x1 = ar.right - wr.left;
+        const y1 = ar.top + ar.height / 2 - wr.top;
+        const x2 = br.left - wr.left;
+        const y2 = br.top + br.height / 2 - wr.top;
+        const dx = Math.max(30, Math.abs(x2 - x1) * 0.5);
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`);
+        path.setAttribute('stroke', color);
+        path.setAttribute('stroke-width', active ? '2.5' : '1.5');
+        path.setAttribute('opacity', active ? '0.85' : '0.35');
+        path.setAttribute('class', active ? 'ribbon ribbon-active' : 'ribbon');
+        svg.appendChild(path);
+      });
+    }
+
+    function updateModeAndSelection() {
+      const btnOrig = document.getElementById('modeOrig');
+      const btnExt = document.getElementById('modeExt');
+      if (state.mode === 'orig') {
+        btnOrig.className = 'px-2.5 py-1 rounded font-medium bg-[var(--primary)] text-[var(--primary-foreground)]';
+        btnExt.className = 'px-2.5 py-1 rounded font-medium text-[var(--muted-foreground)]';
+        ['box-track-geo', 'box-track-tapip', 'box-vggt'].forEach(id => document.getElementById(id).classList.add('dimmed'));
+      } else {
+        btnExt.className = 'px-2.5 py-1 rounded font-medium bg-[var(--primary)] text-[var(--primary-foreground)]';
+        btnOrig.className = 'px-2.5 py-1 rounded font-medium text-[var(--muted-foreground)]';
+        ['box-track-geo', 'box-track-tapip', 'box-vggt'].forEach(id => document.getElementById(id).classList.remove('dimmed'));
+      }
+
+      document.getElementById('blockHeader').textContent = `2. Inside Block ${state.block} of 6 (Tri-Attention)`;
+
+      document.querySelectorAll('[data-mod]').forEach(el => {
+        el.classList.toggle('selected', el.getAttribute('data-mod') === state.selectedMod);
+      });
+      const doc = moduleDetails[state.selectedMod];
+      if (doc) {
+        document.getElementById('detailTitle').textContent = doc.title;
+        document.getElementById('detailTag').textContent = doc.tag;
+        document.getElementById('detailDesc').textContent = doc.desc;
+        document.getElementById('detailCode').textContent = doc.code;
+        document.getElementById('detailTrain').textContent = doc.train;
+      }
+    }
+
+    function renderAll() {
+      renderSlotPills();
+      renderTokenMatrices();
+      renderHeatmaps();
+      updateModeAndSelection();
+      requestAnimationFrame(drawRibbons);
+    }
+
+    document.getElementById('modeOrig').onclick = () => { state.mode = 'orig'; renderAll(); };
+    document.getElementById('modeExt').onclick = () => { state.mode = 'ext'; renderAll(); };
+    document.getElementById('scenePreset').onchange = (e) => { state.preset = e.target.value; state.selectedSlot = 1; renderAll(); };
+    document.getElementById('blockSelect').onchange = (e) => { state.block = parseInt(e.target.value, 10); renderAll(); };
+    document.getElementById('headSelect').onchange = (e) => { state.head = parseInt(e.target.value, 10); renderAll(); };
+    document.querySelectorAll('[data-mod]').forEach(el => {
+      el.addEventListener('click', () => { state.selectedMod = el.getAttribute('data-mod'); renderAll(); });
+    });
+    window.addEventListener('resize', () => requestAnimationFrame(drawRibbons));
+    window.addEventListener('load', () => requestAnimationFrame(drawRibbons));
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => requestAnimationFrame(drawRibbons)).observe(document.getElementById('flowWrapper'));
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

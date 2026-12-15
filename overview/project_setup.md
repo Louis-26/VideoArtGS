@@ -251,5 +251,5 @@ sbatch export_glb.sh
 
 ## step 7: visualize 3D reconstructed mesh/ply/urdf
 ```bash
-python vis_utils/web_viewer.py --port 8765
+python vis_utils/web_viewer.py --port 8763
 ```

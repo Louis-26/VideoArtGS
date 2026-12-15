@@ -230,3 +230,182 @@
   - if prismatic
     - $q_{k,r}=[1, 0, 0, 0]$
     - $q_{k,d}=\frac{1}{2}[0, d_k\theta_k(t)]$
+
+# part articulation transformer forward
+## step 1: Input Preprocessing  
+- Input
+  - position $\{x_i\}_{i=1}^{N_p} \in \mathbb{R}^{{N_p} \times 3}$
+  - normal vector $\{n_i\}_{i=1}^{N_p} \in \mathbb{R}^{{N_p} \times 3}$
+  - partField features $\{f_i\}_{i=1}^{N_p} \in \mathbb{R}^{{N_p} \times 448}$
+  - normalized slot indices $\{s_m\}_{m=0}^{{P_{max}}-1}$, $s_m=\frac{m}{P_{max}}$ 
+
+- Hyperparameters
+  - number of points $N_p$(training default: 2048, inference default: 65536)
+  - position embedding dimension $d$(default: 64)
+  - hidden dimension $d_{hidden}$(default: 768)
+  - max part slots $P_{max}$(default: 16)
+
+
+- Computation
+  - positional embedding
+    - position embedding $e_i^{pos}=\gamma(x_i) \in \mathbb{R}^{3d}$, $\tilde{e}_i^{pos}=[e_i^{pos},x_i]$
+    - normal vector embedding $e_i^{norm}=\gamma(n_i) \in \mathbb{R}^{3d}$, $\tilde{e}_i^{norm}=[e_i^{norm},n_i]$
+    - part queries $e_{m}^{id}=\gamma(s_m) \in \mathbb{R}^{d}$
+  - encoding forward 
+    - $h_{i}^{pos}=\text{MLP}_{pos}(\tilde{e}_i^{pos}) \in \mathbb{R}^{d_{hidden}}$
+    - $h_{i}^{norm}=\text{MLP}_{norm}(\tilde{e}_i^{norm}) \in \mathbb{R}^{d_{hidden}}$
+    - $h_i^{feat}=W_{feat} \cdot f_i +b_{feat} \in \mathbb{R}^{d_{hidden}}$
+    - $q_m^{(0)}=\text{MLP}_{q}(e_{m}^{id}) \in \mathbb{R}^{d_{hidden}}$
+  - encoded features sum up
+    - $X_i^{(0)}=h_{i}^{pos}+h_{i}^{norm}+h_i^{feat} \in \mathbb{R}^{d_{hidden}}$
+- Output
+  - Encoded summed features $X^{(0)}=\begin{bmatrix}(X_1^{(0)})^{\top} \\ (X_2^{(0)})^{\top} \\ \vdots \\ (X_{N_p}^{(0)})^{\top}\end{bmatrix} \in \mathbb{R}^{N_p \times d_{hidden}}$ 
+  - Part queries $Q^{(0)}=\begin{bmatrix}(q_0^{(0)})^{\top} \\ (q_1^{(0)})^{\top} \\ \vdots \\ (q_{P_{max}-1}^{(0)})^{\top}\end{bmatrix} $ 
+
+
+## step 2: encoder forward
+- Input
+  - Encoded summed features $X^{(0)} \in \mathbb{R}^{N_p \times d_{hidden}}$ 
+  - Part queries $Q^{(0)} \in \mathbb{R}^{P_{max} \times d_{hidden}}$
+
+- Hyperparameters
+  - block number $L$(default: 6)  
+  - number of attention heads $H$(default: 12)
+  - per-head dimension $d_h$(default: 64)
+
+
+
+- Computation
+  - for each block $l=1,\ldots,L$:
+    - $\hat{Q}=LN_1(Q^{(l-1)}) \in \mathbb{R}^{P_{max} \times d_{hidden}}$, $Q_1=\hat{Q}+\text{Attention}_{l,1}(\hat{Q}, \hat{Q})$
+    - $Q_2=Q_1+\text{Attention}_{l,2}(LN_2(Q_1), X^{(l-1)}) \in \mathbb{R}^{P_{max} \times d_{hidden}}$
+    - $X_3=X^{(l-1)}+\text{Attention}_{l,3}(LN_3(X^{(l-1)}), Q_2) \in \mathbb{R}^{N_p \times d_{hidden}}$
+    - $X^{(l)}=X_3+\text{MLP}_{l,x}(LN_x(X_3)) \in \mathbb{R}^{N_p \times d_{hidden}}$
+    - $Q^{(l)}=Q_2+\text{MLP}_{l,q}(LN_q(Q_2)) \in \mathbb{R}^{P_{max} \times d_{hidden}}$
+- Output
+  - refined point tokens $X^{(L)} \in \mathbb{R}^{N_p \times d_{hidden}}$
+  - refined part query tokens $Q^{(L)} \in \mathbb{R}^{P_{max} \times d_{hidden}}$
+
+## step 3: decoder forward
+- Input
+  - refined point tokens $X^{(L)} \in \mathbb{R}^{N_p \times d_{hidden}}$
+  - refined part query tokens $Q^{(L)} \in \mathbb{R}^{P_{max} \times d_{hidden}}$
+  
+- Hyperparameters
+  - confidence threshold $\epsilon_{conf}$
+- Computation
+  - $z_{i,m}^{mask}=\text{MLP}([X_i^{(L)}, q_m^{(L)}])$, with $i=1,\ldots,N_p$, $m=1,\ldots,P_{max}$, so that $Z^{mask}=\{z_{i,m}^{mask}\} \in \mathbb{R}^{N_p \times P_{max}}$
+  - part ids $\hat{y}_i=\arg\max\limits_{m} z_{i,m}^{mask}$
+  - for all part $m \in \{1,2,\ldots,P_{max}\}$, if it never appears in $\hat{y}_i$, then set the whole column $m$ into $\begin{bmatrix} -\infty \\ \ldots \\ -\infty \end{bmatrix}$
+  - compute $P_{i}=\text{softmax}(z_{i}^{mask}) \in \mathbb{R}^{P_{max}}$
+  - confidence level $conf_m=\exp(\frac{1}{|S_m|}\sum\limits_{i \in S_m} \log P_{i,m})$
+  - while there exists one $m$ with $conf_m < \epsilon_{conf}$, remove this whole column to $\begin{bmatrix} -\infty \\ \vdots \\ -\infty \end{bmatrix}$, and recompute $\{\hat{y}_i\}_{i=1}^{N_p}$, $P_{i}$ and $conf_m$
+  
+- Output
+  - part ids $\{\hat{y}_i\}_{i=1}^{N_p}$
+  - part assignment probability $P \in \mathbb{R}^{N_p \times P_{max}}$
+
+
+
+## step 4: articulation parameter computation
+- Input
+  - refined token $X^{(L)} \in \mathbb{R}^{N_p \times d_{hidden}}$
+  - refined part query tokens $Q^{(L)} \in \mathbb{R}^{P_{max} \times d_{hidden}}$
+  - predicted part IDs $\{\hat{y}_i\}_{i=1}^{N_p}$
+  - part assignment probability $P \in \mathbb{R}^{N_p \times P_{max}}$
+- Computation
+ - motion type: $z_m^{cls}=\text{MLP}_{cls}(q_m^{(L)}) \in \mathbb{R}^4$
+  - prismatic motion decoder: $(\tilde{d}_m^{pris},r_m^{pris})=\text{MLP}_{pris}(q_m^{(L)}) \in \mathbb{R}^5$, $d_m^{pris}=\frac{\tilde{d}_m^{pris}}{\lVert \tilde{d}_m^{pris} \rVert _2}$
+  - revolute motion decoder: $(\tilde{d}_m^{rev},r_m^{rev})=\text{MLP}_{rev}(q_m^{(L)}) \in \mathbb{R}^5$, $d_m^{rev}=\frac{\tilde{d}_m^{rev}}{\lVert \tilde{d}_m^{rev} \rVert _2}$
+  - Plucker axis computation: $c_i=\text{MLP}_{pt}([X_i^{(L)}, q_{\hat{y}_i}^{(L)}])$, $o_m=median_{i: \hat{y}_i = m} (c_i)$, $m_m=d_m^{rev} \times o_m$, $p_m^{rev}=[d_m^{rev}, m_m]$
+  - part hierarchy decoder: hierarchy matrix $A \in \mathbb{R}^{P_{max} \times P_{max}}$, with $A_{m,n}=\text{MLP}_{hier}(q_m^{(L)}, q_n^{(L)})$
+
+- Output
+  - motion class $\{\hat{c}_m\}$
+  - prismatic axis and range, $\{d_m^{pris}, r_m^{pris}\}$
+  - revolute Plücker parameters and origin, $\{p_m^{rev}, r_m^{rev}\}$
+  - part hierarchy matrix $A \in \mathbb{R}^{P_{max} \times P_{max}}$
+
+
+# GaussArt Transformer(GaussArtTrans) forward
+## step 1
+- Input
+  - Gaussian primitives p $\{\mu_i, s_i,\sigma_i\}_{i=1}^{N_p} \in \mathbb{R}^{{N_p} \times 3}$
+  - normal vector $\{n_i\}_{i=1}^{N_p} \in \mathbb{R}^{{N_p} \times 3}$
+  - partField features $\{f_i\}_{i=1}^{N_p} \in \mathbb{R}^{{N_p} \times 448}$
+  - [optional] depth features $\{f_{i}^{depth}\}_{i=1}^{N_p} \in \mathbb{R}^{{N_p} \times 128}$
+  - [optional] tracking features $f_{tracking}$
+  - normalized slot indices $\{s_m\}_{m=0}^{{P_{max}}-1}$, $s_m=\frac{m}{P_{max}}$ 
+
+- Ablation
+  - w/o `VGGT depth` features
+  - w/o `TAPIP3D` tracking features
+  - w/o both `VGGT depth` and `TAPIP3D` tracking features
+
+## step 2-3
+stay the same as part articulation transformer forward step 2-3, 
+
+## step 4
+- Output
+  - Segmentation priors
+    - part number $K$
+    - part centers $\{c_m\}_{m=1}^{P_{max}}$
+    - part radial extents $\{\lambda_m\}_{m=1}^{P_{max}}$
+    - part assignment probability $P \in \mathbb{R}^{N_p \times P_{max}}$
+  - Articulation priors 
+    - motion type $\{\tau_m\}_{m=1}^{P_{max}}$
+    - direction axes $\{d_m\}_{m=1}^{P_{max}}$
+    - origins $\{o_m\}_{m=1}^{P_{max}}$
+
+
+
+# positional embedding
+- Input
+  - position $x \in \mathbb{R}$
+  - embedding dimension $d$(default: 64)
+- Computation
+  - $\omega_k =\exp(-\frac{\ln(10000)\cdot k}{32})$, with $k=0,1,\ldots,31$
+- Output
+  - positional embedding $\gamma(x)=[\sin(\omega_0 x), \cos(\omega_0 x), \ldots, \sin(\omega_{31} x), \cos(\omega_{31} x)] \in \mathbb{R}^{d}$
+
+
+# attention mechanism
+$\text{Attn}(X_Q, X_{KV})$ 
+- Input
+  - Query Sequence token: $X_Q \in \mathbb{R}^{n_q \times d_{hidden}}$
+  - Key-Value Sequence token: $X_{KV} \in \mathbb{R}^{n_k \times d_{hidden}}$
+- Hyperparameters
+  - transformer block number $L$(default: 6)
+  - hidden dimension $d_{hidden}$(default: 768)
+  - number of attention heads $H$(default: 12)
+  - attention head dimension $d_h=\frac{d_{hidden}}{H}$(default: 64)
+  - layer norm (default: rmsnorm)
+- Parameters
+  - Query weight matrices $W_j^Q \in \mathbb{R}^{d_{hidden} \times d_h}$
+  - Key weight matrices $W_j^K \in \mathbb{R}^{d_{hidden} \times d_h}$
+  - Value weight matrices $W_j^V \in \mathbb{R}^{d_{hidden} \times d_h}$
+  - Output weight matrices $W^O \in \mathbb{R}^{d_{hidden} \times d_{hidden}}$
+
+- Computation
+  - for j in 1,...,H:
+    - $Q_j=X_{Q}W_j^Q$, $K_j=X_{KV}W_j^K$, $V_j=X_{KV}W_j^V$
+    - $\tilde{Q}_j=\text{RMSNorm}(Q_j)$
+    - $\tilde{K}_j=\text{RMSNorm}(K_j)$
+    - $O_j=\text{softmax}(\frac{\tilde{Q}_j\tilde{K}_j^{\top}}{\sqrt{d_h}})V_j$
+  - $O_{attn}=Concat(O_1, O_2, \ldots, O_H)W^O$
+- Output
+  - attention output $O_{attn}$
+
+# root mean square normalization(RMS norm)
+- Input
+  - input feature $x \in \mathbb{R}^{d}$
+- Hyperparameters
+  - threshold $\epsilon$
+- Parameters
+  - learnable weight $\eta \in \mathbb{R}^{d}$
+- Computation
+  - $rms(x)=\sqrt{\frac{1}{d}\sum_{i=1}^{d}x_i^2+\epsilon}$
+  - $\hat{x}=\frac{x}{rms(x)}$
+  - $y=\eta \odot \hat{x}$
+- Output
+  - normalized feature $y \in \mathbb{R}^{d}$

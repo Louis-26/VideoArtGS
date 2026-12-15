@@ -1,7 +1,7 @@
 import argparse
 import http.server
 import json
-import os
+import mimetypes
 import socketserver
 import urllib.parse
 from pathlib import Path
@@ -28,7 +28,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     .joint-item { background: #252932; padding: 8px 10px; border-radius: 6px; }
     .joint-header { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
     input[type="range"] { width: 100%; accent-color: #4f8cff; }
-    #status { font-size: 12px; color: #8be9fd; word-break: break-word; }
+    #status { font-size: 12px; color: #8be9fd; word-break: break-word; line-height: 1.4; }
     #viewport { flex: 1; position: relative; }
     canvas { display: block; width: 100%; height: 100%; }
   </style>
@@ -61,6 +61,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <div class="row">
       <button id="fitBtn">Fit View</button>
       <button id="wireBtn">Wireframe</button>
+      <button id="retryBtn">Retry Load</button>
     </div>
     <div class="section">
       <label>Joint Controls (URDF)</label>
@@ -125,6 +126,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     const gltfLoader = new GLTFLoader();
     let wireframe = false;
     let catalog = {};
+    let currentAbort = null;
 
     function clearRoot() {
       while (rootGroup.children.length > 0) rootGroup.remove(rootGroup.children[0]);
@@ -145,7 +147,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
     function makePlyObject(geometry) {
       geometry.computeVertexNormals();
       const hasColors = geometry.hasAttribute('color');
-      const hasFaces = geometry.index !== null || geometry.attributes.position.count > 0;
       if (geometry.index !== null || geometry.attributes.normal) {
         const mat = new THREE.MeshStandardMaterial({
           vertexColors: hasColors,
@@ -160,52 +161,90 @@ HTML_PAGE = r"""<!DOCTYPE html>
       return new THREE.Points(geometry, new THREE.PointsMaterial({ size: 0.01, vertexColors: hasColors }));
     }
 
-    function loadSingleAsset(url) {
-      clearRoot();
-      setStatus('Loading ' + url + ' ...');
+    async function fetchBuffer(url, signal) {
+      for (let attempt = 0; ; attempt++) {
+        try {
+          const res = await fetch(url, { signal, cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+          return await res.arrayBuffer();
+        } catch (err) {
+          if (signal.aborted || attempt >= 2) throw err;
+          await new Promise(resolve => setTimeout(resolve, 700));
+        }
+      }
+    }
 
-      if (url.endsWith('.ply')) {
-        plyLoader.load(url, (geo) => {
+    function parseGlbAsync(buf, basePath) {
+      return new Promise((resolve, reject) => {
+        gltfLoader.parse(buf, basePath, (gltf) => {
+          gltf.scene.traverse((c) => { if (c.isMesh && c.material) c.material.wireframe = wireframe; });
+          resolve(gltf.scene);
+        }, reject);
+      });
+    }
+
+    async function loadSingleAsset(url) {
+      if (currentAbort) currentAbort.abort();
+      const abort = new AbortController();
+      currentAbort = abort;
+      clearRoot();
+      setStatus('Downloading ' + url.split('/').pop() + ' ...');
+
+      try {
+        if (url.endsWith('.ply')) {
+          const buf = await fetchBuffer(url, abort.signal);
+          if (abort.signal.aborted) return;
+          const geo = plyLoader.parse(buf);
           rootGroup.add(makePlyObject(geo));
           fitCamera();
-          setStatus('Loaded PLY: ' + (geo.attributes.position?.count || 0) + ' vertices');
-        }, undefined, (err) => setStatus('Error: ' + err));
-      } else if (url.endsWith('.glb') || url.endsWith('.gltf')) {
-        gltfLoader.load(url, (gltf) => {
-          gltf.scene.traverse((c) => { if (c.isMesh && c.material) c.material.wireframe = wireframe; });
-          rootGroup.add(gltf.scene);
+          setStatus(`Loaded PLY (${(buf.byteLength / 1048576).toFixed(1)} MB, ${geo.attributes.position?.count || 0} vertices)`);
+        } else if (url.endsWith('.glb') || url.endsWith('.gltf')) {
+          const buf = await fetchBuffer(url, abort.signal);
+          if (abort.signal.aborted) return;
+          const basePath = url.slice(0, url.lastIndexOf('/') + 1);
+          const obj = await parseGlbAsync(buf, basePath);
+          if (abort.signal.aborted) return;
+          rootGroup.add(obj);
           fitCamera();
-          setStatus('Loaded GLB: ' + url.split('/').pop());
-        }, undefined, (err) => setStatus('Error: ' + err));
-      } else if (url.endsWith('.urdf')) {
-        const manager = new THREE.LoadingManager();
-        const uPlyLoader = new PLYLoader(manager);
-        const uGltfLoader = new GLTFLoader(manager);
-        const loader = new URDFLoader(manager);
-        let movableCount = 0;
-        manager.onLoad = () => {
-          fitCamera();
-          setStatus('Loaded URDF: ' + movableCount + ' movable joints');
-        };
-        loader.loadMeshCb = (path, mgr, onComplete) => {
-          if (path.endsWith('.ply')) {
-            uPlyLoader.load(path, (geo) => onComplete(makePlyObject(geo)), undefined, () => onComplete(new THREE.Object3D()));
-          } else if (path.endsWith('.glb') || path.endsWith('.gltf')) {
-            uGltfLoader.load(path, (gltf) => {
-              gltf.scene.traverse((c) => { if (c.isMesh && c.material) c.material.wireframe = wireframe; });
-              onComplete(gltf.scene);
-            }, undefined, () => onComplete(new THREE.Object3D()));
-          } else {
-            onComplete(new THREE.Object3D());
-          }
-        };
-        loader.load(url, (robot) => {
-          // Rotate URDF Z-up to Three.js Y-up when not using *_glb.urdf
+          setStatus(`Loaded GLB: ${url.split('/').pop()} (${(buf.byteLength / 1048576).toFixed(1)} MB)`);
+        } else if (url.endsWith('.urdf')) {
+          const urdfRes = await fetch(url, { signal: abort.signal, cache: 'no-store' });
+          if (!urdfRes.ok) throw new Error(`HTTP ${urdfRes.status} for ${url}`);
+          const urdfText = await urdfRes.text();
+          if (abort.signal.aborted) return;
+
+          const basePath = url.slice(0, url.lastIndexOf('/') + 1);
+          const loader = new URDFLoader();
+          loader.workingPath = basePath;
+          const meshPromises = [];
+
+          loader.loadMeshCb = (path, mgr, onComplete) => {
+            const p = (async () => {
+              try {
+                const buf = await fetchBuffer(path, abort.signal);
+                if (abort.signal.aborted) return;
+                if (path.endsWith('.ply')) {
+                  onComplete(makePlyObject(plyLoader.parse(buf)));
+                } else if (path.endsWith('.glb') || path.endsWith('.gltf')) {
+                  const obj = await parseGlbAsync(buf, path.slice(0, path.lastIndexOf('/') + 1));
+                  if (!abort.signal.aborted) onComplete(obj);
+                } else {
+                  throw new Error('Unsupported mesh format: ' + path);
+                }
+              } catch (err) {
+                if (err.name !== 'AbortError') console.error('Mesh load error:', path, err);
+                onComplete(null, err);
+                throw new Error('Mesh load failed: ' + path + ': ' + err.message);
+              }
+            })();
+            meshPromises.push(p);
+          };
+
+          const robot = loader.parse(urdfText);
           if (!url.endsWith('_glb.urdf')) robot.rotation.x = -Math.PI / 2;
           rootGroup.add(robot);
 
           const joints = Object.entries(robot.joints).filter(([, j]) => j.jointType !== 'fixed');
-          movableCount = joints.length;
           jointsContainer.innerHTML = '';
           if (joints.length === 0) {
             jointsContainer.innerHTML = '<span style="font-size:12px;color:#6c7583;">No movable joints</span>';
@@ -228,9 +267,18 @@ HTML_PAGE = r"""<!DOCTYPE html>
             });
             jointsContainer.appendChild(div);
           }
-          fitCamera();
-          setStatus('Loaded URDF (' + movableCount + ' movable joints), loading meshes...');
-        }, undefined, (err) => setStatus('Error loading URDF: ' + err));
+
+          setStatus(`Parsed URDF (${joints.length} movable joints), downloading ${meshPromises.length} meshes...`);
+          await Promise.all(meshPromises);
+          if (!abort.signal.aborted) {
+            fitCamera();
+            setStatus(`Loaded URDF: ${joints.length} movable joints, ${meshPromises.length} meshes`);
+          }
+        }
+      } catch (err) {
+        if (!abort.signal.aborted) {
+          setStatus(`Load failed (${url}): ${err}. Check port forwarding, then click Retry Load.`);
+        }
       }
     }
 
@@ -262,7 +310,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     }
 
     async function init() {
-      const res = await fetch('/api/scenes');
+      const res = await fetch('/api/scenes', { cache: 'no-store' });
       catalog = await res.json();
       const subsets = Object.keys(catalog).sort();
       for (const sub of subsets) {
@@ -277,6 +325,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     subsetSelect.addEventListener('change', populateScenes);
     sceneSelect.addEventListener('change', populateAssets);
     assetSelect.addEventListener('change', () => loadSingleAsset(assetSelect.value));
+    document.getElementById('retryBtn').addEventListener('click', () => loadSingleAsset(assetSelect.value));
     document.getElementById('fitBtn').addEventListener('click', fitCamera);
     document.getElementById('wireBtn').addEventListener('click', () => {
       wireframe = !wireframe;
@@ -295,7 +344,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       renderer.render(scene, camera);
     }
     animate();
-    init();
+    init().catch(err => setStatus('Failed to load scene list: ' + err.message));
   </script>
 </body>
 </html>
@@ -312,15 +361,19 @@ def scan_urdf_outputs(base_dir: Path):
         catalog[subset_name] = {}
         for scene_dir in sorted(p for p in subset_dir.iterdir() if p.is_dir()):
             files = []
-            for ext in ("*.urdf",):
-                for f in sorted(scene_dir.glob(ext)):
-                    rel = "/" + f.relative_to(ROOT_DIR).as_posix()
-                    files.append({"label": f.name, "url": rel})
+            # Put *_glb.urdf first so initial load uses lightweight GLB meshes instead of huge PLYs
+            urdf_files = sorted(
+                scene_dir.glob("*.urdf"),
+                key=lambda p: (0 if p.name.endswith("_glb.urdf") else 1, p.name),
+            )
+            for f in urdf_files:
+                rel = "/" + f.resolve().relative_to(ROOT_DIR).as_posix()
+                files.append({"label": f.name, "url": rel})
             mesh_dir = scene_dir / "meshes"
             if mesh_dir.is_dir():
-                for f in sorted(mesh_dir.iterdir()):
+                for f in sorted(mesh_dir.iterdir(), key=lambda p: (0 if p.suffix.lower() == ".glb" else 1, p.name)):
                     if f.suffix.lower() in {".ply", ".glb"}:
-                        rel = "/" + f.relative_to(ROOT_DIR).as_posix()
+                        rel = "/" + f.resolve().relative_to(ROOT_DIR).as_posix()
                         files.append({"label": f"meshes/{f.name}", "url": rel})
             if files:
                 catalog[subset_name][scene_dir.name] = files
@@ -328,9 +381,23 @@ def scan_urdf_outputs(base_dir: Path):
 
 
 class ViewerHandler(http.server.SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    extensions_map = {
+        **http.server.SimpleHTTPRequestHandler.extensions_map,
+        ".glb": "model/gltf-binary",
+        ".gltf": "model/gltf+json",
+        ".ply": "application/octet-stream",
+        ".urdf": "application/xml",
+    }
+
     def __init__(self, *args, urdf_root=None, **kwargs):
         self.urdf_root = urdf_root
         super().__init__(*args, directory=str(ROOT_DIR), **kwargs)
+
+    def end_headers(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
@@ -349,7 +416,10 @@ class ViewerHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(data)
         else:
-            super().do_GET()
+            try:
+                super().do_GET()
+            except (BrokenPipeError, ConnectionResetError):
+                pass
 
     def log_message(self, format, *args):
         pass

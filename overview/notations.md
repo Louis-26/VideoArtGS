@@ -26,8 +26,10 @@
 ## Segmentation Module 
 - $K$: part number
 
-
-
 ## Articulation Module
 - $J$: number of joints, and we have $J=K-1$
 
+## formulations
+- $\gamma(\cdot)$: positional embedding function
+
+        

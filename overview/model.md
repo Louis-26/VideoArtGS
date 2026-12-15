@@ -71,7 +71,7 @@ Prior Injection:
 
 ## Progressive Band Hash Grid
 
-Multi-resolution hash grid based on tinycudann. Both **Static Base Hash Grid** and **Dynamic Part Hash Grid** share the same structure, but with different target applications.
+Multi-resolution hash grid based on tinycudann. Both **Static Base Hash Grid $H_{static}$** and **Dynamic Part Hash Grid $H_{dynamic}$** share the same structure, but with different target applications.
 
 - Input
   - 3D Gaussian Primitive positions $X_c \in \mathbb{R}^{N \times 3}$
@@ -97,10 +97,10 @@ Multi-resolution hash grid based on tinycudann. Both **Static Base Hash Grid** a
   - $F_{grid} = [\mathbf{f}^{(0)}, \mathbf{f}^{(1)}, \ldots, \mathbf{f}^{(n_1-1)}] \in \mathbb{R}^{N \times 24}$, with $\mathbf{f}^{(i)} \in \mathbb{R}^{N \times 2}$ 
 
 ### Static Base Hash Grid
-with the structure above, the **Static Base Hash Grid** output the motion feature $F_{motion} \in \mathbb{R}^{N \times 24}$
+with the structure above, the **Static Base Hash Grid $H_{static}$** output the motion feature $F_{motion} \in \mathbb{R}^{N \times 24}$
 
 ### Dynamic Base Hash Grid 
-with the structure above, the **Dynamic Base Hash Grid** output the part feature $F_{grid} \in \mathbb{R}^{N \times 24}$
+with the structure above, the **Dynamic Base Hash Grid $H_{dynamic}$** output the part feature $F_{grid} \in \mathbb{R}^{N \times 24}$
 
 ## Hybrid Part-Assignment MLPs
 ### static base MLP
@@ -164,17 +164,17 @@ The input is further transformed into a 21-d vector using Fourier feature mappin
 
 
 
-# ⭐Particulate Articulation Transformer 
+# Particulate Articulation Transformer 
 
 - pretraining checkpoint: `https://huggingface.co/rayli/Particulate/resolve/main/model.pt`
 - fine-tuning script: `PAT/PAT_finetune.py`
 - inference script: `PAT/init_deform_PAT.py`
 
 - Input:
-  - **3D points** $P \in \mathbb{R}^{N_p \times 3}$, with $N_p = 4096$ as the sampled points from the original point cloud $\mathcal{P}$.
-  - **3D Point Normals**: $\mathbf{N} \in \mathbb{R}^{N_p \times 3}$, representing the surface normals at each sampled point.
-  - **Geometric Part Features from PartField**: $f_i \in \mathbb{R}^{448}$ for $i \in \{1, 2, \ldots, N_p\}$.
-  - **3D Tracking Features from VideoArtGS Extension**:
+  - 3D points $P \in \mathbb{R}^{N_p \times 3}$, with $N_p = 4096$ as the sampled points from the original point cloud $\mathcal{P}$.
+  - 3D Point Normals: $\{n_i\}_{i=1}^{N_p} \in \mathbb{R}^{N_p \times 3}$, representing the surface normals at each sampled point.
+  - PartField features: $f_i \in \mathbb{R}^{448}$ for $i \in \{1, 2, \ldots, N_p\}$.
+  - TAPIP3D Tracking Features:
     - `track_geo` (56-d)
       - 3D tracking trajectory displacements across 8 timestamps (24-d)
       - visibility (8-d)
@@ -184,9 +184,9 @@ The input is further transformed into a 21-d vector using Fourier feature mappin
       - fitted axis direction & origin (6-d)
       - prismatic direction (3-d)
       - confidence/validity indicators (3-d)
-    <!-- - `3D TAPIP` (384-d): TAPIP3D `EfficientUpdateFormer` hidden state tokens transferred via inverse-distance weighted k-NN ($k=4$). -->
-  - **VGGT depth features** (128-d): PCA-reduced VGGT aggregator visual geometric tokens.
-  - **Part Slot Query Tokens**: $P_{max} = 16$ learnable part queries 
+  - VGGT depth features (128-d): PCA-reduced VGGT aggregator visual geometric tokens.
+  - Part Slot Query Tokens: $P_{max} = 16$ learnable part queries 
+  - Part Number: K
 
 - Architecture:
   - **Backbone**: `PAT_B` (Particulate-Base) Transformer Encoder-Decoder.
@@ -205,7 +205,7 @@ The input is further transformed into a 21-d vector using Fourier feature mappin
 
 - Output:
   - **Part Segmentation**: Per-point part membership probabilities $\in [0, 1]^{N_p \times M}$ (argmax yields per-point part ID).
-  - **Motion Type**: Classification label for each part (`static`, `revolute`, `prismatic`).
+  - **Motion Type $\tau_k$**: Classification label for each part (`static`, `revolute`, `prismatic`).
   - **Articulation Axis Direction**: $\mathbf{d}_k \in \mathbb{R}^3$ (unit direction vector).
   - **Articulation Axis Origin**: $\mathbf{o}_k \in \mathbb{R}^3$ (derived from Plücker coordinates via `plucker_to_axis_point`, denormalized back to world coordinate frame).
   - **Joint Motion Limits**: Lower and upper motion bounds $[\theta_k^{\min}, \theta_k^{\max}]$.

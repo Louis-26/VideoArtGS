@@ -1,6 +1,19 @@
 {
     "exclude": [
-        "outputs/**",
+        "**/__pycache__",
+        "data/**",
+        "new_data/**",
+        "outputs*/**",
+        "experiment_results/**",
+        "baselines/**",
+        "logs/**",
+        "time_logs/**",
         "utils/pointnet_lib/**",
+        "particulate/model_ckpt/**",
+        "PAT/.pat5_cache/**"
+    ],
+    "extraPaths": [
+        ".",
+        "third_party/PartField"
     ]
 }
